@@ -223,7 +223,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(124,131,2
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><h1>Prepare a call <span class="ver">v0.6</span></h1><p class="sub">Give the assistant context before you start. Everything stays on this device.</p></div>
+    <div><h1>Prepare a call <span class="ver">v0.6.1</span></h1><p class="sub">Give the assistant context before you start. Everything stays on this device.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button></div>
   </div>
   <div class="grid2">
@@ -349,7 +349,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(124,131,2
     <h2>Backup and move between devices</h2>
     <p class="hint">Export copies your profile, framework, instructions and battle cards as text. Import replaces them with the file or text you choose. Keys and call history are never included or changed.</p>
     <div class="row"><button class="btn ghost" id="exportBtn">Copy export</button><button class="btn ghost" id="importFileBtn">Import from file</button><button class="btn ghost" id="importBtn">Paste import…</button></div>
-    <input type="file" id="importFile" accept=".json,application/json,text/plain" style="display:none">
+    <input type="file" id="importFile" style="display:none">
     <textarea id="importBox" placeholder="Paste an export here, then tap Import again" style="display:none;min-height:120px"></textarea>
     <div class="row" style="margin-top:6px"><button class="btn danger" id="wipeSample">Remove sample content</button><button class="btn danger" id="wipeAll">Erase everything</button></div>
   </div>
@@ -644,7 +644,7 @@ $('saveSettings').onclick = function () {
   document.documentElement.style.setProperty('--fs', db.settings.size);
   var dk = $('kDeepgram').value.trim(), ak = $('kAnthropic').value.trim();
   lsSet(DG_KEY, dk); lsSet(AN_KEY, ak);
-  save(); toast('Settings saved');
+  save(); if (!running && !ai.inFlight) aiIdle(); toast('Settings saved');
 };
 $('exportBtn').onclick = function () {
   var data = JSON.stringify({ app: 'call-copilot', v: 1, profile: db.profile, framework: db.framework, cards: db.cards, instructions: db.instructions });
@@ -751,8 +751,8 @@ $('txToggle').onclick = function () { var m = $('liveMain'); m.classList.toggle(
 /* ---------------- LIVE: battle cards ---------------- */
 var lastShown = {}, shownThisCall = [], popped = [];
 var COOLDOWN = { quiet: 300000, normal: 150000, busy: 60000 };
-var MIN_GAP = { quiet: 45000, normal: 20000, busy: 0 };
-var lastAnyCard = 0;
+var MIN_GAP = { quiet: 45000, normal: 15000, busy: 0 }; // objections ignore this gap
+var lastAnyCard = 0, timeScale = 1; // practice mode plays faster than real time
 function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 var reCache = {};
 function trigRe(t) {
@@ -767,11 +767,11 @@ function cardInScope(c) {
 function matchCards(text, test) {
   var low = ' ' + text.toLowerCase().replace(/[‘’]/g, "'") + ' ';
   var now = Date.now(), chat = db.settings.chat || 'normal';
-  if (!test && now - lastAnyCard < MIN_GAP[chat]) return null;
+  var gapBlocked = !test && now - lastAnyCard < MIN_GAP[chat] / timeScale;
   for (var i = 0; i < db.cards.length; i++) {
     var c = db.cards[i];
-    if (!cardInScope(c)) continue;
-    if (!test && lastShown[c.id] && now - lastShown[c.id] < COOLDOWN[chat]) continue;
+    if (!cardInScope(c) || (gapBlocked && c.cat !== 'objection')) continue;
+    if (!test && lastShown[c.id] && now - lastShown[c.id] < COOLDOWN[chat] / timeScale) continue;
     for (var j = 0; j < c.triggers.length; j++) {
       var t = c.triggers[j].toLowerCase().trim(); if (!t || t === '*') continue;
       if (trigRe(t).test(low)) { popCard(c, 'heard "' + t.replace(/\*$/, '') + '"'); return c; }
@@ -793,7 +793,7 @@ function showCard(c, how) {
   el.className = 'card'; el.style.setProperty('--cc', 'var(--c-' + c.cat + ')');
   var fu = c.fu || {};
   el.innerHTML = '<div class="acts"><button data-a="pin">Pin</button><button data-a="x" aria-label="Dismiss">✕</button></div>' +
-    '<div class="ty">' + esc(catName(c.cat) + (c.why ? ' · why ' + c.why : '')) + '</div><div class="hl">' + esc(c.head || c.title) + '</div>' +
+    '<div class="ty">' + esc(catName(c.cat) + (c.why && !/why/i.test(catName(c.cat)) ? ' · Why ' + c.why : '')) + '</div><div class="hl">' + esc(c.head || c.title) + '</div>' +
     (c.line ? '<div class="ln">' + esc(c.line) + '</div>' : '') +
     '<div class="more" style="display:none">' + ((c.points && c.points.length) ? '<ul>' + c.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
     (c.proof ? '<div class="fu"><b>Proof:</b> ' + esc(c.proof) + '</div>' : '') +
@@ -808,6 +808,9 @@ function showCard(c, how) {
     var m = el.querySelector('.more'); m.style.display = m.style.display === 'none' ? '' : 'none';
   };
   var feed = $('feed');
+  el.setAttribute('data-id', c.id);
+  var dup = feed.querySelector('.card[data-id="' + String(c.id).replace(/["\\]/g, '') + '"]');
+  if (dup) { if (dup.classList.contains('pinned')) { el.classList.add('pinned'); el.querySelector('[data-a=pin]').textContent = 'Unpin'; } dup.remove(); }
   feed.insertBefore(el, feed.firstChild);
   var cards = feed.querySelectorAll('.card'), unpinned = 0;
   for (var i = 0; i < cards.length; i++) {
@@ -837,10 +840,11 @@ function resetCall() {
   qualState = {}; whyState = {}; qualEvidence = {}; whySummary = {};
   ai.summary = ''; ai.asked = []; ai.lastSentLine = 0; ai.lastQ = 0; ai.calls = 0; ai.pendingCard = null; ai.justPopped = null; renderQual();
   Array.prototype.forEach.call($('feed').querySelectorAll('.card'), function (c) { c.remove(); }); $('feedEmpty').style.display = '';
-  setQuestion(null); $('aiPrev').textContent = ''; aiStatus(aiKey() ? 'Standing by' : 'Add your Anthropic key in Settings to switch me on');
+  setQuestion(null); $('aiPrev').textContent = ''; aiIdle();
 }
 function aiStartTimer() { aiStopTimer(); ai.timer = setInterval(function () { if (Date.now() - ai.lastReq > 12000) aiPause(); }, 3000); }
 function aiStopTimer() { if (ai.timer) { clearInterval(ai.timer); ai.timer = null; } }
+function aiIdle() { aiStatus(aiKey() ? 'Standing by' : 'Add your Anthropic key in Settings to switch me on'); }
 function aiStatus(t, thinking) { $('aiStateLine').textContent = t; $('aiWrap').classList.toggle('thinking', !!thinking); }
 
 function setQuestion(q) {
@@ -954,7 +958,7 @@ function aiRequest(afterCard, force) {
     '', 'Latest transcript:', recentTranscript() || '(nothing yet)'
   ].filter(function (l) { return l !== ''; }).join('\n');
   var body = {
-    model: MODEL, max_tokens: 1500,
+    model: MODEL, max_tokens: 3000,
     output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
     system: [
       { type: 'text', text: staticPrompt(), cache_control: { type: 'ephemeral' } },
@@ -974,7 +978,7 @@ function aiRequest(afterCard, force) {
     var secs = ((Date.now() - ai.lastReq) / 1000).toFixed(1);
     aiStatus('Listening · last read ' + secs + 's');
     $('aiState').textContent = 'Copilot checks this call: ' + ai.calls;
-    if (res.stop_reason === 'refusal') return;
+    if (res.stop_reason === 'refusal' || res.stop_reason === 'max_tokens') { $('aiState').textContent = 'Copilot skipped one check (' + res.stop_reason + ')'; return; }
     var txt = (res.content || []).filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join('');
     var out; try { out = JSON.parse(txt); } catch (e) { return; }
     applyAI(out, afterCard || force);
@@ -1019,7 +1023,7 @@ function applyAI(out, afterCard) {
   }
   var q = out.question;
   if (!q || !q.show || !q.text || !q.text.trim()) return;
-  if (!afterCard && Date.now() - ai.lastQ < Q_HOLD[chat]) return;
+  if (!afterCard && Date.now() - ai.lastQ < Q_HOLD[chat] / timeScale) return;
   for (var i = 0; i < ai.asked.length; i++) if (similar(ai.asked[i], q.text)) return;
   ai.asked.push(q.text); ai.lastQ = Date.now();
   setQuestion(q);
@@ -1040,7 +1044,7 @@ $('instrReset').onclick = function () { $('sInstr').value = DEFAULT_INSTR; toast
 var practice = { timer: null, queue: [] };
 $('practiceBtn').onclick = function () { $('practice').classList.toggle('open'); };
 $('practiceStop').onclick = function () { stopPractice(); log('Practice stopped.'); };
-function stopPractice() { if (practice.timer) { clearTimeout(practice.timer); practice.timer = null; } practice.queue = []; aiStopTimer(); $('practiceGo').disabled = false; }
+function stopPractice() { timeScale = 1; if (practice.timer) { clearTimeout(practice.timer); practice.timer = null; } practice.queue = []; aiStopTimer(); $('practiceGo').disabled = false; }
 $('practiceGo').onclick = function () {
   if (running) { log('Stop listening before starting a practice run.'); return; }
   var raw = $('practiceText').value.trim(); if (!raw) { log('Paste a transcript first.'); return; }
@@ -1053,10 +1057,10 @@ $('practiceGo').onclick = function () {
   $('practice').classList.remove('open');
   tick = tick || setInterval(function () { if (startedAt) $('timer').textContent = stamp(); }, 1000);
   log('Practice run: ' + parts.length + ' lines' + (aiKey() ? '' : ' (add your Anthropic key in Settings to see copilot questions)'));
-  var speed = +$('practiceSpeed').value || 2;
+  var speed = +$('practiceSpeed').value || 2; timeScale = speed;
   (function next() {
     var s = practice.queue.shift();
-    if (!s) { practice.timer = null; $('practiceGo').disabled = false; aiPause(true); log('Practice run finished and saved to History.'); if (tick) { clearInterval(tick); tick = null; }
+    if (!s) { practice.timer = null; timeScale = 1; $('practiceGo').disabled = false; aiPause(true); log('Practice run finished and saved to History.'); if (tick) { clearInterval(tick); tick = null; }
       db.calls.unshift({ at: startedAt, company: (db.current && db.current.company ? db.current.company + ' ' : '') + '(practice)', duration: stamp(), lines: lines.slice(), cards: shownThisCall.slice(), prep: db.current, summary: ai.summary, quals: qualState, whys: whyState });
       db.calls = db.calls.slice(0, 50); save(); return; }
     addFinal(s); matchCards(s);
@@ -1183,6 +1187,7 @@ function checkUpdate() {
   }).catch(function () {});
 }
 $('updBar').onclick = function () { location.replace(location.pathname + '?u=' + Date.now()); };
+aiIdle();
 checkUpdate();
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') checkUpdate(); });
 })();
