@@ -145,7 +145,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><h1>Prepare a call <span class="ver">v0.3</span></h1><p class="sub">Give the assistant context before you start. Everything stays on this device.</p></div>
+    <div><h1>Prepare a call <span class="ver">v0.3.1</span></h1><p class="sub">Give the assistant context before you start. Everything stays on this device.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button></div>
   </div>
   <div class="grid2">
@@ -588,22 +588,23 @@ var COOLDOWN = { quiet: 300000, normal: 150000, busy: 60000 };
 var MIN_GAP = { quiet: 45000, normal: 20000, busy: 0 };
 var lastAnyCard = 0;
 function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-function matchCards(text) {
+function matchCards(text, test) {
   var low = ' ' + text.toLowerCase() + ' ';
   var seg = db.current && db.current.segment;
   var now = Date.now(), chat = db.settings.chat || 'normal';
-  if (now - lastAnyCard < MIN_GAP[chat]) return;
+  if (!test && now - lastAnyCard < MIN_GAP[chat]) return null;
   for (var i = 0; i < db.cards.length; i++) {
     var c = db.cards[i];
     if (seg && c.segs && c.segs.length && c.segs.indexOf(seg) < 0) continue;
-    if (lastShown[c.id] && now - lastShown[c.id] < COOLDOWN[chat]) continue;
+    if (!test && lastShown[c.id] && now - lastShown[c.id] < COOLDOWN[chat]) continue;
     for (var j = 0; j < c.triggers.length; j++) {
       var t = c.triggers[j].toLowerCase().trim(); if (!t) continue;
       if (new RegExp('(^|[^a-z0-9])' + escRe(t) + '($|[^a-z0-9])').test(low)) {
-        lastShown[c.id] = now; lastAnyCard = now; showCard(c, t); return;
+        lastShown[c.id] = now; lastAnyCard = now; showCard(c, t); return c;
       }
     }
   }
+  return null;
 }
 function showCard(c, heard) {
   $('feedEmpty').style.display = 'none';
@@ -633,7 +634,15 @@ function showCard(c, heard) {
   }
   feed.scrollTop = 0;
 }
-$('simSend').onclick = function () { var t = $('simText').value.trim(); if (!t) return; addFinal(t); matchCards(t); $('simText').value = ''; };
+$('simSend').onclick = function () {
+  var t = $('simText').value.trim(); if (!t) return;
+  t = t.replace(/[\u2018\u2019]/g, "'");
+  addFinal(t); $('simText').value = '';
+  if (!db.cards.length) { log('You have no battle cards yet, so nothing can pop up. Add one in Battle cards.'); return; }
+  var hit = matchCards(t, true);
+  if (hit) log('Matched battle card: ' + hit.title);
+  else log('No card matched. Your cards listen for: ' + db.cards.map(function (c) { return c.triggers.join(', '); }).filter(Boolean).join(' / '));
+};
 $('simText').onkeydown = function (e) { if (e.key === 'Enter') $('simSend').onclick(); };
 
 /* ---------------- LIVE: listener (from v0.2) ---------------- */
