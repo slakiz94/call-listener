@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Call Listener</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #181b22;
+    --line: #2a2f3a;
+    --text: #e8eaef;
+    --muted: #8a91a0;
+    --accent: #4ade80;
+    --warn: #fbbf24;
+    --bad: #f87171;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { display: flex; flex-direction: column; padding: 16px; padding-top: max(16px, env(safe-area-inset-top)); gap: 12px; }
+
+  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; font-weight: 600; flex: 1; }
+  .ver { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .status { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--muted); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); }
+  .dot.live { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  .dot.connecting { background: var(--warn); }
+  .dot.error { background: var(--bad); }
+
+  button { font: inherit; font-size: 17px; border: 0; border-radius: 12px; padding: 14px 22px;
+    cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .primary { background: var(--accent); color: #0b1a10; font-weight: 600; min-width: 150px; }
+  .primary.stop { background: var(--bad); color: #fff; }
+  .ghost { background: var(--panel); color: var(--text); border: 1px solid var(--line); }
+
+  .meter { height: 8px; background: var(--panel); border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
+  .meter > div { height: 100%; width: 0%; background: var(--accent); transition: width 80ms linear; }
+
+  #transcript { flex: 1; overflow-y: auto; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px; font-size: 20px; line-height: 1.5; -webkit-overflow-scrolling: touch; }
+  #transcript p { margin: 0 0 10px; }
+  #transcript .time { color: var(--muted); font-size: 13px; margin-right: 8px; font-variant-numeric: tabular-nums; }
+  #interim { color: var(--muted); font-style: italic; }
+  .empty { color: var(--muted); font-size: 17px; }
+
+  .settings { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: none; gap: 10px; flex-direction: column; }
+  .settings.open { display: flex; }
+  .settings label { font-size: 14px; color: var(--muted); }
+  .settings input { font: inherit; font-size: 17px; padding: 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--text); width: 100%; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .note { font-size: 13px; color: var(--muted); margin: 0; }
+  #log { font-size: 13px; color: var(--muted); min-height: 1em; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Call Listener <span class="ver">v0.2</span></h1>
+  <div class="status"><span class="dot" id="dot"></span><span id="statusText">Idle</span></div>
+</header>
+
+<div class="settings" id="settings">
+  <label for="dgKey">Deepgram API key</label>
+  <input id="dgKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your key here">
+  <p class="note">Saved on this iPad only. It never goes anywhere except Deepgram.</p>
+  <div class="row">
+    <button class="primary" id="saveKey">Save key</button>
+    <button class="ghost" id="closeSettings">Close</button>
+  </div>
+</div>
+
+<div class="row">
+  <button class="primary" id="toggle">Start listening</button>
+  <button class="ghost" id="clear">Clear</button>
+  <button class="ghost" id="copy">Copy text</button>
+  <button class="ghost" id="openSettings">Settings</button>
+</div>
+
+<div class="meter" title="Mic level"><div id="level"></div></div>
+<div id="log"></div>
+
+<div id="transcript">
+  <div class="empty" id="empty">Tap "Start listening" and allow the microphone. What it hears will appear here.</div>
+  <div id="finals"></div>
+  <p id="interim"></p>
+</div>
+
+<script>
+(function () {
+  var TARGET_RATE = 16000;
+  var KEY_STORE = 'callListener.deepgramKey';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var dot = $('dot'), statusText = $('statusText'), toggleBtn = $('toggle');
+  var finals = $('finals'), interim = $('interim'), empty = $('empty');
+  var levelBar = $('level'), logEl = $('log'), box = $('transcript');
+
+  var ws = null, ctx = null, stream = null, source = null, processor = null, keepAlive = null;
+  var running = false, startedAt = 0, wakeLock = null;
+
+  // ---- key storage (wrapped: storage can be blocked in private browsing) ----
+  function getKey() { try { return localStorage.getItem(KEY_STORE) || ''; } catch (e) { return ''; } }
+  function setKey(k) { try { localStorage.setItem(KEY_STORE, k); return true; } catch (e) { return false; } }
+
+  function setStatus(state, text) {
+    dot.className = 'dot' + (state ? ' ' + state : '');
+    statusText.textContent = text;
+  }
+  function log(msg) { logEl.textContent = msg || ''; }
+
+  function openSettings() { $('settings').classList.add('open'); $('dgKey').value = getKey(); }
+  function closeSettings() { $('settings').classList.remove('open'); }
+
+  $('openSettings').onclick = openSettings;
+  $('closeSettings').onclick = closeSettings;
+  $('saveKey').onclick = function () {
+    var k = $('dgKey').value.trim();
+    if (!k) { log('Paste a key first.'); return; }
+    if (!setKey(k)) { log('Could not save the key (private browsing?). It will work until you close the page.'); window.__dgKey = k; }
+    else log('Key saved.');
+    closeSettings();
+  };
+
+  $('clear').onclick = function () { finals.innerHTML = ''; interim.textContent = ''; empty.style.display = ''; };
+  $('copy').onclick = function () {
+    var text = Array.prototype.map.call(finals.querySelectorAll('p'), function (p) { return p.textContent; }).join('\n');
+    if (!text) { log('Nothing to copy yet.'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { log('Copied.'); }, function () { log('Copy failed.'); });
+    } else { log('Copy not supported on this browser.'); }
+  };
+
+  toggleBtn.onclick = function () { running ? stop() : start(); };
+
+  function stamp() {
+    var s = Math.floor((Date.now() - startedAt) / 1000);
+    var m = Math.floor(s / 60); s = s % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function addFinal(text) {
+    empty.style.display = 'none';
+    var p = document.createElement('p');
+    var t = document.createElement('span');
+    t.className = 'time'; t.textContent = stamp();
+    p.appendChild(t);
+    p.appendChild(document.createTextNode(text));
+    finals.appendChild(p);
+  }
+
+  function scrollDown() { box.scrollTop = box.scrollHeight; }
+
+  // ---- downsample Float32 mic audio to 16-bit PCM at 16 kHz ----
+  function toPCM16(input, inRate) {
+    var ratio = inRate / TARGET_RATE;
+    var outLen = Math.floor(input.length / ratio);
+    var out = new Int16Array(outLen);
+    var pos = 0;
+    for (var i = 0; i < outLen; i++) {
+      var next = Math.floor((i + 1) * ratio), sum = 0, count = 0;
+      for (var j = pos; j < next && j < input.length; j++) { sum += input[j]; count++; }
+      var v = count ? sum / count : 0;
+      v = Math.max(-1, Math.min(1, v));
+      out[i] = v < 0 ? v * 0x8000 : v * 0x7FFF;
+      pos = next;
+    }
+    return out.buffer;
+  }
+
+  // ---- keep the screen awake while listening (iPadOS 16.4+ in Safari, 18.4+ from Home Screen) ----
+  function lockScreenOn() {
+    if (!('wakeLock' in navigator)) return;
+    navigator.wakeLock.request('screen').then(function (l) { wakeLock = l; }, function () {});
+  }
+  function releaseScreen() { if (wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; } }
+  document.addEventListener('visibilitychange', function () {
+    if (!running) return;
+    if (document.visibilityState === 'visible') {
+      lockScreenOn();
+      if (ctx && ctx.state !== 'running' && ctx.resume) ctx.resume();
+    } else {
+      log('Keep this page on screen: iPad pauses the mic when you switch apps or lock the screen.');
+    }
+  });
+
+  function start() {
+    var key = getKey() || window.__dgKey;
+    if (!key) { log('Add your Deepgram key in Settings first.'); openSettings(); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setStatus('error', 'No mic access');
+      log('This page needs to be opened over https:// for the mic to work.');
+      return;
+    }
+
+    running = true;
+    toggleBtn.textContent = 'Stop';
+    toggleBtn.classList.add('stop');
+    setStatus('connecting', 'Starting mic…');
+    log('');
+
+    // AudioContext must be created inside the tap on iOS
+    var AC = window.AudioContext || window.webkitAudioContext;
+    ctx = new AC();
+    if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+    lockScreenOn();
+
+    navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true }
+    }).then(function (s) {
+      if (!running) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+      stream = s;
+      if (ctx && ctx.state !== 'running' && ctx.resume) ctx.resume();
+      connect(key);
+    }).catch(function (err) {
+      setStatus('error', 'Mic blocked');
+      log('Microphone permission was refused: ' + (err && err.message ? err.message : err));
+      cleanup();
+    });
+  }
+
+  function connect(key) {
+    setStatus('connecting', 'Connecting to Deepgram…');
+    var params = [
+      'model=nova-3', 'language=en', 'smart_format=true', 'punctuate=true',
+      'interim_results=true', 'endpointing=300',
+      'encoding=linear16', 'sample_rate=' + TARGET_RATE, 'channels=1'
+    ].join('&');
+
+    try {
+      // Browsers can't set headers on websockets, so the key goes in the subprotocol
+      ws = new WebSocket('wss://api.deepgram.com/v1/listen?' + params, ['token', key]);
+    } catch (e) {
+      setStatus('error', 'Connection failed'); log(String(e)); cleanup(); return;
+    }
+    ws.binaryType = 'arraybuffer';
+
+    ws.onopen = function () {
+      startedAt = Date.now();
+      setStatus('live', 'Listening');
+      startAudio();
+      keepAlive = setInterval(function () {
+        if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'KeepAlive' }));
+      }, 8000);
+    };
+
+    ws.onmessage = function (ev) {
+      var data;
+      try { data = JSON.parse(ev.data); } catch (e) { return; }
+      if (data.type !== 'Results' || !data.channel) return;
+      var alt = data.channel.alternatives && data.channel.alternatives[0];
+      var text = alt ? alt.transcript : '';
+      if (data.is_final) {
+        if (text) addFinal(text);
+        interim.textContent = '';
+      } else {
+        interim.textContent = text;
+        if (text) empty.style.display = 'none';
+      }
+      scrollDown();
+    };
+
+    ws.onerror = function () {
+      setStatus('error', 'Deepgram error');
+      log('Could not reach Deepgram. Check the key in Settings and your internet.');
+    };
+
+    ws.onclose = function (ev) {
+      if (running) {
+        setStatus('error', 'Disconnected');
+        if (ev.code === 1008 || ev.code === 4001 || ev.code === 1006) {
+          log('Deepgram closed the connection (code ' + ev.code + '). Usually a wrong or expired key.');
+        } else {
+          log('Connection closed (code ' + ev.code + ').');
+        }
+        cleanup();
+      }
+    };
+  }
+
+  function startAudio() {
+    source = ctx.createMediaStreamSource(stream);
+    // ScriptProcessor is old but works on older iPads where AudioWorklet may not
+    processor = ctx.createScriptProcessor(4096, 1, 1);
+    processor.onaudioprocess = function (e) {
+      var input = e.inputBuffer.getChannelData(0);
+      var peak = 0;
+      for (var i = 0; i < input.length; i += 16) { var a = Math.abs(input[i]); if (a > peak) peak = a; }
+      levelBar.style.width = Math.min(100, Math.round(peak * 140)) + '%';
+      if (ws && ws.readyState === 1) ws.send(toPCM16(input, ctx.sampleRate));
+    };
+    source.connect(processor);
+    processor.connect(ctx.destination); // needed on iOS to keep processing; output is silent
+  }
+
+  function stop() {
+    running = false;
+    if (ws && ws.readyState === 1) {
+      try { ws.send(JSON.stringify({ type: 'CloseStream' })); } catch (e) {}
+    }
+    setStatus('', 'Stopped');
+    cleanup();
+  }
+
+  function cleanup() {
+    running = false;
+    releaseScreen();
+    toggleBtn.textContent = 'Start listening';
+    toggleBtn.classList.remove('stop');
+    levelBar.style.width = '0%';
+    if (keepAlive) { clearInterval(keepAlive); keepAlive = null; }
+    if (processor) { try { processor.disconnect(); } catch (e) {} processor.onaudioprocess = null; processor = null; }
+    if (source) { try { source.disconnect(); } catch (e) {} source = null; }
+    if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+    if (ctx) { try { ctx.close(); } catch (e) {} ctx = null; }
+    var w = ws; ws = null;
+    if (w) setTimeout(function () { try { w.close(); } catch (e) {} }, 500);
+  }
+
+  if (!getKey()) log('First time? Tap Settings and paste your Deepgram key.');
+})();
+</script>
+</body>
+</html>
