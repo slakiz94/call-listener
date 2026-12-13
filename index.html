@@ -223,7 +223,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(124,131,2
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><h1>Prepare a call <span class="ver">v0.6.1</span></h1><p class="sub">Give the assistant context before you start. Everything stays on this device.</p></div>
+    <div><h1>Prepare a call <span class="ver">v0.6.2</span></h1><p class="sub">Give the assistant context before you start. Everything stays on this device.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button></div>
   </div>
   <div class="grid2">
@@ -310,6 +310,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(124,131,2
   </div>
 
   <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+    <h2>Names to recognise</h2>
+    <p class="hint">Product, company and jargon words the transcription should listen out for, so they are spelled right (for example Onfido, KYB, UBO). Comma separated, up to 50. Leave empty to use your product and competitor card titles.</p>
+    <textarea id="sKeyterms" style="min-height:90px;font-size:15px" placeholder="e.g. Onfido, ThreatMetrix, KYB, UBO, MLRO"></textarea>
+  </div>
+
+  <div class="panel" style="display:flex;flex-direction:column;gap:12px">
     <h2>Instructions for the assistant</h2>
     <p class="hint">How you sell and what good suggestions look like. Claude reads this before every suggestion, along with your company profile, battle cards and the call prep.</p>
     <textarea id="sInstr" style="min-height:300px;font-size:15px"></textarea>
@@ -370,6 +376,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(124,131,2
     <label class="f">Trigger phrases (comma separated)<input type="text" id="eTrig" placeholder="e.g. ongoing monitoring, perpetual kyc, re-screen*"></label>
     <p class="hint">End a word with * to catch its variations: "onboard*" matches onboard, onboarding and onboarded.</p>
     <p class="hint">The card pops up when any of these is heard. Use a few short variations of how people actually say it.</p>
+    <label class="f">Sounds like (how the transcript might mishear it, comma separated)<input type="text" id="eSounds" placeholder="e.g. on fido, threat matrix, lexus nexus"></label>
+    <p class="hint">Live transcription can mishear names. Add the wrong versions you've seen and the card still pops.</p>
     <label class="f">Headline on the card<input type="text" id="eHead" placeholder="Short, 8 words or fewer"></label>
     <label class="f">What to say or ask (one line)<input type="text" id="eLine" placeholder="The single most useful thing to say at that moment"></label>
     <label class="f">Key points (one per line, up to three)<textarea id="ePoints"></textarea></label>
@@ -555,7 +563,7 @@ function renderLibrary() {
   });
   $('libList').innerHTML = list.length ? list.map(function (c) {
     return '<button class="bc" data-id="' + c.id + '" style="--cc:var(--c-' + c.cat + ')"><span class="tag cat">' + esc(catName(c.cat)) + (c.sample ? ' · sample' : '') + '</span>' +
-      '<span class="t">' + esc(c.title) + '</span><span class="trig">Listens for: ' + esc(c.triggers.join(', ') || 'nothing yet') + '</span></button>';
+      '<span class="t">' + esc(c.title) + '</span><span class="trig">Listens for: ' + esc(c.triggers.concat(c.sounds || []).join(', ') || 'nothing yet') + '</span></button>';
   }).join('') : '<div class="empty">No cards here yet. Tap "+ New card" to write your first.</div>';
 }
 $('libCats').onclick = function (e) { var b = e.target.closest('button'); if (b) { libCat = b.getAttribute('data-c'); renderLibrary(); } };
@@ -570,7 +578,7 @@ function openEditor(id) {
   editing = c ? c.id : null;
   c = c || { cat: libCat !== 'all' ? libCat : 'product', title: '', triggers: [], head: '', line: '', points: [], proof: '', q: '', land: '', segs: [] };
   $('edTitle').textContent = editing ? 'Edit battle card' : 'New battle card';
-  $('eTitle').value = c.title; $('eCat').value = c.cat; $('eTrig').value = c.triggers.join(', ');
+  $('eTitle').value = c.title; $('eCat').value = c.cat; $('eTrig').value = c.triggers.join(', '); $('eSounds').value = (c.sounds || []).join(', ');
   $('eHead').value = c.head; $('eLine').value = c.line; $('ePoints').value = (c.points || []).join('\n');
   $('eProof').value = c.proof || ''; $('eQ').value = c.q || ''; $('eLand').value = c.land || '';
   var fu = c.fu || {}; $('eFuM').value = fu.m || ''; $('eFuI').value = fu.i || ''; $('eFuV').value = fu.v || ''; $('eWhy').value = c.why || '';
@@ -591,6 +599,7 @@ $('edSave').onclick = function () {
   var title = $('eTitle').value.trim(); if (!title) { toast('Give the card a title'); return; }
   var card = { id: editing || uid(), cat: $('eCat').value, title: title,
     triggers: $('eTrig').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+    sounds: $('eSounds').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
     head: $('eHead').value.trim() || title, line: $('eLine').value.trim(),
     points: $('ePoints').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 3),
     proof: $('eProof').value.trim(), q: $('eQ').value.trim(), land: $('eLand').value.trim(), segs: edSegs.slice(),
@@ -615,6 +624,7 @@ function renderSettings() {
   $('sCompany').value = p.company || ''; $('sOffer').value = p.offer || ''; $('sSegments').value = (p.segments || []).join(', ');
   $('sWhyChange').value = p.whyChange || ''; $('sWhyNow').value = p.whyNow || ''; $('sWhyUs').value = p.whyUs || '';
   $('fwName').value = db.framework.name || '';
+  $('sKeyterms').value = (db.keyterms || []).join(', ');
   fwDraft = db.framework.items.map(function (x) { return { k: x.k, label: x.label, hint: x.hint }; });
   renderFw();
   $('kDeepgram').value = lsGet(DG_KEY) || ''; $('kAnthropic').value = lsGet(AN_KEY) || '';
@@ -640,6 +650,7 @@ $('saveSettings').onclick = function () {
     whyChange: $('sWhyChange').value.trim(), whyNow: $('sWhyNow').value.trim(), whyUs: $('sWhyUs').value.trim() };
   db.framework = { name: $('fwName').value.trim() || 'Qualification', items: fwDraft.filter(function (x) { return x.label.trim(); }) };
   db.instructions = $('sInstr').value;
+  db.keyterms = $('sKeyterms').value.split(/[,\n]/).map(function (s) { return s.trim(); }).filter(Boolean);
   db.settings.chat = $('sChat').value; db.settings.size = $('sSize').value;
   document.documentElement.style.setProperty('--fs', db.settings.size);
   var dk = $('kDeepgram').value.trim(), ak = $('kAnthropic').value.trim();
@@ -647,7 +658,7 @@ $('saveSettings').onclick = function () {
   save(); if (!running && !ai.inFlight) aiIdle(); toast('Settings saved');
 };
 $('exportBtn').onclick = function () {
-  var data = JSON.stringify({ app: 'call-copilot', v: 1, profile: db.profile, framework: db.framework, cards: db.cards, instructions: db.instructions });
+  var data = JSON.stringify({ app: 'call-copilot', v: 1, profile: db.profile, framework: db.framework, cards: db.cards, instructions: db.instructions, keyterms: db.keyterms || [] });
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(data).then(function () { toast('Copied. Paste it somewhere safe.'); }, function () { showExport(data); });
   else showExport(data);
 };
@@ -658,7 +669,7 @@ function cleanCard(c, i) {
   function arr(v) { return Array.isArray(v) ? v.map(str).filter(function (x) { return x.trim(); }) : (typeof v === 'string' && v.trim() ? v.split(',').map(function (x) { return x.trim(); }) : []); }
   var fu = c.fu && typeof c.fu === 'object' ? c.fu : {};
   var known = CATS.some(function (k) { return k.id === c.cat; });
-  return { id: str(c.id) || ('c' + Date.now().toString(36) + i), cat: known ? c.cat : 'usecase', title: str(c.title), triggers: arr(c.triggers),
+  return { id: str(c.id) || ('c' + Date.now().toString(36) + i), cat: known ? c.cat : 'usecase', title: str(c.title), triggers: arr(c.triggers), sounds: arr(c.sounds),
     head: str(c.head), line: str(c.line), points: arr(c.points).slice(0, 3), proof: str(c.proof), q: str(c.q), land: str(c.land), segs: arr(c.segs),
     fu: { m: str(fu.m), i: str(fu.i), v: str(fu.v) }, why: ['change', 'now', 'us'].indexOf(c.why) >= 0 ? c.why : '' };
 }
@@ -673,6 +684,7 @@ function importData(text) {
   if (d.framework && Array.isArray(d.framework.items) && d.framework.items.length) db.framework = { name: d.framework.name || 'Framework', items: d.framework.items };
   db.cards = cards;
   if (typeof d.instructions === 'string' && d.instructions.trim()) db.instructions = d.instructions;
+  if (Array.isArray(d.keyterms)) db.keyterms = d.keyterms.map(String).map(function (x) { return x.trim(); }).filter(Boolean);
   if (db.current) db.current.segment = '';
   save(); renderSettings(); if (typeof renderLibrary === 'function') renderLibrary(); if (typeof renderPrep === 'function') renderPrep();
   toast('Imported ' + cards.length + ' battle cards');
@@ -772,9 +784,10 @@ function matchCards(text, test) {
     var c = db.cards[i];
     if (!cardInScope(c) || (gapBlocked && c.cat !== 'objection')) continue;
     if (!test && lastShown[c.id] && now - lastShown[c.id] < COOLDOWN[chat] / timeScale) continue;
-    for (var j = 0; j < c.triggers.length; j++) {
-      var t = c.triggers[j].toLowerCase().trim(); if (!t || t === '*') continue;
-      if (trigRe(t).test(low)) { popCard(c, 'heard "' + t.replace(/\*$/, '') + '"'); return c; }
+    var trs = c.sounds && c.sounds.length ? c.triggers.concat(c.sounds) : c.triggers;
+    for (var j = 0; j < trs.length; j++) {
+      var t = String(trs[j]).toLowerCase().trim(); if (!t || t === '*') continue;
+      if (trigRe(t).test(low)) { popCard(c, 'heard "' + t.replace(/\*$/, '') + '"' + (j >= c.triggers.length ? ' (sounds like)' : '')); return c; }
     }
   }
   return null;
@@ -882,6 +895,7 @@ function staticPrompt() {
     '',
     'JOB 2: THE RIGHT BATTLE CARD',
     'When one battle card clearly fits what the buyer has just said and it is not in the recently shown list, put its exact title in battle_card. Otherwise return "". Battle cards also pop automatically on trigger phrases.',
+    'Live transcription often mishears names and jargon (for example "on fido" for Onfido, "six selling" for SIQ selling). Match battle cards by what the speaker meant, not the exact spelling, but only when you are confident.',
     'When a battle card has just popped, or you pick one, make your question build on it: adapt its follow-up questions to this buyer.',
     '',
     'ALSO, EVERY TURN',
@@ -1116,10 +1130,22 @@ function start() {
     stream = s; if (ctx && ctx.state !== 'running' && ctx.resume) ctx.resume(); connect(key);
   }).catch(function (err) { log('Microphone permission was refused: ' + (err && err.message ? err.message : err)); cleanup(); });
 }
+function keytermList() {
+  var src = (db.keyterms && db.keyterms.length) ? db.keyterms : db.cards.filter(function (c) { return c.cat === 'competitor' || c.cat === 'product'; })
+    .map(function (c) { return c.title.replace(/\(.*?\)/g, '').replace(/^Competitor:\s*/i, '').trim(); });
+  var out = [], seen = {}, chars = 0;
+  for (var i = 0; i < src.length && out.length < 50; i++) {
+    var t = String(src[i]).replace(/[,;:\n]/g, ' ').replace(/\s+/g, ' ').trim(); if (!t || t.length > 40 || seen[t.toLowerCase()]) continue;
+    if (chars + t.length > 900) break;   // stays well under Deepgram's 500-token keyterm cap
+    seen[t.toLowerCase()] = 1; out.push(t); chars += t.length;
+  }
+  return out;
+}
+function keytermParams() { return keytermList().map(function (t) { return 'keyterm=' + encodeURIComponent(t); }); }
 function connect(key) {
   log('Connecting…');
   var params = ['model=nova-3', 'language=en', 'smart_format=true', 'punctuate=true', 'interim_results=true', 'endpointing=300', 'utterance_end_ms=1000', 'vad_events=true',
-    'encoding=linear16', 'sample_rate=' + TARGET_RATE, 'channels=1'].join('&');
+    'encoding=linear16', 'sample_rate=' + TARGET_RATE, 'channels=1'].concat(keytermParams()).join('&');
   try { ws = new WebSocket('wss://api.deepgram.com/v1/listen?' + params, ['token', key]); }
   catch (e) { log(String(e)); cleanup(); return; }
   ws.binaryType = 'arraybuffer';
