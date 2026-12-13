@@ -150,7 +150,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><h1>Prepare a call <span class="ver">v0.4.1</span></h1><p class="sub">Give the assistant context before you start. Everything stays on this device.</p></div>
+    <div><h1>Prepare a call <span class="ver">v0.5</span></h1><p class="sub">Give the assistant context before you start. Everything stays on this device.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button></div>
   </div>
   <div class="grid2">
@@ -295,6 +295,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
     <label class="f">Proof points and stats<textarea id="eProof" placeholder="Customer results, numbers, case studies"></textarea></label>
     <div class="grid2">
       <label class="f">Killer question<input type="text" id="eQ"></label>
+      <label class="f">Which why does this card serve?<select id="eWhy"><option value="">Not set</option><option value="change">Why change</option><option value="now">Why now</option><option value="us">Why us</option></select></label>
+    </div>
+    <p class="hint" style="margin-top:4px">Follow-up questions: one of each, to climb the ladder. No Background questions here.</p>
+    <div class="grid2">
+      <label class="f">Motivation question<input type="text" id="eFuM"></label>
+      <label class="f">Impact question<input type="text" id="eFuI"></label>
+    </div>
+    <div class="grid2">
+      <label class="f">Value question<input type="text" id="eFuV"></label>
       <label class="f">Landmines (what not to say)<input type="text" id="eLand"></label>
     </div>
     <div class="f" style="display:flex;flex-direction:column;gap:6px"><span class="hint" style="font-size:14px">Segments (none selected = all)</span><div class="chips" id="eSegs"></div></div>
@@ -336,7 +345,7 @@ var MEDDICC = [
   { k: 'C', label: 'Competition', hint: 'Alternatives, including doing nothing' }
 ];
 var CALL_TYPES = ['Discovery', 'Demo', 'Follow-up', 'Negotiation'];
-var DEFAULT_INSTR = [
+var OLD_INSTR_V04 = [
   'HOW I SELL',
   'Every deal rests on three whys. Help me uncover all three:',
   '- Why change: why are they looking to change, or to put a solution in place at all? What is wrong with how things work today?',
@@ -358,6 +367,7 @@ var DEFAULT_INSTR = [
   'STYLE',
   'Write lines I could say out loud naturally, in British English. One question at a time, short and open.'
 ].join('\n');
+var DEFAULT_INSTR = "HOW I SELL\nI run question-led discovery. My job on a call is to help the buyer discover, in their own words, why they should change, why now, and why us, in that order. I lose far more deals to \"no decision\" than to competitors, so why change and why now matter more than why us.\n\nTHE THREE WHYS\n- Why change: what is wrong or at risk with how they work today, what it costs, and who feels it. Established only when the BUYER has named a specific problem and its cost.\n- Why now: a dated event or deadline that forces a decision, or a cost that grows every week. Strong examples: a regulatory deadline they must meet; their current provider being switched off weeks before they need to onboard customers somewhere new. Types to listen for: deadline, event, compounding cost, new person or priority. If no why now has come up by the middle of the call, prompt me to find one.\n- Why us: their decision criteria, and which of our strengths meet needs they have already stated. Never suggest a why-us point before the buyer has stated a need it answers.\n\nQUESTION TYPES (label every suggested question with exactly one)\n- Background: facts about their situation (volumes, process, tools, people). Use sparingly. Never suggest one that a quick look at their website or the call prep notes would answer.\n- Motivation: why this matters to them and the business: the problem, the goal, what is driving it, their personal stake.\n- Impact: the cost and consequences of the problem, who it hurts, and what happens if nothing changes. Push for a number, a risk or a name.\n- Need: what must be true for them, and by when.\n- Value: what solving it is worth to the business and to them personally, in their words.\n\nCHOOSING THE NEXT QUESTION\nMove the buyer one step up the ladder: Background, Motivation, Impact, Need, Value. Base the next question on what the buyer just said:\n- They gave a plain fact: suggest Motivation.\n- They hinted at a problem (\"it's quite manual\", \"we've had some findings\"): suggest Motivation to open it up, then Impact.\n- They named a problem: suggest Impact.\n- They gave a cost or consequence: suggest Need (what has to change, and by when).\n- They gave a date or deadline: suggest Impact of missing it, then Value.\n- They stated a requirement: suggest Value.\n- They described the benefit themselves: suggest linking one of our strengths to it, then a confirming Value question.\nWhen one problem reaches Value, go back to Motivation to open the next problem. Aim for three or four problems in a call.\nIf I have asked two Background questions in a row, the next suggestion must be Motivation or Impact.\nIf I start pitching before the buyer has said what the problem costs, show a risk card telling me to ask an Impact question first.\n\nOBJECTIONS\nTreat an objection as a sign that a why is missing. Never suggest arguing, discounting or a long answer. Suggest: pause, acknowledge in a few words, then ONE question:\n- Price (\"you're too expensive\"): a Value or Impact question that compares the price with the cost of the problem.\n- Incumbent (\"we already have a provider\") or build (\"we built it ourselves\"): a Motivation question about what they would change, or an Impact question about the cost of keeping it.\n- Timing (\"not a priority\"): an Impact question about what happens if nothing changes before their deadline.\n- Risk (privacy, friction, integration): a Need question about what they would need to see.\n- Indecision (\"let me think about it\"): a Need question about the one thing they need to be sure of; then offer a clear recommendation and a small, low-risk next step.\nIf a battle card covers the objection, build on its question rather than repeating it.\n\nWHAT GOOD LOOKS LIKE\n- One question at a time. Open, not yes/no. Short enough to say in one breath.\n- Reuse the buyer's own words.\n- Product facts and proof only after the buyer has stated a need they answer.\n- Count \"doing nothing\" and \"building it ourselves\" as competitors.\n- Near the end of the call, suggest a next step that has a date and names who else should be involved.\n\nSTYLE\nWrite lines I could say out loud naturally, in British English. Warm, plain and confident. No jargon the buyer has not used first.";
 
 function sampleData() {
   return {
@@ -397,7 +407,7 @@ function load() {
   if (raw) { try { db = JSON.parse(raw); } catch (e) { db = null; } }
   if (!db) db = sampleData();
   db.settings = db.settings || { chat: 'normal', size: '1' };
-  if (typeof db.instructions !== 'string') db.instructions = DEFAULT_INSTR;
+  if (typeof db.instructions !== 'string' || db.instructions === OLD_INSTR_V04) db.instructions = DEFAULT_INSTR;
   db.calls = db.calls || [];
   if (!db.framework || !db.framework.items) db.framework = { name: 'MEDDICC', items: MEDDICC.slice() };
 }
@@ -481,6 +491,7 @@ function openEditor(id) {
   $('eTitle').value = c.title; $('eCat').value = c.cat; $('eTrig').value = c.triggers.join(', ');
   $('eHead').value = c.head; $('eLine').value = c.line; $('ePoints').value = (c.points || []).join('\n');
   $('eProof').value = c.proof || ''; $('eQ').value = c.q || ''; $('eLand').value = c.land || '';
+  var fu = c.fu || {}; $('eFuM').value = fu.m || ''; $('eFuI').value = fu.i || ''; $('eFuV').value = fu.v || ''; $('eWhy').value = c.why || '';
   edSegs = (c.segs || []).slice(); renderEdSegs();
   $('edDelete').style.visibility = editing ? 'visible' : 'hidden';
   $('sheetBg').classList.add('open');
@@ -500,7 +511,8 @@ $('edSave').onclick = function () {
     triggers: $('eTrig').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
     head: $('eHead').value.trim() || title, line: $('eLine').value.trim(),
     points: $('ePoints').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 3),
-    proof: $('eProof').value.trim(), q: $('eQ').value.trim(), land: $('eLand').value.trim(), segs: edSegs.slice() };
+    proof: $('eProof').value.trim(), q: $('eQ').value.trim(), land: $('eLand').value.trim(), segs: edSegs.slice(),
+    fu: { m: $('eFuM').value.trim(), i: $('eFuI').value.trim(), v: $('eFuV').value.trim() }, why: $('eWhy').value };
   var replaced = false;
   db.cards = db.cards.map(function (c) { if (c.id === card.id) { replaced = true; return card; } return c; });
   if (!replaced) db.cards.unshift(card);
@@ -654,11 +666,12 @@ function showCard(c, heard) {
   var el = document.createElement('div');
   el.className = 'card'; el.style.setProperty('--cc', 'var(--c-' + c.cat + ')');
   el.innerHTML = '<div class="acts"><button data-a="pin">Pin</button><button data-a="x">✕</button></div>' +
-    '<div class="ty">' + esc(c.ai ? c.typeLabel : catName(c.cat)) + '</div><div class="hl">' + esc(c.head || c.title) + '</div>' +
+    '<div class="ty">' + esc(c.ai ? c.typeLabel : catName(c.cat) + (c.why ? ' · why ' + c.why : '')) + '</div><div class="hl">' + esc(c.head || c.title) + '</div>' +
     (c.line ? '<div class="ln">' + esc(c.line) + '</div>' : '') +
     '<div class="more" style="display:none">' + ((c.points && c.points.length) ? '<ul>' + c.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
     (c.proof ? '<div class="ln" style="margin-top:10px;font-size:calc(17px*var(--fs))">Proof: ' + esc(c.proof) + '</div>' : '') +
     (c.q ? '<div class="ln" style="margin-top:8px;font-size:calc(17px*var(--fs))">Ask: ' + esc(c.q) + '</div>' : '') +
+    (c.fu ? [['m', 'Motivation'], ['i', 'Impact'], ['v', 'Value']].map(function (f) { return c.fu[f[0]] ? '<div class="ln" style="margin-top:8px;font-size:calc(17px*var(--fs))"><b style="color:var(--cc)">' + f[1] + ':</b> ' + esc(c.fu[f[0]]) + '</div>' : ''; }).join('') : '') +
     (c.land ? '<div class="ln" style="margin-top:8px;font-size:calc(17px*var(--fs));color:var(--bad)">Avoid: ' + esc(c.land) + '</div>' : '') + '</div>' +
     '<div class="src">' + (c.ai ? 'Claude' + (c.why ? ' · ' + esc(c.why) : '') : 'Heard "' + esc(heard) + '" · battle card: ' + esc(c.title) + ' · tap for more') + '</div>';
   el.onclick = function (e) {
@@ -711,7 +724,8 @@ function staticPrompt() {
   var cards = db.cards.map(function (c) {
     return '- [' + catName(c.cat) + '] ' + c.title + (c.segs && c.segs.length ? ' (segments: ' + c.segs.join(', ') + ')' : '') +
       (c.line ? '\n  Say/ask: ' + c.line : '') + (c.points && c.points.length ? '\n  Points: ' + c.points.join('; ') : '') +
-      (c.proof ? '\n  Proof: ' + c.proof : '') + (c.q ? '\n  Killer question: ' + c.q : '') + (c.land ? '\n  Avoid: ' + c.land : '');
+      (c.proof ? '\n  Proof: ' + c.proof : '') + (c.q ? '\n  Killer question: ' + c.q : '') + (c.land ? '\n  Avoid: ' + c.land : '') +
+      (c.why ? '\n  Serves: why ' + c.why : '') + (c.fu && (c.fu.m || c.fu.i || c.fu.v) ? '\n  Follow-ups: Motivation: ' + (c.fu.m || '-') + ' / Impact: ' + (c.fu.i || '-') + ' / Value: ' + (c.fu.v || '-') : '');
   }).join('\n');
   return [
     'You are a live sales-call copilot. You sit beside a salesperson during a call and, every few seconds, read the latest transcript and decide whether one short suggestion card would genuinely help them in the next 30 seconds.',
