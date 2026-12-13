@@ -310,6 +310,39 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 .pcard .b-left{flex:1}.pcard .b-cols{flex:1.6}
 @media(max-width:760px){.pcard .c-main{flex-direction:column}}
 .addlist .chip{font-size:14px}
+#flow{display:flex;align-items:center;gap:8px;flex:none;min-width:0}
+#flow .pl{font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-right:2px;flex:none}
+.fl-steps{flex:1;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0}
+.fl-steps::-webkit-scrollbar{display:none}
+.fl-step{flex:none;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px 5px 5px;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--s1);border:1px solid var(--line2);white-space:nowrap}
+.fl-step i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--s3);color:var(--muted)}
+.fl-step:hover{color:var(--text)}
+.fl-step.done{color:#d9ffe9;background:rgba(98,230,164,.12);border-color:rgba(98,230,164,.45)}
+.fl-step.done i{background:var(--good);color:#04210f}
+.fl-chip{flex:none;display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--text);background:var(--s1);border:1px solid var(--line2);font-family:var(--disp);letter-spacing:.02em}
+.fl-chip.warn{border-color:rgba(255,197,61,.6);color:var(--warn)}
+.bm-bar{display:flex;width:56px;height:8px;border-radius:4px;overflow:hidden;gap:1px;background:var(--s3)}
+.bm-bar i{display:block;height:100%}
+#pbBtn{flex:none;min-height:34px;padding:6px 14px}
+.ev{border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.5;background:var(--s2);color:var(--text2)}
+.ev.ok{background:rgba(98,230,164,.08);border:1px solid rgba(98,230,164,.25);color:var(--text)}
+.ev .lbl{color:var(--dim)}.ev.ok .lbl{color:var(--good)}
+.seg .chip{font-size:14px}
+.bm-rows{display:flex;flex-direction:column;gap:10px}
+.bm-row{display:grid;grid-template-columns:110px minmax(0,1fr) 80px;gap:12px;align-items:center;font-size:15px}
+.bm-k{font-family:var(--disp);font-weight:700}
+.bm-track{height:12px;border-radius:6px;background:var(--s3);overflow:hidden}
+.bm-track i{display:block;height:100%;border-radius:6px;transition:width .5s var(--ease)}
+.bm-v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.bm-v small{color:var(--dim);font-weight:600}
+.bm-list{display:flex;flex-direction:column;gap:8px;max-height:30vh;overflow-y:auto;font-size:14.5px;color:var(--text2);line-height:1.4}
+.bm-list .ctag{margin-right:8px;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+.pb-text{background:#0d0d11;border:1px solid var(--line2);border-radius:18px;padding:20px 24px;font-size:18px;line-height:1.5}
+.pb-text .pb-open,.pb-text .pb-close{font-family:var(--disp);color:var(--volt);font-size:19px;margin:0}
+.pb-text ul{margin:14px 0;padding-left:1.1em;display:flex;flex-direction:column;gap:10px}
+.pb-text li::marker{color:var(--volt)}
+.pb-text b{color:#fff}
+.pb-busy{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:15px}
+.pb-busy .orb{animation:pulse 1s ease-in-out infinite}
 .feed-empty{color:var(--muted);font-size:15.5px;text-align:center;margin:auto;max-width:440px;line-height:1.6;padding:20px}
 .feed-empty b{display:block;font-family:var(--disp);color:var(--text);font-weight:700;font-size:22px;margin-bottom:6px;letter-spacing:-.03em}
 .feed-empty::before{content:"";display:block;width:58px;height:58px;margin:0 auto 16px;border-radius:16px;
@@ -393,7 +426,7 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.11</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
+    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.12</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button><button class="btn voice" id="vStart"><span class="mini-orb"></span>Talk it through</button></div>
   </div>
   <div class="panel starter" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -429,6 +462,7 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
     <button class="btn go" id="toggle" style="min-width:170px">Start listening</button>
   </div>
   <div id="people"></div>
+  <div id="flow"><span class="pl">Call flow</span><div class="fl-steps" id="flSteps"></div><button class="fl-chip" id="bmBtn"></button><button class="btn pri sm" id="pbBtn">Playback</button></div>
   <div class="meter"><div id="level"></div></div>
   <div class="strips"><div class="qual" id="qual"></div><div class="why" id="why"></div></div>
   <div class="live-main" id="liveMain">
@@ -1057,12 +1091,13 @@ $('histList').onclick = function (e) {
 };
 
 /* ---------------- LIVE: header, qualification ---------------- */
-var qualState = {}, whyState = {}, qualEvidence = {}, whySummary = {};
+var qualState = {}, whyState = {}, qualEvidence = {}, whySummary = {}, flowState = {}, bminv = [], lastPlayback = null;
 function renderLiveHeader() {
   var c = db.current;
   $('liveWho').innerHTML = c && c.company ? esc(c.company) + ' <small>' + esc([c.type, c.segment, c.goal].filter(Boolean).join(' · ')) + '</small>'
     : 'Quick call <small>No prep yet: tap Prep to add context</small>';
   renderPeople();
+  renderFlow();
   renderQual();
 }
 function renderQual() {
@@ -1074,8 +1109,8 @@ function renderQual() {
   $('why').innerHTML = W.map(function (w) { var s = whyState[w[0]] || 0;
     return '<button class="q s' + s + '" data-w="' + w[0] + '" title="' + esc(whySummary[w[0]] || '') + '"><b>' + w[1] + '</b><span class="ws">' + esc(whySummary[w[0]] || (s ? (s === 2 ? 'Clearly heard' : 'Hinted at') : 'Not yet heard')) + '</span></button>'; }).join('');
 }
-$('qual').onclick = function (e) { var b = e.target.closest('[data-i]'); if (!b) return; var i = b.getAttribute('data-i'); qualState[i] = ((qualState[i] || 0) + 1) % 3; renderQual(); };
-$('why').onclick = function (e) { var b = e.target.closest('[data-w]'); if (!b) return; var w = b.getAttribute('data-w'); whyState[w] = ((whyState[w] || 0) + 1) % 3; renderQual(); };
+$('qual').onclick = function (e) { var b = e.target.closest('[data-i]'); if (!b) return; openQual(+b.getAttribute('data-i')); };
+$('why').onclick = function (e) { var b = e.target.closest('[data-w]'); if (!b) return; openWhy(b.getAttribute('data-w')); };
 $('txToggle').onclick = function () { var m = $('liveMain'); m.classList.toggle('notx'); this.textContent = m.classList.contains('notx') ? 'Show transcript' : 'Hide transcript'; };
 
 /* ---------------- LIVE: battle cards ---------------- */
@@ -1167,7 +1202,7 @@ function fitCard(el) {
   el.classList.remove('fallback');
   el.classList.toggle('wide', el.clientWidth > 680 && el.clientWidth / Math.max(1, el.clientHeight) > 1.55 && !!el.querySelector('.c-foot3, .b-cols'));
   var s = 1; el.style.setProperty('--cfs', s);
-  while (el.scrollHeight > el.clientHeight + 1 && s > 0.62) { s = Math.round((s - 0.04) * 100) / 100; el.style.setProperty('--cfs', s); }
+  while (el.scrollHeight > el.clientHeight + 1 && s > 0.55) { s = Math.round((s - 0.04) * 100) / 100; el.style.setProperty('--cfs', s); }
   if (el.scrollHeight > el.clientHeight + 1) el.classList.add('fallback');
 }
 function refitCard() { fitCard($('feed').querySelector('.card:not(.out)')); }
@@ -1286,6 +1321,11 @@ $('pBg').onclick = function (e) {
   var t = e.target, a = t.closest && t.closest('[data-a],[data-add]');
   if (t === this || (a && a.getAttribute('data-a') === 'close')) { this.classList.remove('open'); return; }
   if (!a) return;
+  var act = a.getAttribute('data-a');
+  if (act === 'flow') { var fi = +a.getAttribute('data-i'); if (flowState[fi]) delete flowState[fi]; else flowState[fi] = { ev: 'Ticked by hand', at: stamp() }; renderFlow(); openFlow(fi); return; }
+  if (act === 'qual') { var qi = +a.getAttribute('data-i'); qualState[qi] = +a.getAttribute('data-s'); renderQual(); openQual(qi); return; }
+  if (act === 'why') { var wk = a.getAttribute('data-w'); whyState[wk] = +a.getAttribute('data-s'); renderQual(); openWhy(wk); return; }
+  if (act === 'pb') { requestPlayback(); return; }
   db.current = db.current || {}; db.current.extra = db.current.extra || [];
   if (a.getAttribute('data-add')) { db.current.extra.push({ id: a.getAttribute('data-add'), name: ($('apName').value || '').trim() }); }
   else if (a.getAttribute('data-a') === 'rm') { var id = a.getAttribute('data-id'); var i = -1; db.current.extra.forEach(function (x, k) { if (x.id === id) i = k; }); if (i >= 0) db.current.extra.splice(i, 1); }
@@ -1297,6 +1337,110 @@ function peoplePrompt() {
   return 'People on the call: ' + ps.map(function (p) { return (p.name ? p.name + ', ' : '') + p.role + (p.card ? ' (persona card: "' + p.card.title + '")' : ''); }).join(' | ');
 }
 
+
+/* ---------------- LIVE: call flow, question mix, playback ---------------- */
+var DEFAULT_FLOW = [
+  { label: 'Purpose', hint: 'why we are meeting and what both sides want from the call' },
+  { label: 'Process', hint: 'how the call will run: I ask questions, you ask anything, we decide together if it is a fit, then next steps' },
+  { label: 'Permissions', hint: 'permission to record or take notes, to ask questions, and to say if it is not a fit' },
+  { label: 'People', hint: 'introductions: who is on the call and their roles' },
+  { label: 'Positioning', hint: 'short positioning statement: who we work with, the outcome, a proof point, the product' },
+  { label: 'Discovery', hint: 'questions about their situation, problem, impact and need' },
+  { label: 'Playback', hint: 'playing back their use case and asking if it is a fair assessment' },
+  { label: 'Good use of time?', hint: 'asking if the call was a good use of their time, or whether they see a fit' },
+  { label: 'Next steps', hint: 'agreeing a dated next step, such as a demo' }
+];
+function flowItems() { return (db.flow && db.flow.length) ? db.flow : DEFAULT_FLOW; }
+var BM = ['Background', 'Motivation', 'Impact', 'Need', 'Value'];
+var BMC = { Background: '#7da4ff', Motivation: '#c792ff', Impact: '#ff9a3d', Need: '#4cc8ff', Value: '#62e6a4' };
+function bmCounts() { var c = {}, n = 0; BM.forEach(function (k) { c[k] = 0; }); bminv.forEach(function (q) { if (c[q.type] != null) { c[q.type]++; n++; } }); return { c: c, n: n }; }
+function renderFlow() {
+  $('flSteps').innerHTML = flowItems().map(function (x, i) {
+    return '<button class="fl-step' + (flowState[i] ? ' done' : '') + '" data-f="' + i + '"><i>' + (flowState[i] ? '✓' : (i + 1)) + '</i>' + esc(x.label) + '</button>';
+  }).join('');
+  var m = bmCounts();
+  $('bmBtn').innerHTML = '<span class="bm-bar">' + (m.n ? BM.map(function (k) { return m.c[k] ? '<i style="flex:' + m.c[k] + ';background:' + BMC[k] + '"></i>' : ''; }).join('') : '<i style="flex:1;background:var(--s3)"></i>') + '</span>' +
+    (m.n ? 'B ' + Math.round(100 * m.c.Background / m.n) + '%' : 'BMINV');
+  $('bmBtn').classList.toggle('warn', m.n >= 4 && m.c.Background / m.n > 0.4);
+}
+$('flSteps').onclick = function (e) { var b = e.target.closest('[data-f]'); if (b) openFlow(+b.getAttribute('data-f')); };
+function openSheet(html, col) { var sh = $('pSheet'); if (col) sh.style.setProperty('--cc', col); else sh.style.removeProperty('--cc'); sh.innerHTML = html; $('pBg').classList.add('open'); }
+function sheetHead(eyebrow, title) { return '<div class="head"><div><div class="eyebrow">' + esc(eyebrow) + '</div><h1 style="font-size:28px">' + esc(title) + '</h1></div><button class="x" data-a="close" aria-label="Close">✕</button></div>'; }
+function openFlow(i) {
+  var x = flowItems()[i], st = flowState[i];
+  openSheet(sheetHead('Call flow · step ' + (i + 1), x.label) +
+    '<p class="hint" style="font-size:15px">What good looks like: ' + esc(x.hint) + '.</p>' +
+    (st ? '<div class="ev ok"><span class="lbl">Heard' + (st.at ? ' at ' + esc(st.at) : '') + '</span>' + esc(st.ev || 'Marked as done') + '</div>' : '<div class="ev"><span class="lbl">Not done yet</span>The copilot ticks this when it hears you do it. You can also tick it yourself.</div>') +
+    '<div class="row" style="justify-content:flex-end"><button class="btn ' + (st ? 'ghost' : 'pri') + ' sm" data-a="flow" data-i="' + i + '">' + (st ? 'Mark as not done' : 'Mark as done') + '</button></div>');
+}
+function openQual(i) {
+  var x = db.framework.items[i], st = qualState[i] || 0, names = ['Not yet', 'Hinted', 'Confirmed'];
+  openSheet(sheetHead(db.framework.name || 'Qualification', x.k + ' · ' + x.label) +
+    '<p class="hint" style="font-size:15px">' + esc(x.hint) + '</p>' +
+    '<div class="ev' + (st ? ' ok' : '') + '"><span class="lbl">' + names[st] + '</span>' + esc(qualEvidence[i] || (st ? 'Set by hand' : 'Nothing heard yet.')) + '</div>' +
+    '<div class="row seg">' + names.map(function (n, k) { return '<button class="chip' + (k === st ? ' on' : '') + '" data-a="qual" data-i="' + i + '" data-s="' + k + '">' + n + '</button>'; }).join('') + '</div>');
+}
+function openWhy(w) {
+  var st = whyState[w] || 0, names = ['Not yet', 'Hinted', 'Clear'];
+  openSheet(sheetHead('The three whys', WHY_NAME[w]) +
+    '<div class="ev' + (st ? ' ok' : '') + '"><span class="lbl">' + names[st] + '</span>' + esc(whySummary[w] || (st ? 'Set by hand' : 'Nothing heard yet.')) + '</div>' +
+    '<div class="row seg">' + names.map(function (n, k) { return '<button class="chip' + (k === st ? ' on' : '') + '" data-a="why" data-w="' + w + '" data-s="' + k + '">' + n + '</button>'; }).join('') + '</div>');
+}
+$('bmBtn').onclick = function () {
+  var m = bmCounts(), tip = '';
+  if (!m.n) tip = aiKey() ? 'No questions counted yet. The copilot sorts each question you ask as you go.' : 'Add your Anthropic key in Settings: the copilot sorts each question you ask.';
+  else if (m.c.Background / m.n > 0.4) tip = 'Lots of Background so far. Try a Motivation or Impact question next.';
+  else if (!m.c.Impact) tip = 'No Impact questions yet: ask what the problem costs them.';
+  else if (!m.c.Value && m.n >= 6) tip = 'Try a Value question: if this improved by X, what would that mean for you?';
+  else tip = 'Good mix. Keep climbing towards Need and Value.';
+  openSheet(sheetHead('Your questions · ' + m.n + ' asked', 'Question mix') +
+    '<div class="bm-rows">' + BM.map(function (k) { var pc = m.n ? Math.round(100 * m.c[k] / m.n) : 0;
+      return '<div class="bm-row"><span class="bm-k" style="color:' + BMC[k] + '">' + k + '</span><span class="bm-track"><i style="width:' + pc + '%;background:' + BMC[k] + '"></i></span><span class="bm-v">' + pc + '% <small>(' + m.c[k] + ')</small></span></div>'; }).join('') + '</div>' +
+    '<div class="ev ok"><span class="lbl">Tip</span>' + esc(tip) + '</div>' +
+    (bminv.length ? '<div class="bm-list">' + bminv.slice().reverse().map(function (q) { return '<div><span class="ctag" style="background:' + (BMC[q.type] || 'var(--s3)') + ';color:#0a0a0d">' + esc(q.type) + '</span>' + esc(q.text) + '</div>'; }).join('') + '</div>' : ''));
+};
+var PB_SCHEMA = { type: 'object', additionalProperties: false, required: ['opening', 'points', 'close'], properties: {
+  opening: { type: 'string' }, close: { type: 'string' },
+  points: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['point', 'detail'], properties: { point: { type: 'string' }, detail: { type: 'string' } } } } } };
+function showPlayback(pb, busy) {
+  openSheet(sheetHead('Read it back to them', 'Playback') +
+    (busy ? '<div class="pb-busy"><span class="orb"></span>Writing the latest playback from the whole call…</div>' : '') +
+    (pb ? '<div class="pb-text"><p class="pb-open">' + esc(pb.opening) + '</p><ul>' + pb.points.map(function (x) { return '<li><b>' + esc(x.point) + '</b>' + (x.detail ? ' ' + esc(x.detail) : '') + '</li>'; }).join('') + '</ul><p class="pb-close">' + esc(pb.close) + '</p></div>' +
+      '<p class="hint">Written at ' + esc(pb.at || '') + '. Tap Refresh for the latest.</p>' : '') +
+    '<div class="row" style="justify-content:flex-end"><button class="btn pri sm" data-a="pb"' + (busy ? ' disabled' : '') + '>' + (pb ? 'Refresh' : 'Write playback') + '</button></div>');
+}
+function requestPlayback() {
+  var key = aiKey();
+  if (!key) { openSheet(sheetHead('Read it back to them', 'Playback') + '<p class="hint" style="font-size:15px">Add your Anthropic key in Settings and the copilot writes a playback of the call on demand.</p>'); return; }
+  if (!lines.length) { openSheet(sheetHead('Read it back to them', 'Playback') + '<p class="hint" style="font-size:15px">Nothing has been said yet. Start listening, or run a practice transcript.</p>'); return; }
+  showPlayback(lastPlayback, true);
+  var ev = db.framework.items.map(function (x, i) { return qualEvidence[i] ? x.label + ': ' + qualEvidence[i] : ''; }).filter(Boolean).join('; ');
+  var msg = [
+    'Write the PLAYBACK the salesperson will read out to the buyer now, to show they have listened.',
+    'Use the buyer\'s own words and specifics (numbers, dates, names, systems) from the transcript. 3 to 6 points, most important first. Each point: a short issue in "point" (max 10 words) and the specifics that support it in "detail" (max 25 words). Link issues where the buyer linked them (this is causing that).',
+    'Include why change and why now if they came up. Do not pitch the seller\'s products, do not invent anything, leave out anything not said.',
+    '"opening": one short spoken lead-in such as "Let me play back what I\'ve heard to make sure I\'ve got it right." "close": end with a check such as "Is that a fair assessment? Anything I\'ve missed?"',
+    peoplePrompt(),
+    'Summary so far: ' + (ai.summary || 'none'),
+    'Evidence so far: ' + (ev || 'none') + '; why change: ' + (whySummary.change || '-') + '; why now: ' + (whySummary.now || '-'),
+    '', 'Transcript (latest part if long):', recentTranscript(null, 14000)
+  ].filter(Boolean).join('\n');
+  fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({ model: MODEL, max_tokens: 3000, output_config: { effort: 'low', format: { type: 'json_schema', schema: PB_SCHEMA } },
+      system: [{ type: 'text', text: staticPrompt(), cache_control: { type: 'ephemeral' } }, { type: 'text', text: prepPrompt(), cache_control: { type: 'ephemeral' } }],
+      messages: [{ role: 'user', content: msg }] })
+  }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
+    .then(function (res) {
+      var txt = (res.content || []).filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join('');
+      var pb = JSON.parse(txt); pb.at = stamp(); lastPlayback = pb;
+      if ($('pBg').classList.contains('open') && $('pSheet').querySelector('[data-a=pb]')) showPlayback(pb, false);
+    }).catch(function (e) {
+      if ($('pBg').classList.contains('open') && $('pSheet').querySelector('[data-a=pb]')) { showPlayback(lastPlayback, false); toast('Playback failed: ' + ((e && e.error && e.error.message) || 'network problem')); }
+    });
+}
+$('pbBtn').onclick = requestPlayback;
+
 /* ---------------- LIVE: copilot (Claude) ---------------- */
 var MODEL = 'claude-haiku-5-5';
 var ai = { inFlight: false, lastReq: 0, lastSentLine: 0, lastQ: 0, summary: '', asked: [], timer: null, calls: 0, pendingCard: null, justPopped: null };
@@ -1304,7 +1448,7 @@ var Q_HOLD = { quiet: 30000, normal: 12000, busy: 5000 };
 function aiKey() { return lsGet(AN_KEY) || ''; }
 function resetCall() {
   finals.innerHTML = ''; interim.textContent = ''; lines = []; shownThisCall = []; popped = []; lastShown = {}; lastAnyCard = 0;
-  qualState = {}; whyState = {}; qualEvidence = {}; whySummary = {};
+  qualState = {}; whyState = {}; qualEvidence = {}; whySummary = {}; flowState = {}; bminv = []; lastPlayback = null; renderFlow();
   ai.summary = ''; ai.asked = []; ai.lastSentLine = 0; ai.lastQ = 0; ai.calls = 0; ai.pendingCard = null; ai.justPopped = null; renderQual();
   Array.prototype.forEach.call($('feed').querySelectorAll('.card'), function (c) { c.remove(); }); recentCards = []; renderRecent();
   setQuestion(null); $('aiPrev').textContent = ''; aiIdle();
@@ -1359,6 +1503,8 @@ function staticPrompt() {
     '- Qualification: for framework items with new evidence, return the item index and status (1 = hinted, 2 = clearly established) with a few words of evidence. Only include items whose status should rise.',
     '- The three whys: status 0, 1 or 2 and a summary of max 10 words in the buyer\'s terms.',
     '- A running summary of the whole call so far, max 60 words.',
+    '- Call flow: the seller runs the call in the steps listed under <call_flow>. When the transcript shows the SELLER has now clearly done a step that is not yet marked done, return its index with a few words of evidence quoting what was said. Only newly done steps; never return a step already marked done.',
+    '- Seller questions: list every question the SELLER asked in the lines after the "--- new since your last read ---" marker (or in the whole excerpt if there is no marker), in their words, typed by the seller\'s method: Background, Motivation, Impact, Need or Value, or Other for logistics and small talk. Never include questions the buyer asked.',
     '',
     'GROUND RULES',
     '- The transcript has no speaker labels and may contain recognition errors. Work out who is the seller and who is the buyer from context.',
@@ -1373,6 +1519,8 @@ function staticPrompt() {
     '',
     '<qualification_framework name="' + (db.framework.name || '') + '">', fw, '</qualification_framework>',
     '',
+    '<call_flow>', flowItems().map(function (x, i) { return i + ': ' + x.label + ' (' + x.hint + ')'; }).join('\n'), '</call_flow>',
+    '',
     '<battle_cards>', cards || '(none yet)', '</battle_cards>'
   ].join('\n');
 }
@@ -1384,7 +1532,7 @@ function prepPrompt() {
 }
 var WHY = { type: 'object', additionalProperties: false, required: ['status', 'summary'], properties: { status: { type: 'integer' }, summary: { type: 'string' } } };
 var SCHEMA = {
-  type: 'object', additionalProperties: false, required: ['question', 'battle_card', 'qualification', 'whys', 'summary'],
+  type: 'object', additionalProperties: false, required: ['question', 'battle_card', 'qualification', 'whys', 'summary', 'flow', 'seller_questions'],
   properties: {
     question: { type: 'object', additionalProperties: false, required: ['show', 'text', 'type', 'why'], properties: {
       show: { type: 'boolean' }, text: { type: 'string' },
@@ -1394,12 +1542,19 @@ var SCHEMA = {
     qualification: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['index', 'status', 'evidence'],
       properties: { index: { type: 'integer' }, status: { type: 'integer' }, evidence: { type: 'string' } } } },
     whys: { type: 'object', additionalProperties: false, required: ['change', 'now', 'us'], properties: { change: WHY, now: WHY, us: WHY } },
-    summary: { type: 'string' }
+    summary: { type: 'string' },
+    flow: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['index', 'evidence'],
+      properties: { index: { type: 'integer' }, evidence: { type: 'string' } } } },
+    seller_questions: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['text', 'type'],
+      properties: { text: { type: 'string' }, type: { type: 'string', enum: ['Background', 'Motivation', 'Impact', 'Need', 'Value', 'Other'] } } } }
   }
 };
-function recentTranscript() {
-  var out = [], chars = 0;
-  for (var i = lines.length - 1; i >= 0 && chars < 2400; i--) { out.unshift('[' + lines[i].t + '] ' + lines[i].x); chars += lines[i].x.length; }
+function recentTranscript(markFrom, maxChars) {
+  var out = [], chars = 0, lim = maxChars || 2400;
+  for (var i = lines.length - 1; i >= 0 && chars < lim; i--) {
+    out.unshift('[' + lines[i].t + '] ' + lines[i].x); chars += lines[i].x.length;
+    if (markFrom != null && i === markFrom && i > 0) out.unshift('--- new since your last read ---');
+  }
   return out.join('\n');
 }
 function aiAfterCard(c) {
@@ -1416,6 +1571,7 @@ function aiPause(force) {
 }
 function aiRequest(afterCard, force) {
   var key = aiKey(); if (!key) return;
+  var markFrom = ai.lastSentLine;
   ai.inFlight = true; ai.lastReq = Date.now(); ai.lastSentLine = lines.length;
   var just = ai.justPopped; ai.justPopped = null;
   var justBrief = just && db.cards.some(function (x) { return x.title === just && isBrief(x); });
@@ -1428,7 +1584,8 @@ function aiRequest(afterCard, force) {
     'Battle cards recently shown: ' + (popped.slice(-8).map(function (p) { return p.title + ' (' + p.at + ')'; }).join(' | ') || 'none'),
     'Current qualification: ' + db.framework.items.map(function (x, i) { return x.label + '=' + (qualState[i] || 0); }).join(', ') +
       '; why change=' + (whyState.change || 0) + ', why now=' + (whyState.now || 0) + ', why us=' + (whyState.us || 0),
-    '', 'Latest transcript:', recentTranscript() || '(nothing yet)'
+    'Call flow steps done so far: ' + (flowItems().filter(function (x, i) { return flowState[i]; }).map(function (x) { return x.label; }).join(', ') || 'none'),
+    '', 'Latest transcript:', recentTranscript(markFrom) || '(nothing yet)'
   ].filter(function (l) { return l !== ''; }).join('\n');
   var body = {
     model: MODEL, max_tokens: 3000,
@@ -1487,6 +1644,13 @@ function applyAI(out, afterCard) {
     if (w && st > (whyState[k] || 0)) { whyState[k] = st; if (w.summary) whySummary[k] = w.summary; }
     else if (w && st && st === whyState[k] && w.summary) whySummary[k] = w.summary;
   });
+  (out.flow || []).forEach(function (f) { if (f.index >= 0 && f.index < flowItems().length && !flowState[f.index]) flowState[f.index] = { ev: f.evidence || '', at: stamp() }; });
+  (out.seller_questions || []).forEach(function (q) {
+    if (!q || !q.text) return;
+    for (var i = 0; i < bminv.length; i++) if (similar(bminv[i].text, q.text)) return;
+    bminv.push({ text: q.text, type: q.type, at: stamp() });
+  });
+  renderFlow();
   renderQual();
   var chat = db.settings.chat || 'normal';
   var bc = findCard(out.battle_card);
@@ -1534,7 +1698,7 @@ $('practiceGo').onclick = function () {
   (function next() {
     var s = practice.queue.shift();
     if (!s) { practice.timer = null; timeScale = 1; $('practiceGo').disabled = false; aiPause(true); log('Practice run finished and saved to History.'); if (tick) { clearInterval(tick); tick = null; }
-      db.calls.unshift({ at: startedAt, company: (db.current && db.current.company ? db.current.company + ' (practice)' : 'Practice run'), duration: stamp(), lines: lines.slice(), cards: shownThisCall.slice(), prep: db.current, summary: ai.summary, quals: qualState, whys: whyState });
+      db.calls.unshift({ at: startedAt, company: (db.current && db.current.company ? db.current.company + ' (practice)' : 'Practice run'), duration: stamp(), lines: lines.slice(), cards: shownThisCall.slice(), prep: db.current, summary: ai.summary, quals: qualState, whys: whyState, flow: flowState, questions: bminv.slice(), playback: lastPlayback });
       db.calls = db.calls.slice(0, 50); save(); return; }
     addFinal(s); matchCards(s);
     var words = s.split(/\s+/).length;
@@ -1643,7 +1807,7 @@ function stop() {
   running = false; aiStopTimer();
   if (ws && ws.readyState === 1) { try { ws.send(JSON.stringify({ type: 'CloseStream' })); } catch (e) {} }
   if (lines.length) {
-    db.calls.unshift({ at: startedAt || Date.now(), company: db.current && db.current.company, duration: stamp(), lines: lines.slice(), cards: shownThisCall.slice(), prep: db.current, summary: ai.summary, quals: qualState, whys: whyState });
+    db.calls.unshift({ at: startedAt || Date.now(), company: db.current && db.current.company, duration: stamp(), lines: lines.slice(), cards: shownThisCall.slice(), prep: db.current, summary: ai.summary, quals: qualState, whys: whyState, flow: flowState, questions: bminv.slice(), playback: lastPlayback });
     db.calls = db.calls.slice(0, 50); save(); log('Call saved to History.');
   } else log('Stopped.');
   cleanup();
