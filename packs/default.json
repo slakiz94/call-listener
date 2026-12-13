@@ -2,7 +2,7 @@
  "app": "call-copilot",
  "v": 1,
  "pack": "gbg",
- "packVersion": 4,
+ "packVersion": 5,
  "profile": {
   "company": "GBG (GB Group plc)",
   "offer": "Identity verification, KYC/AML, KYB and fraud prevention. GBG Go verifies people (data, documents, biometrics, screening, device and fraud checks in one platform and API); GBG Detected verifies businesses (registry data, UBOs, screening, monitoring); GBG Investigate links people, businesses and property for UK investigators; address verification captures addresses in about 249 countries.",
@@ -463,6 +463,8 @@
    "cat": "competitor",
    "title": "Encompass Corporation",
    "triggers": [
+    "encompass",
+    "looked at encompass",
     "encompass corporation",
     "encompass kyb",
     "use encompass",
@@ -944,6 +946,12 @@
    "title": "Customers will not accept more friction",
    "triggers": [
     "too much friction",
+    "slow the queue",
+    "slow down the queue",
+    "slow the queues",
+    "slow customers down",
+    "slow people down",
+    "slow fans down",
     "add friction",
     "adds friction",
     "more friction",
@@ -971,6 +979,125 @@
     "m": "What's driving the concern: past complaints, or a number you've seen?",
     "i": "What does a one-point drop in conversion cost you?",
     "v": "If pass rates went up while fraud went down, what would that mean for the team's targets?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-who-else-uses-you",
+   "cat": "objection",
+   "title": "Who else uses you?",
+   "triggers": [
+    "customers like us",
+    "anyone like us",
+    "firms like us",
+    "clubs like us",
+    "companies like us",
+    "banks like us",
+    "other clubs do",
+    "other banks do",
+    "what do other",
+    "who else uses",
+    "who else is using",
+    "who uses you",
+    "case study",
+    "case studies",
+    "reference customer",
+    "references we can speak"
+   ],
+   "head": "Proof request: match the peer to the prospect",
+   "line": "Ask: \"Which kind of firm would be the most useful comparison for you?\"",
+   "points": [
+    "Banks and fintech: Santander, Revolut (onboarding time down 97% on GBG Go), Trading 212, CoinJar; Detected: Weatherbys Bank (65% faster, £300k saved), Oxbury Bank",
+    "Clubs: Manchester United, Liverpool, Chelsea, Brentford, West Ham; Chelsea and Brentford also use Investigate",
+    "Other: Uber (40m+ UK members on Go), Sky, bet365, Comify; Rightmove, Huel, SeatGeek for address lookup"
+   ],
+   "proof": "",
+   "q": "What would you want to hear from a reference: the results, or how the project went?",
+   "land": "Only name customers approved for external use; check before promising a reference call.",
+   "segs": [],
+   "fu": {
+    "m": "What made you ask: is there a specific worry a peer could settle?",
+    "i": "What would it mean internally to point to a peer who has done this?",
+    "v": "If a firm like yours had cut onboarding time sharply, what would the same result be worth to you?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-how-quickly-can-we-go-live",
+   "cat": "objection",
+   "title": "How quickly can we go live?",
+   "triggers": [
+    "how quickly could we be live",
+    "how quickly can we be live",
+    "how quickly could we go live",
+    "how quickly can we go live",
+    "how soon could we",
+    "how soon can we",
+    "how long to implement",
+    "how long would it take to implement",
+    "implementation time",
+    "how long does it take to set up",
+    "how long to set up",
+    "be live by",
+    "go live by",
+    "time to go live"
+   ],
+   "head": "Time to live: tie it to their deadline",
+   "line": "Ask: \"What does live look like for you, and what date is driving it?\"",
+   "points": [
+    "Timelines depend on checks, countries and their IT: scope first",
+    "GBG Go is one API with a journey builder; Detected has a native Salesforce app and portal",
+    "Reference point: Manchester United went live on GBG Go in six weeks"
+   ],
+   "proof": "",
+   "q": "Is there a date this has to be live by, and what happens if it isn't?",
+   "land": "Don't commit to a go-live date; confirm with GBG solution consultants.",
+   "segs": [],
+   "fu": {
+    "m": "What's behind the timeline: a renewal, a launch, a regulator?",
+    "i": "What does each month of delay cost you?",
+    "v": "If you were live before that date, what would that unlock?"
+   },
+   "why": "now",
+   "sounds": []
+  },
+  {
+   "id": "gbg-what-does-it-cost",
+   "cat": "objection",
+   "title": "What does it cost?",
+   "triggers": [
+    "what would it cost",
+    "what will it cost",
+    "what does it cost",
+    "how much would it cost",
+    "how much does it cost",
+    "how much will it cost",
+    "what's the price",
+    "what is the price",
+    "what are your prices",
+    "how do you price",
+    "pricing model",
+    "ballpark price",
+    "rough price",
+    "watching every pound"
+   ],
+   "head": "Price question: scope before numbers",
+   "line": "Ask: \"Happy to give you a sensible range. Roughly what volumes, countries and checks are we talking about?\"",
+   "points": [
+    "Price depends on volumes, countries and which checks are used: scope it first",
+    "Anchor on the cost of the problem today (people, losses, drop-off), not the price per check",
+    "Startups: talk about starting small and scaling with volume"
+   ],
+   "proof": "",
+   "q": "What are you comparing it against: your cost per check today, or what the problem costs you?",
+   "land": "Don't quote prices or discounts on the call unless you have approved pricing.",
+   "segs": [],
+   "fu": {
+    "m": "What budget has been set aside, if any?",
+    "i": "What does the problem cost you today in people, losses and lost customers?",
+    "v": "If this paid for itself within the year, would the price still be the main question?"
    },
    "why": "us",
    "sounds": []
@@ -1025,6 +1152,11 @@
     "it backlog",
     "integration effort",
     "months to integrate",
+    "simple to plug in",
+    "easy to plug in",
+    "long integration",
+    "hard to integrate",
+    "how hard is it to integrate",
     "it won't have time",
     "engineering bandwidth",
     "no engineers"
@@ -1411,6 +1543,84 @@
     "v": "If you could launch with the same journey tuned per country, what would that save?"
    },
    "why": "now",
+   "sounds": []
+  },
+  {
+   "id": "gbg-failed-online-checks-pushed-to-branch-or-manual",
+   "cat": "pain",
+   "title": "Failed online checks pushed to branch or manual",
+   "triggers": [
+    "come into a branch",
+    "come into branch",
+    "go into a branch",
+    "go into branch",
+    "visit a branch",
+    "in branch instead",
+    "check fails",
+    "checks fail",
+    "id check fails",
+    "fails the check",
+    "failed the check",
+    "manual fallback",
+    "fall back to manual",
+    "falls back to manual"
+   ],
+   "head": "Failed checks pushed to branch: lost customers and cost",
+   "line": "Ask: \"Of the people who fail the online check, how many come back and finish?\"",
+   "points": [
+    "Every failed online check is either a lost customer or a costly manual case",
+    "More data sources and document plus selfie fallback lift first-time pass rates",
+    "Measure: pass rate first time, fallback rate, abandonment"
+   ],
+   "proof": "",
+   "q": "How many applicants a month end up being sent to a branch or a manual check?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What do customers say about being sent to a branch?",
+    "i": "What does each manual or branch check cost, and how many give up?",
+    "v": "If most of those passed online first time, what would that do for growth and cost?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-team-capacity-and-hiring-pressure",
+   "cat": "pain",
+   "title": "Team capacity and hiring pressure",
+   "triggers": [
+    "analysts short",
+    "short staffed",
+    "short-staffed",
+    "short of analysts",
+    "lot of overtime",
+    "lots of overtime",
+    "doing overtime",
+    "can't hire",
+    "cannot hire",
+    "hiring more analysts",
+    "hire more analysts",
+    "more headcount",
+    "headcount freeze",
+    "understaffed"
+   ],
+   "head": "Capacity crunch: automation instead of hiring",
+   "line": "Ask: \"If you can't add headcount, what would you need to take off the team's plate?\"",
+   "points": [
+    "Manual checks scale with people; automated checks scale with volume",
+    "Weatherbys Bank saved £300k in hiring costs with GBG Detected",
+    "Measure: cases per analyst per day, overtime, backlog age"
+   ],
+   "proof": "Weatherbys Bank (GBG Detected): £300k saved in hiring costs, business onboarding 65% faster.",
+   "q": "How many cases does each analyst handle a day today?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What's driving the shortage: budget, hiring, or volume growth?",
+    "i": "What is the overtime and backlog costing you each month?",
+    "v": "If each analyst handled twice the cases, what would you do with the capacity?"
+   },
+   "why": "change",
    "sounds": []
   },
   {
@@ -3036,7 +3246,6 @@
     "business banking",
     "head of corporate",
     "relationship manager",
-    "relationship managers",
     "coverage team",
     "commercial banking"
    ],
@@ -3123,7 +3332,6 @@
    "triggers": [
     "cto",
     "chief technology officer",
-    "it team",
     "it director",
     "architect",
     "architecture team",
@@ -3256,7 +3464,6 @@
     "co-founder",
     "cofounder",
     "managing director",
-    "the board",
     "exec committee",
     "executive committee"
    ],

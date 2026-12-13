@@ -293,6 +293,23 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 .card.brief.wide .b-left{flex:1}
 .card.brief.wide .b-cols{flex:1.7}
 @media(max-width:620px){.b-cols{grid-template-columns:minmax(0,1fr)}}
+#people{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none}
+#people .pl{font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-right:4px}
+.pb{--pc:var(--muted);display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 13px 6px 9px;font-size:13px;font-weight:600;color:var(--text);
+  background:color-mix(in srgb,var(--pc) 14%,transparent);border:1px solid color-mix(in srgb,var(--pc) 45%,transparent)}
+.pb i{width:9px;height:9px;border-radius:3px;background:var(--pc);transform:rotate(45deg)}
+.pb b{font-weight:700;color:var(--pc)}
+.pb:hover{background:color-mix(in srgb,var(--pc) 24%,transparent)}
+.pb.none{--pc:#5d5d68;color:var(--muted)}
+.pb.add{background:none;border:1px dashed var(--line3);color:var(--muted);padding-left:13px}
+.pb.add:hover{color:var(--text);border-color:var(--text2)}
+.psheet{width:min(900px,100%)}
+.pcard{position:relative;inset:auto;animation:none;border-color:color-mix(in srgb,var(--cc) 45%,transparent)}
+.pcard::after{display:none}
+.pcard .c-main{flex-direction:row;align-items:flex-start}
+.pcard .b-left{flex:1}.pcard .b-cols{flex:1.6}
+@media(max-width:760px){.pcard .c-main{flex-direction:column}}
+.addlist .chip{font-size:14px}
 .feed-empty{color:var(--muted);font-size:15.5px;text-align:center;margin:auto;max-width:440px;line-height:1.6;padding:20px}
 .feed-empty b{display:block;font-family:var(--disp);color:var(--text);font-weight:700;font-size:22px;margin-bottom:6px;letter-spacing:-.03em}
 .feed-empty::before{content:"";display:block;width:58px;height:58px;margin:0 auto 16px;border-radius:16px;
@@ -376,7 +393,7 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.10</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
+    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.11</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button><button class="btn voice" id="vStart"><span class="mini-orb"></span>Talk it through</button></div>
   </div>
   <div class="panel starter" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -411,6 +428,7 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
     <button class="btn ghost sm" id="txToggle">Hide transcript</button>
     <button class="btn go" id="toggle" style="min-width:170px">Start listening</button>
   </div>
+  <div id="people"></div>
   <div class="meter"><div id="level"></div></div>
   <div class="strips"><div class="qual" id="qual"></div><div class="why" id="why"></div></div>
   <div class="live-main" id="liveMain">
@@ -521,6 +539,11 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 </div>
 
 <nav id="nav"></nav>
+
+<!-- person briefing / add person -->
+<div class="sheet-bg" id="pBg">
+  <div class="sheet psheet" id="pSheet"></div>
+</div>
 
 <!-- card editor -->
 <div class="sheet-bg" id="sheetBg">
@@ -1039,6 +1062,7 @@ function renderLiveHeader() {
   var c = db.current;
   $('liveWho').innerHTML = c && c.company ? esc(c.company) + ' <small>' + esc([c.type, c.segment, c.goal].filter(Boolean).join(' · ')) + '</small>'
     : 'Quick call <small>No prep yet: tap Prep to add context</small>';
+  renderPeople();
   renderQual();
 }
 function renderQual() {
@@ -1076,7 +1100,7 @@ function matchCards(text, test) {
   var gapBlocked = !test && now - lastAnyCard < MIN_GAP[chat] / timeScale;
   for (var i = 0; i < db.cards.length; i++) {
     var c = db.cards[i];
-    if (!cardInScope(c) || (gapBlocked && c.cat !== 'objection')) continue;
+    if (!cardInScope(c) || isBrief(c) || (c.cat === 'vertical' && db.current && db.current.segment) || (gapBlocked && ['objection', 'competitor', 'trigger'].indexOf(c.cat) < 0)) continue;
     if (!test && lastShown[c.id] && now - lastShown[c.id] < COOLDOWN[chat] / timeScale) continue;
     var trs = c.sounds && c.sounds.length ? c.triggers.concat(c.sounds) : c.triggers;
     for (var j = 0; j < trs.length; j++) {
@@ -1200,6 +1224,79 @@ $('simSend').onclick = function () {
 };
 $('simText').onkeydown = function (e) { if (e.key === 'Enter') $('simSend').onclick(); };
 
+
+/* ---------------- LIVE: people on the call (persona badges) ---------------- */
+var PCOLS = ['#c792ff', '#4cc8ff', '#ffcc3d', '#4fe0a0', '#ff7ac6', '#ff9a3d', '#7da4ff', '#55e3e3'];
+function personaFor(text) {
+  var low = ' ' + String(text || '').toLowerCase() + ' ';
+  for (var i = 0; i < db.cards.length; i++) {
+    var c = db.cards[i]; if (!isBrief(c)) continue;
+    if (low.indexOf(' ' + c.title.toLowerCase()) >= 0) return c;
+    for (var j = 0; j < c.triggers.length; j++) { var t = String(c.triggers[j]).toLowerCase().trim(); if (t && trigRe(t).test(low)) return c; }
+  }
+  return null;
+}
+function peopleList() {
+  var cur = db.current || {}, out = [];
+  String(cur.attendees || '').split(/\n+/).forEach(function (ln) {
+    ln = ln.trim(); if (!ln) return;
+    var bits = ln.split(/\s*[,–—-]\s*/), name = bits.length > 1 ? bits[0] : '', role = bits.length > 1 ? bits.slice(1).join(', ') : ln;
+    var c = personaFor(role) || personaFor(ln);
+    out.push({ name: name, role: role, card: c });
+  });
+  (cur.extra || []).forEach(function (x) {
+    var c = null; for (var i = 0; i < db.cards.length; i++) if (db.cards[i].id === x.id) c = db.cards[i];
+    if (c) out.push({ name: x.name || '', role: c.title, card: c, extra: true });
+  });
+  var seen = {}, k = 0;
+  out.forEach(function (p) { var key = p.card ? p.card.id : '_' + p.role; if (!(key in seen)) seen[key] = PCOLS[k++ % PCOLS.length]; p.col = p.card ? seen[key] : ''; });
+  return out;
+}
+function shortRole(p) { var t = p.card ? p.card.title : p.role; return t.replace(/\s*\(.*\)\s*$/, '').split(' / ')[0]; }
+function renderPeople() {
+  var ps = peopleList();
+  $('people').innerHTML = '<span class="pl">In the room</span>' + ps.map(function (p, i) {
+    return '<button class="pb' + (p.card ? '' : ' none') + '" data-i="' + i + '"' + (p.col ? ' style="--pc:' + p.col + '"' : '') + '><i></i>' +
+      (p.name ? '<b>' + esc(p.name.split(' ')[0]) + '</b>' : '') + esc(shortRole(p)) + '</button>';
+  }).join('') + '<button class="pb add" data-a="add">+ Add person</button>';
+}
+$('people').onclick = function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.getAttribute('data-a') === 'add') { openAddPerson(); return; }
+  var p = peopleList()[+b.getAttribute('data-i')]; if (p) openPerson(p);
+};
+function openPerson(p) {
+  var c = p.card, sh = $('pSheet');
+  sh.style.setProperty('--cc', p.col || 'var(--muted)');
+  sh.innerHTML = '<div class="head"><div><div class="eyebrow" style="color:var(--cc)">' + esc(p.name || 'On the call') + (p.role && c && p.role !== c.title ? ' · ' + esc(p.role) : '') + '</div></div><button class="x" data-a="close" aria-label="Close">✕</button></div>' +
+    (c ? '<div class="card brief pcard">' + briefHTML(c, '', '').replace(/<div class="c-top">[\s\S]*?<\/div><\/div>/, '') + '</div>'
+       : '<p class="hint" style="font-size:15px">No persona briefing matches "' + esc(p.role) + '" yet. Add one in Battle cards with the Person briefing fields, using the job title as a trigger.</p>') +
+    (p.extra ? '<div class="row" style="justify-content:flex-end"><button class="btn danger sm" data-a="rm" data-id="' + esc(c.id) + '">Remove from this call</button></div>' : '');
+  $('pBg').classList.add('open');
+}
+function openAddPerson() {
+  var list = db.cards.filter(isBrief).filter(cardInScope), sh = $('pSheet');
+  sh.style.removeProperty('--cc');
+  sh.innerHTML = '<div class="head"><div><div class="eyebrow">After the intros</div><h1 style="font-size:28px">Who else is in the room?</h1></div><button class="x" data-a="close" aria-label="Close">✕</button></div>' +
+    '<label class="f">Name (optional)<input type="text" id="apName" placeholder="e.g. Priya"></label>' +
+    '<div class="chips addlist">' + list.map(function (c) { return '<button class="chip" data-add="' + esc(c.id) + '">' + esc(c.title) + '</button>'; }).join('') + '</div>';
+  $('pBg').classList.add('open');
+}
+$('pBg').onclick = function (e) {
+  var t = e.target, a = t.closest && t.closest('[data-a],[data-add]');
+  if (t === this || (a && a.getAttribute('data-a') === 'close')) { this.classList.remove('open'); return; }
+  if (!a) return;
+  db.current = db.current || {}; db.current.extra = db.current.extra || [];
+  if (a.getAttribute('data-add')) { db.current.extra.push({ id: a.getAttribute('data-add'), name: ($('apName').value || '').trim() }); }
+  else if (a.getAttribute('data-a') === 'rm') { var id = a.getAttribute('data-id'); var i = -1; db.current.extra.forEach(function (x, k) { if (x.id === id) i = k; }); if (i >= 0) db.current.extra.splice(i, 1); }
+  else return;
+  save(); renderPeople(); this.classList.remove('open');
+};
+function peoplePrompt() {
+  var ps = peopleList(); if (!ps.length) return '';
+  return 'People on the call: ' + ps.map(function (p) { return (p.name ? p.name + ', ' : '') + p.role + (p.card ? ' (persona card: "' + p.card.title + '")' : ''); }).join(' | ');
+}
+
 /* ---------------- LIVE: copilot (Claude) ---------------- */
 var MODEL = 'claude-haiku-5-5';
 var ai = { inFlight: false, lastReq: 0, lastSentLine: 0, lastQ: 0, summary: '', asked: [], timer: null, calls: 0, pendingCard: null, justPopped: null };
@@ -1256,7 +1353,7 @@ function staticPrompt() {
     'When one battle card clearly fits what the buyer has just said and it is not in the recently shown list, put its exact title in battle_card. Otherwise return "". Battle cards also pop automatically on trigger phrases.',
     'Live transcription often mishears names and jargon (for example "on fido" for Onfido, "six selling" for SIQ selling). Match battle cards by what the speaker meant, not the exact spelling, but only when you are confident.',
     'When a battle card has just popped, or you pick one, make your question build on it: adapt its follow-up questions to this buyer.',
-    'Persona cards (the people on the call) deliberately contain no questions: they brief the salesperson on what that role covers, what they are likely and not likely to care about, and the level to pitch at. When a persona is on the call (from the call prep attendees, or because a persona card popped), YOU write the question for that person: aim it at what they are likely interested in, avoid what they are not, and pitch it at their level (for example a CEO or founder gets outcomes, peers and money, not process detail), combined with the prospect company context and what has been said. Ask it at a natural moment; if the moment is not right yet, set question.show to false.',
+    'Persona cards (the people on the call) deliberately contain no questions and never pop up: they brief the salesperson on what that role covers, what they are likely and not likely to care about, and the level to pitch at. Never put a persona card title in battle_card. The people on the call are listed in each message; for them, YOU write the question for that person: aim it at what they are likely interested in, avoid what they are not, and pitch it at their level (for example a CEO or founder gets outcomes, peers and money, not process detail), combined with the prospect company context and what has been said. Ask it at a natural moment; if the moment is not right yet, set question.show to false.',
     '',
     'ALSO, EVERY TURN',
     '- Qualification: for framework items with new evidence, return the item index and status (1 = hinted, 2 = clearly established) with a few words of evidence. Only include items whose status should rise.',
@@ -1325,6 +1422,7 @@ function aiRequest(afterCard, force) {
   var userMsg = [
     'Call time: ' + stamp() + '. Chattiness: ' + (db.settings.chat || 'normal') + '.',
     just ? (justBrief ? 'A persona briefing card has JUST popped: "' + just + '". If the moment is right, write a question tailored to that person (their interests, their level) and this company; otherwise set question.show to false.' : 'A battle card has JUST popped on screen: "' + just + '". Suggest the follow-up question that builds on it.') : '',
+    peoplePrompt(),
     'Summary so far: ' + (ai.summary || '(call just started)'),
     'Questions already suggested (never repeat): ' + (ai.asked.slice(-10).join(' | ') || 'none'),
     'Battle cards recently shown: ' + (popped.slice(-8).map(function (p) { return p.title + ' (' + p.at + ')'; }).join(' | ') || 'none'),
@@ -1392,7 +1490,7 @@ function applyAI(out, afterCard) {
   renderQual();
   var chat = db.settings.chat || 'normal';
   var bc = findCard(out.battle_card);
-  if (bc && cardInScope(bc) && !(lastShown[bc.id] && Date.now() - lastShown[bc.id] < COOLDOWN[chat])) {
+  if (bc && cardInScope(bc) && !isBrief(bc) && !(lastShown[bc.id] && Date.now() - lastShown[bc.id] < COOLDOWN[chat])) {
     lastShown[bc.id] = Date.now(); lastAnyCard = Date.now(); popped.push({ title: bc.title, at: stamp(), how: 'copilot' });
     showCard(bc, 'picked by the copilot');
   }
