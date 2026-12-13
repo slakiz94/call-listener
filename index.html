@@ -272,6 +272,27 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 .card.wide .c-main{flex-direction:row;align-items:flex-start}
 .card.wide .c-body{flex:2.3}
 .card.wide .c-foot3{flex:1;grid-template-columns:minmax(0,1fr);border-top:0;padding-top:0;border-left:1px solid var(--line);padding-left:calc(14px*var(--cfs))}
+.card.brief .c-main{gap:calc(14px*var(--cfs))}
+.b-head{font-family:var(--disp);font-size:calc(30px*var(--fs)*var(--cfs));font-weight:700;letter-spacing:-.035em;line-height:1.08;color:#fff;flex:none}
+.b-left{display:flex;flex-direction:column;gap:calc(10px*var(--cfs))}
+.b-sum{font-family:var(--disp);font-size:calc(18px*var(--fs)*var(--cfs));font-weight:600;color:var(--cc);letter-spacing:-.02em;line-height:1.25}
+.b-covers{font-size:calc(15.5px*var(--fs)*var(--cfs));line-height:1.5;color:var(--text2)}
+.b-covers .lbl,.b-level .lbl{color:var(--dim)}
+.b-level{font-size:calc(15px*var(--fs)*var(--cfs));line-height:1.45;color:var(--text);background:var(--s2);border-radius:12px;padding:calc(10px*var(--cfs)) calc(13px*var(--cfs))}
+.b-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(12px*var(--cfs))}
+.b-in,.b-out{border-radius:14px;padding:calc(12px*var(--cfs)) calc(14px*var(--cfs));font-size:calc(15px*var(--fs)*var(--cfs));line-height:1.42}
+.b-in{background:rgba(98,230,164,.08);border:1px solid rgba(98,230,164,.25);color:var(--text)}
+.b-in .lbl{color:var(--good)}
+.b-out{background:rgba(255,107,107,.06);border:1px solid rgba(255,107,107,.2);color:var(--text2)}
+.b-out .lbl{color:var(--bad)}
+.b-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(6px*var(--cfs))}
+.b-list li{position:relative;padding-left:1.25em}
+.b-in .b-list li::before{content:"✓";position:absolute;left:0;color:var(--good);font-weight:800}
+.b-out .b-list li::before{content:"✕";position:absolute;left:0;color:var(--bad);font-weight:800;font-size:.85em;top:.1em}
+.card.brief.wide .c-main{flex-direction:row;align-items:flex-start}
+.card.brief.wide .b-left{flex:1}
+.card.brief.wide .b-cols{flex:1.7}
+@media(max-width:620px){.b-cols{grid-template-columns:minmax(0,1fr)}}
 .feed-empty{color:var(--muted);font-size:15.5px;text-align:center;margin:auto;max-width:440px;line-height:1.6;padding:20px}
 .feed-empty b{display:block;font-family:var(--disp);color:var(--text);font-weight:700;font-size:22px;margin-bottom:6px;letter-spacing:-.03em}
 .feed-empty::before{content:"";display:block;width:58px;height:58px;margin:0 auto 16px;border-radius:16px;
@@ -355,7 +376,7 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.9.1</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
+    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.10</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button><button class="btn voice" id="vStart"><span class="mini-orb"></span>Talk it through</button></div>
   </div>
   <div class="panel starter" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -515,6 +536,14 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
     <label class="f">Sounds like (how the transcript might mishear it, comma separated)<input type="text" id="eSounds" placeholder="e.g. on fido, threat matrix, lexus nexus"></label>
     <p class="hint">Live transcription can mishear names. Add the wrong versions you've seen and the card still pops.</p>
     <label class="f">Headline on the card<input type="text" id="eHead" placeholder="Short, 8 words or fewer"></label>
+    <div class="sec">Person briefing (for persona cards: fill these and leave the questions empty)</div>
+    <label class="f">What they cover<textarea id="eCovers" placeholder="What the role is responsible for"></textarea></label>
+    <div class="grid2">
+      <label class="f">Likely interested in (one per line)<textarea id="eInto"></textarea></label>
+      <label class="f">Probably not interested in (one per line)<textarea id="eNotInto"></textarea></label>
+    </div>
+    <label class="f">Pitch it at (level of detail)<input type="text" id="eLevel" placeholder="e.g. Very high level: outcomes, peers and one or two numbers"></label>
+    <div class="sec">Talk track (for other cards)</div>
     <label class="f">What to say or ask (one line)<input type="text" id="eLine" placeholder="The single most useful thing to say at that moment"></label>
     <label class="f">Key points (one per line, up to three)<textarea id="ePoints"></textarea></label>
     <label class="f">Proof points and stats<textarea id="eProof" placeholder="Customer results, numbers, case studies"></textarea></label>
@@ -807,7 +836,7 @@ function renderLibrary() {
   });
   $('libList').innerHTML = list.length ? list.map(function (c) {
     return '<button class="bc" data-id="' + c.id + '" style="--cc:var(--c-' + c.cat + ')"><span class="tag cat">' + esc(catName(c.cat)) + (c.sample ? ' · sample' : '') + '</span>' +
-      '<span class="t">' + esc(c.title) + '</span>' + (c.line ? '<span class="ln">' + esc(cleanQ(c.line)) + '</span>' : '') +
+      '<span class="t">' + esc(c.title) + '</span>' + (c.line ? '<span class="ln">' + esc(cleanQ(c.line)) + '</span>' : (c.head ? '<span class="ln">' + esc(c.head) + '</span>' : '')) +
       '<span class="trig">Listens for: ' + esc(c.triggers.concat(c.sounds || []).join(', ') || 'nothing yet') + '</span></button>';
   }).join('') : '<div class="empty"><b>Nothing here yet</b>Try another search, or tap "+ New card" to write one.</div>';
 }
@@ -824,7 +853,7 @@ function openEditor(id) {
   c = c || { cat: libCat !== 'all' ? libCat : 'product', title: '', triggers: [], head: '', line: '', points: [], proof: '', q: '', land: '', segs: [] };
   $('edTitle').textContent = editing ? 'Edit battle card' : 'New battle card';
   $('eTitle').value = c.title; $('eCat').value = c.cat; $('eTrig').value = c.triggers.join(', '); $('eSounds').value = (c.sounds || []).join(', ');
-  $('eHead').value = c.head; $('eLine').value = c.line; $('ePoints').value = (c.points || []).join('\n');
+  $('eHead').value = c.head; $('eLine').value = c.line; $('eCovers').value = c.covers || ''; $('eInto').value = (c.into || []).join('\n'); $('eNotInto').value = (c.notinto || []).join('\n'); $('eLevel').value = c.level || ''; $('ePoints').value = (c.points || []).join('\n');
   $('eProof').value = c.proof || ''; $('eQ').value = c.q || ''; $('eLand').value = c.land || '';
   var fu = c.fu || {}; $('eFuM').value = fu.m || ''; $('eFuI').value = fu.i || ''; $('eFuV').value = fu.v || ''; $('eWhy').value = c.why || '';
   edSegs = (c.segs || []).slice(); renderEdSegs();
@@ -848,7 +877,8 @@ $('edSave').onclick = function () {
     head: $('eHead').value.trim() || title, line: $('eLine').value.trim(),
     points: $('ePoints').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 3),
     proof: $('eProof').value.trim(), q: $('eQ').value.trim(), land: $('eLand').value.trim(), segs: edSegs.slice(),
-    fu: { m: $('eFuM').value.trim(), i: $('eFuI').value.trim(), v: $('eFuV').value.trim() }, why: $('eWhy').value };
+    fu: { m: $('eFuM').value.trim(), i: $('eFuI').value.trim(), v: $('eFuV').value.trim() }, why: $('eWhy').value,
+    covers: $('eCovers').value.trim(), into: $('eInto').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean), notinto: $('eNotInto').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean), level: $('eLevel').value.trim() };
   var replaced = false;
   db.cards = db.cards.map(function (c) { if (c.id === card.id) { replaced = true; return card; } return c; });
   if (!replaced) db.cards.unshift(card);
@@ -918,7 +948,8 @@ function cleanCard(c, i) {
   var known = CATS.some(function (k) { return k.id === c.cat; });
   return { id: str(c.id) || ('c' + Date.now().toString(36) + i), cat: known ? c.cat : 'usecase', title: str(c.title), triggers: arr(c.triggers), sounds: arr(c.sounds),
     head: str(c.head), line: str(c.line), points: arr(c.points).slice(0, 3), proof: str(c.proof), q: str(c.q), land: str(c.land), segs: arr(c.segs),
-    fu: { m: str(fu.m), i: str(fu.i), v: str(fu.v) }, why: ['change', 'now', 'us'].indexOf(c.why) >= 0 ? c.why : '' };
+    fu: { m: str(fu.m), i: str(fu.i), v: str(fu.v) }, why: ['change', 'now', 'us'].indexOf(c.why) >= 0 ? c.why : '',
+    covers: str(c.covers), into: arr(c.into).slice(0, 6), notinto: arr(c.notinto).slice(0, 5), level: str(c.level) };
 }
 function importData(text, msg) {
   var d;
@@ -1073,11 +1104,26 @@ function cleanQ(t) {
 }
 var WHY_NAME = { change: 'Why change', now: 'Why now', us: 'Why us' };
 var recentCards = [];
+function isBrief(c) { return !!(c.covers || (c.into && c.into.length) || (c.notinto && c.notinto.length)); }
+function briefHTML(c, how, tags) {
+  var li = function (a) { return '<ul class="b-list">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+  return '<div class="c-top"><div class="ctags">' + tags + '</div><div class="acts"><button data-a="x" aria-label="Close card">✕</button></div></div>' +
+    '<div class="b-head">' + esc(c.title) + '</div>' +
+    '<div class="c-main"><div class="b-left">' +
+      (c.head ? '<div class="b-sum">' + esc(c.head) + '</div>' : '') +
+      (c.covers ? '<div class="b-covers"><span class="lbl">What they cover</span>' + esc(c.covers) + '</div>' : '') +
+      (c.level ? '<div class="b-level"><span class="lbl">Pitch it at</span>' + esc(c.level) + '</div>' : '') +
+    '</div><div class="b-cols">' +
+      (c.into && c.into.length ? '<div class="b-in"><span class="lbl">Likely interested in</span>' + li(c.into) + '</div>' : '') +
+      (c.notinto && c.notinto.length ? '<div class="b-out"><span class="lbl">Probably not interested in</span>' + li(c.notinto) + '</div>' : '') +
+    '</div></div>';
+}
 function cardHTML(c, how) {
   var fu = c.fu || {}, main = cleanQ(c.line), heard = /^heard "/.test(how || '') ? how.replace(/^heard /, '') : '';
   var tags = '<span class="ctag cat">' + esc(catName(c.cat)) + '</span>' +
     (c.why && WHY_NAME[c.why] && !/why/i.test(catName(c.cat)) ? '<span class="ctag">' + WHY_NAME[c.why] + '</span>' : '') +
     (heard ? '<span class="ctag src">Heard ' + esc(heard) + '</span>' : (how ? '<span class="ctag ai">Copilot pick</span>' : ''));
+  if (isBrief(c)) return briefHTML(c, how, tags);
   var fus = [];
   [['m', 'Motivation'], ['i', 'Impact'], ['v', 'Value']].forEach(function (f) { if (fu[f[0]]) fus.push('<div class="c-q r3"><span class="lbl">' + f[1] + '</span>' + esc(cleanQ(fu[f[0]])) + '</div>'); });
   var left = (main ? '<div class="c-ask"><span class="lbl">Ask this</span>' + esc(main) + '</div>' : '') +
@@ -1095,7 +1141,7 @@ function cardHTML(c, how) {
 function fitCard(el) {
   if (!el || !el.isConnected) return;
   el.classList.remove('fallback');
-  el.classList.toggle('wide', el.clientWidth > 680 && el.clientWidth / Math.max(1, el.clientHeight) > 1.55 && !!el.querySelector('.c-foot3'));
+  el.classList.toggle('wide', el.clientWidth > 680 && el.clientWidth / Math.max(1, el.clientHeight) > 1.55 && !!el.querySelector('.c-foot3, .b-cols'));
   var s = 1; el.style.setProperty('--cfs', s);
   while (el.scrollHeight > el.clientHeight + 1 && s > 0.62) { s = Math.round((s - 0.04) * 100) / 100; el.style.setProperty('--cfs', s); }
   if (el.scrollHeight > el.clientHeight + 1) el.classList.add('fallback');
@@ -1132,7 +1178,7 @@ function showCard(c, how) {
   recentCards = recentCards.filter(function (x) { return x.c.id !== c.id; });
   renderRecent();
   var el = document.createElement('div');
-  el.className = 'card'; el.style.setProperty('--cc', 'var(--c-' + c.cat + ')');
+  el.className = 'card' + (isBrief(c) ? ' brief' : ''); el.style.setProperty('--cc', 'var(--c-' + c.cat + ')');
   el._c = c; el._how = how; el.setAttribute('data-id', c.id);
   el.innerHTML = cardHTML(c, how);
   el.onclick = function (e) {
@@ -1194,7 +1240,9 @@ function staticPrompt() {
       (c.line ? '\n  Say/ask: ' + c.line : '') + (c.points && c.points.length ? '\n  Points: ' + c.points.join('; ') : '') +
       (c.proof ? '\n  Proof: ' + c.proof : '') + (c.q ? '\n  Killer question: ' + c.q : '') +
       (fu.m || fu.i || fu.v ? '\n  Follow-ups: Motivation: ' + (fu.m || '-') + ' | Impact: ' + (fu.i || '-') + ' | Value: ' + (fu.v || '-') : '') +
-      (c.land ? '\n  Avoid: ' + c.land : '');
+      (c.land ? '\n  Avoid: ' + c.land : '') +
+      (c.covers ? '\n  Covers: ' + c.covers : '') + (c.into && c.into.length ? '\n  Likely interested in: ' + c.into.join('; ') : '') +
+      (c.notinto && c.notinto.length ? '\n  Probably not interested in: ' + c.notinto.join('; ') : '') + (c.level ? '\n  Pitch level: ' + c.level : '');
   }).join('\n');
   return [
     'You are a live sales-call copilot sitting beside a salesperson. Every few seconds you read the latest transcript and do two jobs.',
@@ -1208,6 +1256,7 @@ function staticPrompt() {
     'When one battle card clearly fits what the buyer has just said and it is not in the recently shown list, put its exact title in battle_card. Otherwise return "". Battle cards also pop automatically on trigger phrases.',
     'Live transcription often mishears names and jargon (for example "on fido" for Onfido, "six selling" for SIQ selling). Match battle cards by what the speaker meant, not the exact spelling, but only when you are confident.',
     'When a battle card has just popped, or you pick one, make your question build on it: adapt its follow-up questions to this buyer.',
+    'Persona cards (the people on the call) deliberately contain no questions: they brief the salesperson on what that role covers, what they are likely and not likely to care about, and the level to pitch at. When a persona is on the call (from the call prep attendees, or because a persona card popped), YOU write the question for that person: aim it at what they are likely interested in, avoid what they are not, and pitch it at their level (for example a CEO or founder gets outcomes, peers and money, not process detail), combined with the prospect company context and what has been said. Ask it at a natural moment; if the moment is not right yet, set question.show to false.',
     '',
     'ALSO, EVERY TURN',
     '- Qualification: for framework items with new evidence, return the item index and status (1 = hinted, 2 = clearly established) with a few words of evidence. Only include items whose status should rise.',
@@ -1272,9 +1321,10 @@ function aiRequest(afterCard, force) {
   var key = aiKey(); if (!key) return;
   ai.inFlight = true; ai.lastReq = Date.now(); ai.lastSentLine = lines.length;
   var just = ai.justPopped; ai.justPopped = null;
+  var justBrief = just && db.cards.some(function (x) { return x.title === just && isBrief(x); });
   var userMsg = [
     'Call time: ' + stamp() + '. Chattiness: ' + (db.settings.chat || 'normal') + '.',
-    just ? 'A battle card has JUST popped on screen: "' + just + '". Suggest the follow-up question that builds on it.' : '',
+    just ? (justBrief ? 'A persona briefing card has JUST popped: "' + just + '". If the moment is right, write a question tailored to that person (their interests, their level) and this company; otherwise set question.show to false.' : 'A battle card has JUST popped on screen: "' + just + '". Suggest the follow-up question that builds on it.') : '',
     'Summary so far: ' + (ai.summary || '(call just started)'),
     'Questions already suggested (never repeat): ' + (ai.asked.slice(-10).join(' | ') || 'none'),
     'Battle cards recently shown: ' + (popped.slice(-8).map(function (p) { return p.title + ' (' + p.at + ')'; }).join(' | ') || 'none'),

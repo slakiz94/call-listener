@@ -2,7 +2,7 @@
  "app": "call-copilot",
  "v": 1,
  "pack": "gbg",
- "packVersion": 3,
+ "packVersion": 4,
  "profile": {
   "company": "GBG (GB Group plc)",
   "offer": "Identity verification, KYC/AML, KYB and fraud prevention. GBG Go verifies people (data, documents, biometrics, screening, device and fraud checks in one platform and API); GBG Detected verifies businesses (registry data, UBOs, screening, monitoring); GBG Investigate links people, businesses and property for UK investigators; address verification captures addresses in about 249 countries.",
@@ -2682,23 +2682,34 @@
     "aml officer",
     "aml team"
    ],
-   "head": "MLRO: their name is on it, so they buy evidence",
-   "line": "Ask: \"When you write your annual MLRO report to the board, which area are you least comfortable signing off?\"",
-   "points": [
-    "Personally accountable (SMF17 at FCA firms): owns the AML framework, the annual MLRO report to the board and SAR decisions to the NCA",
-    "Worries: weak UBO evidence on business customers, periodic review backlogs, screening gaps, a skilled person (s166) review or FCA findings",
-    "GBG fit: Detected for KYB/UBO with an audit trail on every file; Go for consistent KYC checks and an evidence pack per customer"
-   ],
-   "proof": "Weatherbys Bank (GBG Detected): business onboarding 65% faster and £300k saved in hiring costs.",
-   "q": "If the FCA sampled twenty business customer files tomorrow, how many would have full, verified ownership evidence?",
-   "land": "Don't lead with speed or conversion; lead with control, evidence and their personal accountability. Never imply their current controls are failing.",
+   "head": "Personally accountable for AML: thinks in evidence and risk",
+   "line": "",
+   "points": [],
+   "proof": "",
+   "q": "",
+   "land": "",
    "segs": [],
    "fu": {
-    "m": "What's the one thing you'd most like to be able to tell the board in next year's MLRO report?",
-    "i": "How big is your periodic review backlog, and what does the risk look like on the overdue files?",
-    "v": "If every file had the same verified evidence, how much easier would your sign-off be?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "change",
+   "why": "",
+   "covers": "Owns the firm's anti-money laundering framework. At FCA firms it is a named senior role (SMF17): they write an annual report to the board, decide which suspicious activity reports go to the NCA, and answer to the regulator personally.",
+   "into": [
+    "Being able to evidence every decision (audit trail, consistent files)",
+    "Regulatory findings, reviews and what the regulator is focusing on",
+    "Customer risk assessment, high-risk customers, PEPs and sanctions",
+    "Business customers: ownership (UBOs) and control",
+    "Backlogs in periodic reviews and remediation"
+   ],
+   "notinto": [
+    "Conversion rates and customer experience on their own",
+    "Speed for its own sake, if it looks like it weakens control",
+    "Technical integration detail",
+    "Price before risk has been discussed"
+   ],
+   "level": "Detailed and precise. Expect follow-up questions; don't overclaim.",
    "sounds": [
     "m.l.r.o",
     "emelro"
@@ -2723,23 +2734,33 @@
     "run financial crime",
     "lead financial crime"
    ],
-   "head": "Fin crime lead: one view of AML, fraud and sanctions risk",
-   "line": "Ask: \"How joined up are your fraud and AML teams today: do they see the same customer data?\"",
-   "points": [
-    "Broader than the MLRO: often runs AML, fraud, sanctions and anti-bribery together, and may manage the MLRO",
-    "Pressures: failure to prevent fraud offence (in force 1 Sept 2025, large firms), APP scam reimbursement, mule accounts, rising team costs",
-    "GBG fit: Go brings identity, document, biometric, device and fraud checks into one journey; Detected covers business customers; Investigate for UK investigations"
-   ],
-   "proof": "Revolut cut onboarding time by 97% on GBG Go; Uber runs KYC for 40m+ UK members on Go.",
-   "q": "Where does a bad actor get through today: at onboarding, or once the account is open?",
-   "land": "Don't pitch GBG as transaction monitoring; we stop bad actors at the door, not in the payment flow.",
+   "head": "Runs the whole fin crime picture: AML, fraud, sanctions",
+   "line": "",
+   "points": [],
+   "proof": "",
+   "q": "",
+   "land": "",
    "segs": [],
    "fu": {
-    "m": "What's driving the push to bring fraud and AML closer together?",
-    "i": "How many people and tools does it take to run checks across both teams today?",
-    "v": "If one set of checks served fraud and AML at onboarding, what would that save across both teams?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "change",
+   "why": "",
+   "covers": "Usually above or alongside the MLRO, covering money laundering, fraud, sanctions and often bribery and corruption. Balances regulatory risk, losses and the cost of the teams that do the work.",
+   "into": [
+    "One joined-up view of the customer across fraud and AML",
+    "New liabilities: failure to prevent fraud, APP scam refunds, mule accounts",
+    "Team size, cost and efficiency",
+    "Emerging threats: deepfakes, synthetic identities, organised fraud",
+    "Board and regulator reporting"
+   ],
+   "notinto": [
+    "Single-feature point solutions",
+    "Deep configuration detail in a first call",
+    "Anything that sounds like transaction monitoring (GBG doesn't do it)"
+   ],
+   "level": "Strategic with some detail. Talk risk, losses and operating cost.",
    "sounds": []
   },
   {
@@ -2757,23 +2778,33 @@
     "smf16",
     "smf 16"
    ],
-   "head": "Compliance lead: regulatory change, one standard, fair outcomes",
-   "line": "Ask: \"Which regulatory change is creating the most work for your team over the next 12 months?\"",
-   "points": [
-    "Owns compliance oversight (SMF16 at FCA firms): policy, monitoring, regulatory change, often across several countries",
-    "Dated pressures: EU AMLR applies July 2027; Companies House identity verification; Consumer Duty means checks mustn't block good customers",
-    "GBG fit: configurable risk rules per market, a full audit trail, and checks set up without IT tickets"
-   ],
+   "head": "Owns compliance oversight: rules, policy, regulatory change",
+   "line": "",
+   "points": [],
    "proof": "",
-   "q": "How consistent is your onboarding standard across your markets and products today?",
-   "land": "Don't quote regulations you haven't checked for their market; ask which rules they report against.",
+   "q": "",
+   "land": "",
    "segs": [],
    "fu": {
-    "m": "What's top of the compliance agenda for the board this year?",
-    "i": "Where are you most exposed if a regulator looks closely at onboarding?",
-    "v": "If every market ran to one standard you could evidence, what would that do for your risk and your team?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "now",
+   "why": "",
+   "covers": "Makes sure the firm meets its regulatory obligations: writes policy, monitors and tests controls, tracks regulatory change and deals with the regulator. At FCA firms often the SMF16 role. Often covers several countries.",
+   "into": [
+    "Upcoming rule changes and deadlines (e.g. EU AMLR in July 2027, Companies House ID checks)",
+    "One consistent standard across markets and products",
+    "Audit trail and being able to show the regulator how decisions are made",
+    "Fair customer outcomes (Consumer Duty): checks that don't block genuine customers",
+    "Third-party and outsourcing risk"
+   ],
+   "notinto": [
+    "Sales growth messaging",
+    "Low-level technical detail",
+    "Claims they can't check or evidence"
+   ],
+   "level": "Measured and factual. Reference rules accurately or ask which ones apply.",
    "sounds": []
   },
   {
@@ -2788,16 +2819,12 @@
     "risk committee",
     "enterprise risk"
    ],
-   "head": "CRO: risk appetite, board reporting, often the budget",
-   "line": "Ask: \"Where does onboarding risk sit on your risk register today?\"",
-   "points": [
-    "Owns the risk framework and reports to the board risk committee; often signs off financial crime spend",
-    "Thinks in risk appetite, losses, regulatory exposure and capital, not features",
-    "Bring a business case: losses avoided, fines avoided, headcount saved"
-   ],
+   "head": "Owns risk appetite and board risk reporting",
+   "line": "",
+   "points": [],
    "proof": "",
-   "q": "Is financial crime risk inside or outside appetite right now?",
-   "land": "Keep it high level: numbers and risk, not product detail.",
+   "q": "",
+   "land": "",
    "segs": [
     "International banks",
     "Private and boutique banks",
@@ -2805,11 +2832,24 @@
     "Financial services"
    ],
    "fu": {
-    "m": "What would move onboarding risk down the register?",
-    "i": "What's the cost of a regulatory finding or a fraud event to the business?",
-    "v": "If you could show the board a measurable drop in onboarding risk, what would that be worth?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "change",
+   "why": "",
+   "covers": "Runs the risk framework across the business (credit, operational, financial crime, conduct) and reports to the board risk committee. Often has a say on, or owns, budget for financial crime controls.",
+   "into": [
+    "Risk appetite: what's in and out of tolerance",
+    "Big exposures: regulatory action, large losses, reputational events",
+    "Trends and numbers they can take to the board",
+    "Operational resilience and third-party risk"
+   ],
+   "notinto": [
+    "Product features and demos",
+    "Day-to-day process detail",
+    "Anything without numbers behind it"
+   ],
+   "level": "High level. One page, numbers, risk reduced.",
    "sounds": []
   },
   {
@@ -2827,23 +2867,33 @@
     "periodic review team",
     "remediation team"
    ],
-   "head": "KYC lead: runs the checks day to day, owns the backlog",
-   "line": "Ask: \"How many cases does each analyst handle a day, and where do they get stuck?\"",
-   "points": [
-    "Hands-on owner of CDD and EDD, periodic reviews and remediation; measured on throughput, quality and backlog",
-    "Pain: chasing documents, re-keying data from registries, complex ownership structures, manual screening hits",
-    "GBG fit: Detected pulls registry data and builds the ownership tree; Go automates document and biometric checks"
-   ],
-   "proof": "Weatherbys Bank (GBG Detected): business onboarding 65% faster, £300k saved in hiring costs.",
-   "q": "How long does a complex business case with layered ownership take today?",
+   "head": "Runs the checks day to day: throughput and quality",
+   "line": "",
+   "points": [],
+   "proof": "",
+   "q": "",
    "land": "",
    "segs": [],
    "fu": {
-    "m": "What part of the job would your analysts most like to stop doing?",
-    "i": "How many analysts, or how much overtime, does the backlog cost you?",
-    "v": "If half the cases went straight through, what would your team do with the time?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "change",
+   "why": "",
+   "covers": "Leads the analysts who do customer due diligence, enhanced due diligence, periodic reviews and remediation. Measured on volumes, turnaround, quality findings and backlog.",
+   "into": [
+    "Fewer manual steps and less chasing customers for documents",
+    "Data pulled automatically from registries and sources",
+    "Complex business ownership structures",
+    "Handling screening hits quickly",
+    "Backlog, overtime and hiring"
+   ],
+   "notinto": [
+    "Board-level strategy talk",
+    "Brand and growth messaging",
+    "Contract and commercial terms"
+   ],
+   "level": "Hands-on and practical. Walk through real cases and workflow.",
    "sounds": []
   },
   {
@@ -2861,23 +2911,33 @@
     "chief operating officer",
     "ops team"
    ],
-   "head": "Onboarding / Ops lead: speed, cost and backlog",
-   "line": "Ask: \"What does a typical week look like for your onboarding team?\"",
-   "points": [
-    "Measured on time-to-onboard, cost per case and backlog",
-    "Pain: manual reviews, chasing documents, too many tools",
-    "Win with automation and fewer touches per case"
-   ],
-   "proof": "Detected takes business onboarding from weeks to hours; Revolut cut onboarding time 97% on GBG Go.",
-   "q": "How many touches does an average case need before it's approved?",
+   "head": "Measured on speed, cost per case and backlog",
+   "line": "",
+   "points": [],
+   "proof": "",
+   "q": "",
    "land": "",
    "segs": [],
    "fu": {
-    "m": "What would you change first if you could?",
-    "i": "What does the backlog cost in overtime or lost clients?",
-    "v": "If half the cases went straight through, what would you do with the capacity?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "change",
+   "why": "",
+   "covers": "Runs the onboarding or operations function that turns a signed customer into a live one. Sits between sales, compliance and IT, and gets the blame when things are slow.",
+   "into": [
+    "Time to onboard and straight-through rates",
+    "Cost per case and headcount",
+    "Backlogs and peaks",
+    "Fewer tools and handoffs",
+    "Customer and relationship manager complaints"
+   ],
+   "notinto": [
+    "Deep regulatory theory",
+    "Fraud stats that don't touch their workload",
+    "Architecture detail"
+   ],
+   "level": "Practical, with numbers. Before and after on their process.",
    "sounds": []
   },
   {
@@ -2893,23 +2953,33 @@
     "fraud lead",
     "fraud operations"
    ],
-   "head": "Fraud lead: losses, false positives and new attack types",
-   "line": "Ask: \"Which fraud type is growing fastest for you right now?\"",
-   "points": [
-    "Measured on losses AND false positives",
-    "Worries: mules, APP scams, deepfakes, synthetic IDs, bots",
-    "GBG fit: layered checks at onboarding: data, documents, biometrics with liveness, device intelligence"
-   ],
+   "head": "Measured on fraud losses and false positives",
+   "line": "",
+   "points": [],
    "proof": "",
-   "q": "Where do fraudsters get through today: at onboarding, or later?",
-   "land": "Don't claim transaction monitoring; GBG stops fraud at onboarding.",
+   "q": "",
+   "land": "",
    "segs": [],
    "fu": {
-    "m": "What's the attack you're most worried about this year?",
-    "i": "What did fraud cost last year, including refunds and staff time?",
-    "v": "If you could cut losses without declining good customers, what would that be worth?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "change",
+   "why": "",
+   "covers": "Leads fraud strategy and operations: preventing and detecting fraud, handling cases and refunds, and working with financial crime and product teams.",
+   "into": [
+    "Fraud types growing fastest (mules, scams, impersonation, synthetic IDs, deepfakes)",
+    "Stopping bad actors without declining good customers",
+    "Layered signals: device, behaviour, documents, biometrics",
+    "Losses, refunds and APP reimbursement costs",
+    "Fraud team workload"
+   ],
+   "notinto": [
+    "Compliance paperwork alone",
+    "Generic 'AI-powered' claims without evidence",
+    "Transaction monitoring (GBG doesn't offer it)"
+   ],
+   "level": "Detailed and evidence-led. They'll want detection and pass-rate numbers.",
    "sounds": []
   },
   {
@@ -2925,26 +2995,35 @@
     "merchant risk",
     "head of merchant"
    ],
-   "head": "Payments lead: mules, APP reimbursement and merchant onboarding",
-   "line": "Ask: \"Since APP reimbursement came in, how has the cost of mule accounts on the receiving side changed for you?\"",
-   "points": [
-    "UK APP scam reimbursement (since Oct 2024) splits the cost between sending and receiving firms, so mule accounts are now a direct cost",
-    "Merchant and business onboarding needs KYB at speed",
-    "GBG fit: Go with device intelligence and biometrics to keep mules out; Detected for merchant KYB"
-   ],
-   "proof": "GBG Go customers include Revolut (onboarding time down 97%), Trading 212 and CoinJar.",
-   "q": "How do you spot a mule account before it receives its first payment?",
+   "head": "Owns payments and the risk that comes with them",
+   "line": "",
+   "points": [],
+   "proof": "",
+   "q": "",
    "land": "",
    "segs": [
     "Financial services",
     "International banks"
    ],
    "fu": {
-    "m": "What's prompting a look at onboarding checks now?",
-    "i": "What did reimbursement claims cost you last year?",
-    "v": "If you stopped mules at the door, what would that save in claims and investigations?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "now",
+   "why": "",
+   "covers": "Runs payment products or payment risk at a bank, fintech or payments firm. Since UK APP scam reimbursement, the firm receiving the money shares the cost, so mule accounts are now a direct cost.",
+   "into": [
+    "Mule accounts and APP scam reimbursement costs",
+    "Onboarding merchants and business customers quickly",
+    "Scale and uptime",
+    "Scheme and regulator requirements"
+   ],
+   "notinto": [
+    "Long compliance theory",
+    "Branch or paper processes",
+    "Features that add friction to payment journeys"
+   ],
+   "level": "Commercial and operational. Talk cost of claims and speed.",
    "sounds": []
   },
   {
@@ -2961,15 +3040,11 @@
     "coverage team",
     "commercial banking"
    ],
-   "head": "Revenue lead: onboarding time is lost revenue",
-   "line": "Ask: \"How long does it take to start earning from a new corporate client after they say yes?\"",
-   "points": [
-    "Cares about time-to-revenue and client experience",
-    "Frustrated by compliance delays they can't see",
-    "Detected in Salesforce gives them status visibility"
-   ],
-   "proof": "Detected: business onboarding from weeks to hours; Weatherbys Bank 65% faster.",
-   "q": "How many new clients a year go cold or elsewhere during onboarding?",
+   "head": "Revenue owner: slow onboarding is lost revenue",
+   "line": "",
+   "points": [],
+   "proof": "",
+   "q": "",
    "land": "",
    "segs": [
     "International banks",
@@ -2977,11 +3052,24 @@
     "Financial services"
    ],
    "fu": {
-    "m": "What do your relationship managers complain about most?",
-    "i": "What's the revenue sitting in the onboarding queue right now?",
-    "v": "If onboarding took days, not weeks, what would that do for your targets?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "change",
+   "why": "",
+   "covers": "Leads a corporate, commercial or business banking line. Owns client relationships and revenue targets; relies on compliance and operations to get clients live.",
+   "into": [
+    "Time to revenue for new clients",
+    "Client experience and not losing deals in onboarding",
+    "Visibility of where each client is stuck",
+    "Relationship managers' time"
+   ],
+   "notinto": [
+    "AML technical detail",
+    "Fraud tooling",
+    "IT integration"
+   ],
+   "level": "Commercial and high level. Revenue and client experience.",
    "sounds": []
   },
   {
@@ -3000,23 +3088,32 @@
     "customer journey",
     "conversion rate"
    ],
-   "head": "Digital / Product lead: conversion and customer experience",
-   "line": "Ask: \"Where in your digital journey do you lose the most customers?\"",
-   "points": [
-    "Measured on conversion, drop-off and time to complete",
-    "Wants control of the journey without IT queues",
-    "Cares about mobile experience and pass rates"
-   ],
+   "head": "Measured on conversion and the customer journey",
+   "line": "",
+   "points": [],
    "proof": "",
-   "q": "What's your completion rate for onboarding today, and what's the target?",
+   "q": "",
    "land": "",
    "segs": [],
    "fu": {
-    "m": "What would you change in the journey if you could?",
-    "i": "What does a one-point drop in conversion cost?",
-    "v": "If pass rates rose without more fraud, what would that mean for growth targets?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "change",
+   "why": "",
+   "covers": "Owns the digital customer journey or product: sign-up, onboarding flows and growth targets.",
+   "into": [
+    "Completion rates and drop-off",
+    "Mobile experience and speed",
+    "Control over the journey without waiting on IT",
+    "Testing and changing flows quickly"
+   ],
+   "notinto": [
+    "Regulatory detail",
+    "Back-office case handling",
+    "Long procurement talk"
+   ],
+   "level": "Visual and outcome-led. Show journeys and conversion.",
    "sounds": []
   },
   {
@@ -3039,23 +3136,31 @@
     "infosec",
     "information security"
    ],
-   "head": "Tech lead: effort, security and reliability",
-   "line": "Ask: \"What would IT need to see to be comfortable with a new identity provider?\"",
-   "points": [
-    "Cares about integration effort, uptime, security reviews and data handling",
-    "One API for many checks reduces integrations",
-    "Get them into the plan early: they can block late"
-   ],
+   "head": "Cares about effort, security and reliability",
+   "line": "",
+   "points": [],
    "proof": "",
-   "q": "How many identity and fraud integrations do you maintain today?",
-   "land": "Don't promise uptime figures or certifications you haven't confirmed.",
+   "q": "",
+   "land": "",
    "segs": [],
    "fu": {
-    "m": "What's the biggest headache with the current set-up?",
-    "i": "What does each integration cost to maintain?",
-    "v": "If it was one API and business teams could change journeys, what would that free up?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "us",
+   "why": "",
+   "covers": "Responsible for systems, integrations, security and data. Can block a deal late if not involved early.",
+   "into": [
+    "Integration effort and APIs",
+    "Security, data handling and certifications",
+    "Uptime and support",
+    "Number of vendors to maintain"
+   ],
+   "notinto": [
+    "Sales and compliance outcomes in isolation",
+    "Vague claims about technology"
+   ],
+   "level": "Technical and precise. Bring the right specialist rather than guess.",
    "sounds": []
   },
   {
@@ -3073,23 +3178,31 @@
     "master services agreement",
     "msa"
    ],
-   "head": "Procurement: the paper process",
-   "line": "Ask: \"What does your procurement process look like for a new supplier like us, and how long does it take?\"",
-   "points": [
-    "Map the paper process: security, legal, DPIA, contract (MEDDICC)",
-    "Start questionnaires early",
-    "Know the sign-off levels and dates"
-   ],
+   "head": "Runs the paper process",
+   "line": "",
+   "points": [],
    "proof": "",
-   "q": "What usually slows down a new supplier contract here?",
+   "q": "",
    "land": "",
    "segs": [],
    "fu": {
-    "m": "Who in procurement needs to be involved, and when?",
-    "i": "What happens if procurement takes longer than the business wants?",
-    "v": "If paperwork ran alongside the evaluation, how much sooner could you go live?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "us",
+   "why": "",
+   "covers": "Manages supplier selection, due diligence questionnaires, contracts and sign-off. Their process often sets the real timeline.",
+   "into": [
+    "A clear, complete supplier pack",
+    "Security and data protection answers",
+    "Commercial terms and risk",
+    "Their steps, approvers and dates"
+   ],
+   "notinto": [
+    "Product features",
+    "Business case detail (that's for the buyer)"
+   ],
+   "level": "Process-led. Map the steps and dates early.",
    "sounds": []
   },
   {
@@ -3105,60 +3218,115 @@
     "in-house counsel",
     "in house counsel"
    ],
-   "head": "DPO / Legal: lawful basis, retention and transfers",
-   "line": "Ask: \"What will your data protection team want to see before approving this?\"",
-   "points": [
-    "Will ask about lawful basis, biometrics, retention, transfers and processors",
-    "Bring them in early: late reviews kill timelines",
-    "Use GBG's approved data protection documents"
-   ],
+   "head": "Lawful basis, retention and data transfers",
+   "line": "",
+   "points": [],
    "proof": "",
-   "q": "What has held up a privacy review for you before?",
-   "land": "Don't make legal claims; defer to GBG's legal and DPO materials.",
+   "q": "",
+   "land": "",
    "segs": [],
    "fu": {
-    "m": "What matters most to your DPO with identity data?",
-    "i": "What does a late privacy review do to go-live?",
-    "v": "If the DPIA was done up front, how much faster could you move?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "us",
+   "why": "",
+   "covers": "Reviews how personal data, including biometrics, will be used, stored and transferred, and signs off contracts.",
+   "into": [
+    "Lawful basis and consent, especially for biometrics",
+    "Data retention and deletion",
+    "Where data is processed and who the processors are",
+    "Contract terms and liability"
+   ],
+   "notinto": [
+    "Product benefits",
+    "Speed of the project"
+   ],
+   "level": "Precise. Defer to GBG's legal and data protection documents.",
    "sounds": []
   },
   {
-   "id": "gbg-economic-buyer-cfo-ceo-board",
+   "id": "gbg-ceo-founder",
    "cat": "persona",
-   "title": "Economic buyer (CFO / CEO / board)",
+   "title": "CEO / Founder",
+   "triggers": [
+    "ceo",
+    "chief executive",
+    "founder",
+    "co-founder",
+    "cofounder",
+    "managing director",
+    "the board",
+    "exec committee",
+    "executive committee"
+   ],
+   "head": "Thinks in growth, risk and the big picture",
+   "line": "",
+   "points": [],
+   "proof": "",
+   "q": "",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "",
+    "i": "",
+    "v": ""
+   },
+   "why": "",
+   "covers": "Runs the business. At a startup or scale-up they're often in the first call and make the decision; at a large firm they sponsor rather than evaluate.",
+   "into": [
+    "Growth: getting more good customers on board faster",
+    "Big risks: a regulator problem, a fraud event, reputation",
+    "Scaling without adding headcount",
+    "Proof from peers: who else like them already does this",
+    "Time to value"
+   ],
+   "notinto": [
+    "Low-level process and technical detail",
+    "Long lists of features or check types",
+    "Regulatory clauses"
+   ],
+   "level": "Very high level. Outcomes, peers and one or two numbers.",
+   "sounds": []
+  },
+  {
+   "id": "gbg-cfo-finance-director",
+   "cat": "persona",
+   "title": "CFO / Finance Director",
    "triggers": [
     "cfo",
     "chief financial officer",
     "finance director",
-    "ceo",
-    "chief executive",
-    "managing director",
-    "the board",
     "budget holder",
     "signs off",
     "sign off on",
-    "exec committee",
-    "executive committee"
+    "holds the budget"
    ],
-   "head": "Economic buyer: business case, risk and return",
-   "line": "Ask: \"What would the CFO need to see to back this?\"",
-   "points": [
-    "Speaks in money: revenue, losses, cost, risk",
-    "Needs a short business case: cost of problem vs cost of fix",
-    "Find their top three priorities this year"
-   ],
+   "head": "Business case: cost, return and risk",
+   "line": "",
+   "points": [],
    "proof": "",
-   "q": "What are the board's top priorities this year, and how does this connect?",
+   "q": "",
    "land": "",
    "segs": [],
    "fu": {
-    "m": "Who would sponsor this at exec level?",
-    "i": "What would the board say the problem costs today?",
-    "v": "What return would they want to see, and over what period?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "us",
+   "why": "",
+   "covers": "Owns budget and financial planning; signs off spend and wants a clear return.",
+   "into": [
+    "Total cost today versus with GBG (people, vendors, losses)",
+    "Return and payback period",
+    "Predictable pricing",
+    "Risk to the business in money terms"
+   ],
+   "notinto": [
+    "Feature detail",
+    "Workflow walkthroughs"
+   ],
+   "level": "High level and numerical. A short business case.",
    "sounds": []
   },
   {
@@ -3174,25 +3342,33 @@
     "ticketing manager",
     "ticketing director"
    ],
-   "head": "Ticketing lead: fair access, fewer touts, smooth renewals",
-   "line": "Ask: \"What's the biggest headache in ticketing right now: touts, bots, or fans complaining?\"",
-   "points": [
-    "Measured on sales, fair access and complaints; owns memberships and renewals",
-    "Touting football tickets without authorisation is a criminal offence in the UK, so clubs must show they act",
-    "GBG fit: verify the fan once (ID plus selfie) at membership or purchase, so one person, one account"
-   ],
-   "proof": "Clubs using GBG include Manchester United, Liverpool, Chelsea, Brentford and West Ham.",
-   "q": "How many accounts did you cancel for touting last season, and how did you find them?",
+   "head": "Fair access, fewer touts, smooth renewals",
+   "line": "",
+   "points": [],
+   "proof": "",
+   "q": "",
    "land": "",
    "segs": [
     "Sports clubs"
    ],
    "fu": {
-    "m": "What would you change first about how fans buy tickets?",
-    "i": "What does touting cost the club in lost revenue and complaints?",
-    "v": "If every ticket was held by a verified fan, what would that do for renewals?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "change",
+   "why": "",
+   "covers": "Runs ticket sales, memberships and renewals at a club. Measured on sales, fair access and complaints. Touting football tickets without authorisation is a criminal offence in the UK, so clubs must show they act.",
+   "into": [
+    "Stopping touts and bots without slowing genuine fans",
+    "One fan, one account",
+    "Membership and renewal periods",
+    "Complaints and fairness"
+   ],
+   "notinto": [
+    "Banking-style compliance language",
+    "Heavy technical detail"
+   ],
+   "level": "Practical and fan-focused. Talk queues, accounts and fairness.",
    "sounds": []
   },
   {
@@ -3208,25 +3384,33 @@
     "matchday operations",
     "stewarding"
    ],
-   "head": "Safety lead: knowing who is in the ground",
-   "line": "Ask: \"How do you link a seat to a real person if there's an incident today?\"",
-   "points": [
-    "Cares about Martyn's Law, banning orders and segregation",
-    "Verified ticket holders make incidents traceable",
-    "Natural ally to ticketing"
-   ],
+   "head": "Knowing who is in the ground",
+   "line": "",
+   "points": [],
    "proof": "",
-   "q": "If there was an incident in a stand, how quickly could you identify who was there?",
+   "q": "",
    "land": "",
    "segs": [
     "Sports clubs"
    ],
    "fu": {
-    "m": "What's top of your safety agenda this season?",
-    "i": "What has an incident cost the club before?",
-    "v": "If every seat was tied to a verified person, what would that change for you?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "change",
+   "why": "",
+   "covers": "Responsible for safety and security on matchdays: stewarding, segregation, incidents and banning orders.",
+   "into": [
+    "Tying each seat to a real, known person",
+    "Banning orders and incident follow-up",
+    "Martyn's Law and venue security duties",
+    "Entry speed on matchdays"
+   ],
+   "notinto": [
+    "Commercial or marketing benefits",
+    "Ticket revenue"
+   ],
+   "level": "Operational. Talk incidents, traceability and entry.",
    "sounds": []
   },
   {
@@ -3242,25 +3426,33 @@
     "supporters' trust",
     "supporter relations"
    ],
-   "head": "Supporter services: fan trust and fairness",
-   "line": "Ask: \"What do fans complain about most when it comes to getting tickets?\"",
-   "points": [
-    "Fans want fair access and hate touts, but also hate friction",
-    "Verification framed as fairness, not suspicion",
-    "Measure complaints before and after"
-   ],
+   "head": "Fan trust and fairness",
+   "line": "",
+   "points": [],
    "proof": "",
-   "q": "How do fans feel about touts getting tickets ahead of them?",
+   "q": "",
    "land": "",
    "segs": [
     "Sports clubs"
    ],
    "fu": {
-    "m": "What would fans say is unfair about ticketing today?",
-    "i": "What do complaints cost you in time and reputation?",
-    "v": "If genuine fans got tickets more fairly, what would that do for loyalty?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "change",
+   "why": "",
+   "covers": "Looks after supporters, memberships and complaints; often the voice of the fans inside the club.",
+   "into": [
+    "Fair access to tickets for genuine fans",
+    "Keeping verification easy for all ages",
+    "Fewer complaints",
+    "How changes are explained to fans"
+   ],
+   "notinto": [
+    "Security-first language that treats fans as suspects",
+    "Technical detail"
+   ],
+   "level": "Empathetic, fan-first. Frame checks as fairness.",
    "sounds": []
   },
   {
@@ -3278,25 +3470,33 @@
     "supporter data",
     "head of fan data"
    ],
-   "head": "Commercial / CRM lead: clean fan data that earns money",
-   "line": "Ask: \"How confident are you that each account in your fan database is one real person?\"",
-   "points": [
-    "Owns fan data, membership revenue and sponsorship value",
-    "Duplicate and fake accounts distort the numbers sold to sponsors",
-    "GBG fit: verified identity plus GBG Locate for clean addresses at sign-up"
-   ],
+   "head": "Clean fan data that earns money",
+   "line": "",
+   "points": [],
    "proof": "",
-   "q": "How many of your registered fans do you think are duplicates or fake?",
-   "land": "Lead with revenue and data quality, not security. [assumption: Tom to check]",
+   "q": "",
+   "land": "",
    "segs": [
     "Sports clubs"
    ],
    "fu": {
-    "m": "What's driving the push on fan data this season?",
-    "i": "What does bad data cost you in wasted marketing or sponsor reporting?",
-    "v": "If every account was a verified, real fan, what would that do for sponsorship and membership revenue?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "change",
+   "why": "",
+   "covers": "Owns fan data, CRM, membership revenue and the numbers sold to sponsors.",
+   "into": [
+    "Real, de-duplicated fan records",
+    "Accurate addresses and contact data",
+    "Sponsor reporting and fan insight",
+    "Membership revenue"
+   ],
+   "notinto": [
+    "Security and compliance detail",
+    "Matchday operations"
+   ],
+   "level": "Commercial. Data quality turned into revenue.",
    "sounds": []
   },
   {
@@ -3312,25 +3512,33 @@
     "compliance at the agency",
     "agency compliance"
    ],
-   "head": "Agency compliance lead: HMRC fines are public",
-   "line": "Ask: \"How do you evidence buyer and seller checks across all your branches today?\"",
-   "points": [
-    "Estate and letting agents are supervised by HMRC for AML; fines and non-compliant firms are published by name",
-    "Due diligence on buyers AND sellers, plus source of funds; checks vary branch to branch",
-    "GBG fit: the same remote ID check on every customer, done on their phone, with the evidence kept"
-   ],
+   "head": "HMRC supervision: fines are public",
+   "line": "",
+   "points": [],
    "proof": "",
-   "q": "If HMRC visited a branch tomorrow, how complete would the files be?",
+   "q": "",
    "land": "",
    "segs": [
     "Real estate and property"
    ],
    "fu": {
-    "m": "What's prompted a review of your checks now?",
-    "i": "How much negotiator time goes on chasing ID and paperwork?",
-    "v": "If every branch ran the same check with stored evidence, what would that do for your risk?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "now",
+   "why": "",
+   "covers": "The nominated officer or compliance lead at an estate or letting agency. Agents are supervised by HMRC for anti-money laundering, and non-compliant firms are named publicly.",
+   "into": [
+    "Due diligence on buyers and sellers, plus source of funds",
+    "The same check in every branch",
+    "Keeping evidence for an HMRC visit",
+    "Training and staff time"
+   ],
+   "notinto": [
+    "Big-bank language and enterprise features",
+    "Complex integrations"
+   ],
+   "level": "Practical and plain English. Simple, consistent and provable.",
    "sounds": []
   },
   {
@@ -3351,25 +3559,33 @@
     "conveyancer",
     "conveyancing"
    ],
-   "head": "Agency director: compliance without slowing sales",
-   "line": "Ask: \"How long does an ID check take in your branches today, and who does it?\"",
-   "points": [
-    "Measured on instructions, sales and lets agreed, and fall-throughs",
-    "Wants checks on the customer's phone before the viewing, not paperwork in branch",
-    "GBG fit: quick remote ID checks plus GBG Locate address lookup in forms"
-   ],
-   "proof": "Rightmove uses GBG for address lookup.",
-   "q": "What happens to a sale or let when checks are late or missing?",
+   "head": "Compliance without slowing sales",
+   "line": "",
+   "points": [],
+   "proof": "",
+   "q": "",
    "land": "",
    "segs": [
     "Real estate and property"
    ],
    "fu": {
-    "m": "What's prompting you to look at checks now?",
-    "i": "How much negotiator time goes on ID and paperwork?",
-    "v": "If checks were done before the viewing, what would branches do with that time?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "change",
+   "why": "",
+   "covers": "Runs branches or the agency: instructions, sales and lets agreed, fall-throughs and staff time.",
+   "into": [
+    "Checks done on the customer's phone before the viewing",
+    "Negotiator time saved",
+    "Fewer fall-throughs and delays",
+    "Cost per check"
+   ],
+   "notinto": [
+    "Regulatory detail",
+    "Technical detail"
+   ],
+   "level": "Commercial and quick. Time and money saved per deal.",
    "sounds": []
   },
   {
@@ -3385,25 +3601,33 @@
     "savings operations",
     "savings products"
    ],
-   "head": "Savings / mortgages lead: grow members safely online",
-   "line": "Ask: \"How many new savers abandon the application before they're verified?\"",
-   "points": [
-    "Measured on new members, balances and cost to serve",
-    "Moving account opening online, but with small teams",
-    "GBG fit: Go for fast digital KYC with checks that are hard to fake"
-   ],
+   "head": "Grow members safely online",
+   "line": "",
+   "points": [],
    "proof": "",
-   "q": "What's your completion rate for online account opening today?",
+   "q": "",
    "land": "",
    "segs": [
     "Building societies"
    ],
    "fu": {
-    "m": "What's driving the push to digital account opening?",
-    "i": "How stretched is the team that reviews new accounts by hand?",
-    "v": "If digital account opening was safe and quick, what would that do for member growth?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "change",
+   "why": "",
+   "covers": "Owns savings or mortgage products at a building society, often moving account opening online with a small team.",
+   "into": [
+    "Online account opening completion rates",
+    "Keeping fraud out as they go digital",
+    "Cost to serve",
+    "Member growth"
+   ],
+   "notinto": [
+    "Enterprise-scale features they won't use",
+    "Heavy technical detail"
+   ],
+   "level": "Practical. Member growth and simple journeys.",
    "sounds": []
   },
   {
@@ -3417,25 +3641,33 @@
     "mutual",
     "branch network"
    ],
-   "head": "Member experience lead: trust and a simple journey",
-   "line": "Ask: \"What do members find hardest when they open an account or move to digital?\"",
-   "points": [
-    "Mutual values: member trust and reputation come first",
-    "Older members and branch users need an easy path",
-    "APP reimbursement makes fraud a direct cost to the society"
-   ],
+   "head": "Trust and a simple journey for every member",
+   "line": "",
+   "points": [],
    "proof": "",
-   "q": "What would a big fraud case do to member trust?",
+   "q": "",
    "land": "",
    "segs": [
     "Building societies"
    ],
    "fu": {
-    "m": "What do members complain about most when joining?",
-    "i": "How many applications end up in branch because the online check failed?",
-    "v": "If more members could join online first time, what would that mean for the society?"
+    "m": "",
+    "i": "",
+    "v": ""
    },
-   "why": "change",
+   "why": "",
+   "covers": "Looks after the member journey across branches and digital, protecting the society's mutual values and reputation.",
+   "into": [
+    "An easy path for older and branch-based members",
+    "Member trust and reputation",
+    "Fewer failed online checks pushed into branch",
+    "Fraud prevention that members don't notice"
+   ],
+   "notinto": [
+    "Aggressive growth or sales language",
+    "Technical detail"
+   ],
+   "level": "Warm and member-first. Talk trust and simplicity.",
    "sounds": []
   },
   {
