@@ -223,7 +223,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(124,131,2
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><h1>Prepare a call <span class="ver">v0.6.3</span></h1><p class="sub">Give the assistant context before you start. Everything stays on this device.</p></div>
+    <div><h1>Prepare a call <span class="ver">v0.7</span></h1><p class="sub">Give the assistant context before you start. Everything stays on this device.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button></div>
   </div>
   <div class="panel" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -612,13 +612,14 @@ $('edSave').onclick = function () {
   var replaced = false;
   db.cards = db.cards.map(function (c) { if (c.id === card.id) { replaced = true; return card; } return c; });
   if (!replaced) db.cards.unshift(card);
+  db.customised = true;
   save(); closeEditor(); renderLibrary(); toast('Card saved');
 };
 $('edDelete').onclick = function () {
   if (!editing) return;
   if ($('edDelete').getAttribute('data-arm') !== '1') { $('edDelete').setAttribute('data-arm', '1'); $('edDelete').textContent = 'Tap again to delete';
     setTimeout(function () { $('edDelete').removeAttribute('data-arm'); $('edDelete').textContent = 'Delete card'; }, 3000); return; }
-  db.cards = db.cards.filter(function (c) { return c.id !== editing; }); save(); closeEditor(); renderLibrary(); toast('Card deleted');
+  db.cards = db.cards.filter(function (c) { return c.id !== editing; }); db.customised = true; save(); closeEditor(); renderLibrary(); toast('Card deleted');
   $('edDelete').removeAttribute('data-arm'); $('edDelete').textContent = 'Delete card';
 };
 
@@ -654,6 +655,7 @@ $('saveSettings').onclick = function () {
     segments: $('sSegments').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
     whyChange: $('sWhyChange').value.trim(), whyNow: $('sWhyNow').value.trim(), whyUs: $('sWhyUs').value.trim() };
   db.framework = { name: $('fwName').value.trim() || 'Qualification', items: fwDraft.filter(function (x) { return x.label.trim(); }) };
+  if ($('sInstr').value !== db.instructions) db.customised = true;
   db.instructions = $('sInstr').value;
   db.keyterms = $('sKeyterms').value.split(/[,\n]/).map(function (s) { return s.trim(); }).filter(Boolean);
   db.settings.chat = $('sChat').value; db.settings.size = $('sSize').value;
@@ -678,7 +680,7 @@ function cleanCard(c, i) {
     head: str(c.head), line: str(c.line), points: arr(c.points).slice(0, 3), proof: str(c.proof), q: str(c.q), land: str(c.land), segs: arr(c.segs),
     fu: { m: str(fu.m), i: str(fu.i), v: str(fu.v) }, why: ['change', 'now', 'us'].indexOf(c.why) >= 0 ? c.why : '' };
 }
-function importData(text) {
+function importData(text, msg) {
   var d;
   try { d = JSON.parse(String(text).replace(/^﻿/, '')); } catch (e) { toast('That is not a valid export file'); return false; }
   if (!d || d.app !== 'call-copilot' || !Array.isArray(d.cards)) { toast('That file is not a Call Copilot export'); return false; }
@@ -690,10 +692,24 @@ function importData(text) {
   db.cards = cards;
   if (typeof d.instructions === 'string' && d.instructions.trim()) db.instructions = d.instructions;
   if (Array.isArray(d.keyterms)) db.keyterms = d.keyterms.map(String).map(function (x) { return x.trim(); }).filter(Boolean);
+  db.pack = typeof d.pack === 'string' ? d.pack : ''; db.packVersion = +d.packVersion || 0; db.customised = false;
   if (db.current) db.current.segment = '';
   save(); renderSettings(); if (typeof renderLibrary === 'function') renderLibrary(); if (typeof renderPrep === 'function') renderPrep();
-  toast('Imported ' + cards.length + ' battle cards');
+  toast((msg || 'Imported') + ' ' + cards.length + ' battle cards');
   return true;
+}
+/* A default card pack can ship next to the app (packs/default.json). It loads on first open,
+   and later versions replace it automatically unless the user has edited cards or instructions. */
+function autoPack() {
+  if (!window.fetch || location.protocol === 'file:') return;
+  fetch('packs/default.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) {
+    if (!t) return; var d; try { d = JSON.parse(t); } catch (e) { return; }
+    if (!d || d.app !== 'call-copilot' || !Array.isArray(d.cards)) return;
+    var onlySamples = !db.cards.length || db.cards.every(function (c) { return c.sample; });
+    var newer = db.pack && db.pack === d.pack && (+d.packVersion || 0) > (db.packVersion || 0) && !db.customised;
+    if (onlySamples) importData(t, 'Loaded');
+    else if (newer) importData(t, 'Updated to the latest');
+  }).catch(function () {});
 }
 $('importBtn').onclick = function () {
   var box = $('importBox');
@@ -1220,6 +1236,7 @@ function checkUpdate() {
 }
 $('updBar').onclick = function () { location.replace(location.pathname + '?u=' + Date.now()); };
 aiIdle();
+autoPack();
 checkUpdate();
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') checkUpdate(); });
 })();

@@ -1,0 +1,3706 @@
+{
+ "app": "call-copilot",
+ "v": 1,
+ "pack": "gbg",
+ "packVersion": 1,
+ "profile": {
+  "company": "GBG (GB Group plc)",
+  "offer": "Identity verification, KYC/AML, KYB and fraud prevention. GBG Go verifies people (data, documents, biometrics, screening, device and fraud checks in one platform and API); GBG Detected verifies businesses (registry data, UBOs, screening, monitoring); GBG Investigate links people, businesses and property for UK investigators; address verification captures addresses in about 249 countries.",
+  "segments": [
+   "International banks",
+   "Private and boutique banks",
+   "Building societies",
+   "Sports clubs",
+   "Real estate and property",
+   "Financial services"
+  ],
+  "whyChange": "Checks stitched across several suppliers: slow for good customers, leaky for fraudsters, and costly in manual reviews, false positives and audit risk.",
+  "whyNow": "Dated deadlines and events: EU AMLR from 10 July 2027; APP fraud reimbursement since 7 October 2024; right to rent changes from 1 October 2026; Martyn's Law; season ticket renewals; a fraud spike, an audit finding, a new market launch or a supplier contract ending.",
+  "whyUs": "One platform for people and businesses, configurable by risk and market without new integrations: 110+ modules across 195+ countries, onboarding cut from weeks to hours for businesses (Weatherbys Bank), 97% faster onboarding for Revolut, KYC for 40m+ Uber members in the UK; trusted by Santander, Sky, bet365, Manchester United and Liverpool."
+ },
+ "framework": {
+  "name": "MEDDICC",
+  "items": [
+   {
+    "k": "M",
+    "label": "Metrics",
+    "hint": "Quantified impact or goal"
+   },
+   {
+    "k": "E",
+    "label": "Economic buyer",
+    "hint": "Who controls the budget"
+   },
+   {
+    "k": "D",
+    "label": "Decision criteria",
+    "hint": "How they will judge options"
+   },
+   {
+    "k": "D",
+    "label": "Decision process",
+    "hint": "Steps and people to a decision"
+   },
+   {
+    "k": "P",
+    "label": "Paper process",
+    "hint": "Procurement, legal, security"
+   },
+   {
+    "k": "I",
+    "label": "Identify pain",
+    "hint": "The business pain and its cost"
+   },
+   {
+    "k": "C",
+    "label": "Champion",
+    "hint": "Who sells for you internally"
+   },
+   {
+    "k": "C",
+    "label": "Competition",
+    "hint": "Alternatives, including doing nothing"
+   }
+  ]
+ },
+ "cards": [
+  {
+   "id": "gbg-lexisnexis-risk-solutions",
+   "cat": "competitor",
+   "title": "LexisNexis Risk Solutions",
+   "triggers": [
+    "lexisnexis",
+    "lexis nexis",
+    "lexis",
+    "threatmetrix",
+    "threat metrix",
+    "emailage",
+    "traceiq",
+    "trace iq",
+    "tracesmart"
+   ],
+   "head": "Vs LexisNexis: one platform vs a toolbox of separate products",
+   "line": "Ask: \"Which LexisNexis products do you use today, and how well do they talk to each other?\"",
+   "points": [
+    "They are strong on: device and digital identity network (ThreatMetrix), big data assets, tracing (TraceIQ), bank-grade brand [inferred: Tom to correct]",
+    "GBG wins on: people AND business checks (Detected) plus documents, biometrics and address in one journey; flexible configuration without IT; UK investigations with GBG Investigate [inferred: Tom to correct]",
+    "Don't fight ThreatMetrix head on: widen to the whole journey and to KYB"
+   ],
+   "proof": "Their own claims: ThreatMetrix scores device, IP, email, phone and behaviour against 3bn+ digital identities; TraceIQ traces people for collections and fraud",
+   "q": "When a customer fails one LexisNexis check, what happens next in the journey, and who picks it up?",
+   "land": "Don't knock their device network; it is genuinely strong.",
+   "segs": [],
+   "fu": {
+    "m": "What made you look beyond LexisNexis now?",
+    "i": "How many separate contracts and integrations sit behind your onboarding today?",
+    "v": "If one platform covered people and businesses, what would that save each year?"
+   },
+   "why": "us",
+   "sounds": [
+    "lexus nexus",
+    "lexis nexus",
+    "lexus nexis",
+    "threat matrix",
+    "threat metrics"
+   ]
+  },
+  {
+   "id": "gbg-onfido-entrust",
+   "cat": "competitor",
+   "title": "Onfido (Entrust)",
+   "triggers": [
+    "onfido",
+    "on fido"
+   ],
+   "head": "Vs Onfido: documents and selfie, then what?",
+   "line": "Ask: \"What happens to customers who fail the Onfido document check today?\"",
+   "points": [
+    "They are strong on: slick document + selfie flow, no-code orchestration (Studio), strong fintech brand [inferred: Tom to correct]",
+    "GBG wins on: UK data verification as a fallback so fewer people fail, GBG Trust fraud consortium, KYB with Detected, address capture, all in one journey; proven at Man Utd and Revolut [inferred: Tom to correct]",
+    "Since Entrust bought them (April 2024) ask how roadmap and support have felt"
+   ],
+   "proof": "Their own claims: document, biometric and data checks with no-code orchestration; 1,200+ businesses; owned by Entrust since April 2024; Belgian Pro League uses it for ticketing",
+   "q": "If someone has no passport or driving licence to hand, how do they get through your journey today?",
+   "land": "Don't claim their tech is weak; position on breadth and fallbacks.",
+   "segs": [],
+   "fu": {
+    "m": "What's changed for you since Entrust took over Onfido?",
+    "i": "How many genuine customers drop out or fail at the document step each month?",
+    "v": "If those customers passed on data checks instead, what would that be worth?"
+   },
+   "why": "us",
+   "sounds": [
+    "on fido",
+    "on fido's",
+    "on fedo"
+   ]
+  },
+  {
+   "id": "gbg-jumio",
+   "cat": "competitor",
+   "title": "Jumio",
+   "triggers": [
+    "jumio",
+    "netverify"
+   ],
+   "head": "Vs Jumio: a document-first tool vs a full identity journey",
+   "line": "Ask: \"Where does Jumio sit in your journey, and what do you use alongside it?\"",
+   "points": [
+    "They are strong on: ID + selfie with liveness, AML screening, large global brand, strong in banks and gaming [inferred: Tom to correct]",
+    "GBG wins on: multiple data sources in 50 countries for low-friction passes, consortium fraud data, KYB (Detected) and address in the same platform; UK depth [inferred: Tom to correct]",
+    "Find the gaps around Jumio: data checks, KYB, fraud network"
+   ],
+   "proof": "Their own claims: ID + selfie with liveness, ongoing monitoring and AML screening",
+   "q": "How many vendors do you need around Jumio to cover businesses, data checks and fraud?",
+   "land": "Don't get drawn into a biometric accuracy bake-off without pre-sales.",
+   "segs": [],
+   "fu": {
+    "m": "What would you change about your Jumio set-up if you could?",
+    "i": "What does sending everyone through a document and selfie do to your completion rate?",
+    "v": "If most customers passed silently on data, with documents only for the risky few, what would that mean?"
+   },
+   "why": "us",
+   "sounds": [
+    "jumeo",
+    "ju mio",
+    "jumi o"
+   ]
+  },
+  {
+   "id": "gbg-veriff",
+   "cat": "competitor",
+   "title": "Veriff",
+   "triggers": [
+    "veriff",
+    "verif"
+   ],
+   "head": "Vs Veriff: global document coverage vs a full risk platform",
+   "line": "Ask: \"What made you choose Veriff originally, and is that still the main need?\"",
+   "points": [
+    "They are strong on: fast document + selfie checks, very wide document coverage (230+ countries), age checks, fintech and marketplace brand [inferred: Tom to correct]",
+    "GBG wins on: data verification, consortium fraud (GBG Trust), device intelligence and KYB in one platform; UK enterprise references (Revolut, Santander, Sky, Man Utd) [inferred: Tom to correct]",
+    "Widen from 'checking documents' to 'the whole onboarding decision'"
+   ],
+   "proof": "Their own claims: 230+ countries, 12,500+ documents, AML screening and age checks; 3,000+ businesses",
+   "q": "Beyond the document, what tells you this applicant is a fraudster you or others have seen before?",
+   "land": "Don't compete on document count alone.",
+   "segs": [],
+   "fu": {
+    "m": "What's pushing you to review identity checks now?",
+    "i": "How much fraud still gets through with a genuine-looking document?",
+    "v": "If you could see fraud signals from 1,000+ other businesses, what would that stop?"
+   },
+   "why": "us",
+   "sounds": [
+    "verif's",
+    "very ff"
+   ]
+  },
+  {
+   "id": "gbg-sumsub",
+   "cat": "competitor",
+   "title": "Sumsub",
+   "triggers": [
+    "sumsub",
+    "sum sub"
+   ],
+   "head": "Vs Sumsub: all-in-one for fintech vs enterprise depth",
+   "line": "Ask: \"How does Sumsub handle your more complex business customers and UBO structures?\"",
+   "points": [
+    "They are strong on: KYC, KYB and AML in one cheap, fast-to-deploy workflow; popular in crypto, gaming and payments [inferred: Tom to correct]",
+    "GBG wins on: depth for regulated UK and EU firms: UK data, GBG Trust, Detected's case management and Salesforce app; references like Weatherbys Bank and Santander [inferred: Tom to correct]",
+    "Position on depth, UK data and enterprise controls, not on price"
+   ],
+   "proof": "Their own claims: KYC, KYB, AML screening and monitoring in one workflow; 650M+ registry records; 15-second business checks",
+   "q": "If a regulator asked you to evidence how a complex business case was decided, how would you show it today?",
+   "land": "Don't get into a price war; they often win on price.",
+   "segs": [],
+   "fu": {
+    "m": "What's driving the review: price, coverage, or regulator expectations?",
+    "i": "Where do complex business cases end up being handled by hand?",
+    "v": "If those went from weeks to hours, what would it mean for revenue?"
+   },
+   "why": "us",
+   "sounds": [
+    "sum sub's",
+    "summ sub"
+   ]
+  },
+  {
+   "id": "gbg-trulioo",
+   "cat": "competitor",
+   "title": "Trulioo",
+   "triggers": [
+    "trulioo",
+    "trulio"
+   ],
+   "head": "Vs Trulioo: global data reach vs one journey with fraud and KYB depth",
+   "line": "Ask: \"Which countries matter most to you, and what pass rates do you get there today?\"",
+   "points": [
+    "They are strong on: global person and business data coverage through one API, UBO discovery, 500+ business number formats [inferred: Tom to correct]",
+    "GBG wins on: documents + biometrics + data + device + consortium fraud in one journey, case management and Detected for complex KYB; UK depth [inferred: Tom to correct]",
+    "Test pass rates in their top markets: that is where the deal is won"
+   ],
+   "proof": "Their own claims: person and business verification in one workflow, UBO discovery, 500+ business number formats",
+   "q": "When the data check fails in a market, what happens to that customer in your journey?",
+   "land": "Don't claim wider country coverage than you can prove for their markets.",
+   "segs": [],
+   "fu": {
+    "m": "What made coverage the priority?",
+    "i": "What is a failed customer in your top market worth to you?",
+    "v": "If pass rates rose in your top three markets, what would that do to growth?"
+   },
+   "why": "us",
+   "sounds": [
+    "truly o",
+    "true leo",
+    "trulio",
+    "truly oh"
+   ]
+  },
+  {
+   "id": "gbg-idnow",
+   "cat": "competitor",
+   "title": "IDnow",
+   "triggers": [
+    "idnow",
+    "id now"
+   ],
+   "head": "Vs IDnow: EU video-ID heritage vs UK and multi-check depth",
+   "line": "Ask: \"How much of your volume still goes through video or manual ID, and how do customers feel about it?\"",
+   "points": [
+    "They are strong on: EU eIDAS-grade identity (video ID, eIDs, e-signatures), strong in German and European banks [inferred: Tom to correct]",
+    "GBG wins on: UK data verification, automated document + selfie without video calls, fraud consortium, KYB and address in one platform [inferred: Tom to correct]",
+    "Lead on automation and UK depth; respect their EU regulatory strength"
+   ],
+   "proof": "Their own claims: documents, biometrics, eIDs, video ID, e-signatures and AML screening built around EU eIDAS rules",
+   "q": "What does each video identification cost you in time and drop-off?",
+   "land": "Don't dismiss EU qualified-trust needs; check what their regulator requires.",
+   "segs": [
+    "International banks",
+    "Private and boutique banks",
+    "Financial services"
+   ],
+   "fu": {
+    "m": "Is the push towards automation or towards EU regulatory certainty?",
+    "i": "How many applicants abandon during video ID?",
+    "v": "If most were verified automatically in seconds, what would that do to conversion?"
+   },
+   "why": "us",
+   "sounds": [
+    "i d now",
+    "eyed now"
+   ]
+  },
+  {
+   "id": "gbg-yoti",
+   "cat": "competitor",
+   "title": "Yoti",
+   "triggers": [
+    "yoti",
+    "yoty"
+   ],
+   "head": "Vs Yoti: a reusable digital ID app vs a club-controlled journey",
+   "line": "Ask: \"How many of your fans would need to download a separate app to use that?\"",
+   "points": [
+    "They are strong on: reusable digital ID app, age estimation, strong in UK age assurance and some clubs (Aldershot Town, 2020) [inferred: Tom to correct]",
+    "GBG wins on: the check sits in the club's own journey with no extra app, plus device intelligence and multi-account detection against touts; proven at Man Utd, Liverpool, Chelsea, Brentford, West Ham [inferred: Tom to correct]",
+    "Frame it as fan experience and tout control, not just ID"
+   ],
+   "proof": "Their own claims: digital ID, identity and age verification; first UK league club digital ID (Aldershot Town, 2020)",
+   "q": "If one person runs fifty accounts with fifty real IDs, how would an ID app spot it?",
+   "land": "Don't knock age estimation; it is a genuine strength.",
+   "segs": [],
+   "fu": {
+    "m": "What matters more to the club: age, identity, or stopping touts?",
+    "i": "What does an extra app download do to renewal completion?",
+    "v": "If verification sat inside your own ticketing journey, what would fans notice?"
+   },
+   "why": "us",
+   "sounds": [
+    "yo tea",
+    "yoti's",
+    "yotie"
+   ]
+  },
+  {
+   "id": "gbg-smartsearch",
+   "cat": "competitor",
+   "title": "SmartSearch",
+   "triggers": [
+    "smartsearch",
+    "smart search"
+   ],
+   "head": "Vs SmartSearch: UK AML checks vs a full onboarding platform",
+   "line": "Ask: \"How do you handle overseas customers and company buyers with SmartSearch today?\"",
+   "points": [
+    "They are strong on: simple UK AML checks for regulated SMEs: property, building societies, accountants; easy to buy [inferred: Tom to correct]",
+    "GBG wins on: scale and enterprise integration, documents + biometrics + fraud consortium, KYB depth with Detected, coverage beyond the UK [inferred: Tom to correct]",
+    "Win where volume, fraud or complexity has outgrown a checking tool"
+   ],
+   "proof": "Their own claims: UK and international AML checks on people and businesses, screening and monitoring; over 1,000 property firms",
+   "q": "When a check refers, what does your team have to do by hand to clear it?",
+   "land": "Don't oversell enterprise features to a small firm that only needs basic checks.",
+   "segs": [
+    "Real estate and property",
+    "Building societies",
+    "Financial services"
+   ],
+   "fu": {
+    "m": "What's prompted you to look beyond a checking tool?",
+    "i": "How many referrals a week need manual work today?",
+    "v": "If those cleared automatically, how much branch or team time would that free?"
+   },
+   "why": "us",
+   "sounds": [
+    "smart surge"
+   ]
+  },
+  {
+   "id": "gbg-credas",
+   "cat": "competitor",
+   "title": "Credas",
+   "triggers": [
+    "credas",
+    "credis"
+   ],
+   "head": "Vs Credas: lettings specialist vs scale and fraud depth",
+   "line": "Ask: \"Beyond right to rent, how do you check that tenants and their documents are genuine?\"",
+   "points": [
+    "They are strong on: certified right to rent checks built for letting agents; clients include Connells Group [inferred: Tom to correct]",
+    "GBG wins on: fraud depth (documents, selfie, device, GBG Trust) and scale across sales, lettings and company buyers; Rightmove uses GBG [inferred: Tom to correct]",
+    "Position on fraud and scale; confirm GBG's right to rent certification before claiming parity"
+   ],
+   "proof": "Their own claims: certified right to rent checks for letting agents; clients include Connells Group",
+   "q": "How many tenancies went wrong last year despite a passed ID check?",
+   "land": "Don't claim GBG is certified for right to rent until confirmed.",
+   "segs": [
+    "Real estate and property"
+   ],
+   "fu": {
+    "m": "What would you change about tenant onboarding?",
+    "i": "What does a fraudulent tenancy cost you and the landlord?",
+    "v": "If fraud was caught before the viewing, what would that save?"
+   },
+   "why": "us",
+   "sounds": [
+    "credus",
+    "creedus"
+   ]
+  },
+  {
+   "id": "gbg-thirdfort",
+   "cat": "competitor",
+   "title": "Thirdfort",
+   "triggers": [
+    "thirdfort",
+    "third fort"
+   ],
+   "head": "Vs Thirdfort: property AML app vs enterprise platform",
+   "line": "Ask: \"How does Thirdfort handle company buyers with complex ownership?\"",
+   "points": [
+    "They are strong on: ID, AML and source of funds in one consumer app; popular with estate agents and conveyancers (1,500+ regulated firms) [inferred: Tom to correct]",
+    "GBG wins on: company buyers and UBOs with Detected, fraud consortium, enterprise integration and scale for large groups and platforms [inferred: Tom to correct]",
+    "Lead with company buyers, overseas buyers and group-wide consistency"
+   ],
+   "proof": "Their own claims: ID, AML and source of funds in one place; over 1,500 regulated firms",
+   "q": "When the buyer is a company or trust, how do you identify who really owns it today?",
+   "land": "Don't knock their consumer app experience; agents like it.",
+   "segs": [
+    "Real estate and property"
+   ],
+   "fu": {
+    "m": "What made you look again at your AML set-up?",
+    "i": "How long does due diligence on a company buyer take?",
+    "v": "If that took hours not weeks, what would it do to completion times?"
+   },
+   "why": "us",
+   "sounds": [
+    "third fought",
+    "third forte"
+   ]
+  },
+  {
+   "id": "gbg-moody-s-orbis-kompany",
+   "cat": "competitor",
+   "title": "Moody's (Orbis, kompany)",
+   "triggers": [
+    "moody's",
+    "moodys",
+    "orbis",
+    "bureau van dijk",
+    "kompany",
+    "grid screening"
+   ],
+   "head": "Vs Moody's: great data, but who does the work?",
+   "line": "Ask: \"Once the Orbis data is pulled, how long does an analyst still spend on each case?\"",
+   "points": [
+    "They are strong on: huge company and ownership dataset (Orbis), registry access in 200+ jurisdictions, Grid screening, brand trust with big banks [inferred: Tom to correct]",
+    "GBG wins on: end-to-end workflow: data, UBO, screening, monitoring, auto-approval, case management and Salesforce app, taking onboarding from weeks to hours [inferred: Tom to correct]",
+    "Agree the data is strong; win on workflow, speed and analyst time"
+   ],
+   "proof": "Their own claims: Orbis company and ownership data, Grid screening, registry access in 200+ jurisdictions",
+   "q": "How many tools does an analyst open to onboard one business today?",
+   "land": "Don't argue data size; they may well have more records.",
+   "segs": [
+    "International banks",
+    "Private and boutique banks",
+    "Financial services"
+   ],
+   "fu": {
+    "m": "What's the pressure behind faster business onboarding?",
+    "i": "How many analyst hours go into each corporate case?",
+    "v": "If cases went from weeks to hours, what would that free up and earn?"
+   },
+   "why": "us",
+   "sounds": [
+    "orbus",
+    "company with a k"
+   ]
+  },
+  {
+   "id": "gbg-encompass-corporation",
+   "cat": "competitor",
+   "title": "Encompass Corporation",
+   "triggers": [
+    "encompass corporation",
+    "encompass kyb",
+    "use encompass",
+    "using encompass",
+    "encompass platform",
+    "with encompass"
+   ],
+   "head": "Vs Encompass: KYB automation for big banks",
+   "line": "Ask: \"How long did the Encompass rollout take, and what still happens outside it?\"",
+   "points": [
+    "They are strong on: corporate digital identity and KYB automation for large banks, perpetual KYC; users include BNP Paribas and ING [inferred: Tom to correct]",
+    "GBG wins on: faster to deploy, combined with person checks (GBG Go) for directors and UBOs, auto-approval and Salesforce app; Weatherbys and Oxbury as references [inferred: Tom to correct]",
+    "Win on speed to value and one platform for businesses AND the people behind them"
+   ],
+   "proof": "Their own claims: corporate digital identity for bank KYB with perpetual KYC; users include BNP Paribas and ING",
+   "q": "When you verify the directors and UBOs as people, which tool does that today?",
+   "land": "Don't claim parity at tier-one global banks without references.",
+   "segs": [
+    "International banks",
+    "Private and boutique banks"
+   ],
+   "fu": {
+    "m": "What made business onboarding a priority now?",
+    "i": "What's the cost of a long implementation before you see results?",
+    "v": "If you were live in weeks, what would that mean for this year's targets?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-kyckr",
+   "cat": "competitor",
+   "title": "Kyckr",
+   "triggers": [
+    "kyckr",
+    "kicker"
+   ],
+   "head": "Vs Kyckr: registry data feed vs end-to-end KYB",
+   "line": "Ask: \"Once you have the registry data from Kyckr, what does your team do next by hand?\"",
+   "points": [
+    "They are strong on: live registry data from 300+ registries in 100 countries, UBO Verify, good as a data feed [inferred: Tom to correct]",
+    "GBG wins on: the whole KYB workflow: registry + UBO + screening + monitoring + case management + auto-approval, weeks to hours [inferred: Tom to correct]",
+    "Position as the platform that uses the data, not just fetches it"
+   ],
+   "proof": "Their own claims: live registry data from 300+ registries in 100 countries, plus UBO Verify",
+   "q": "How many separate steps happen between pulling registry data and approving the business?",
+   "land": "Don't dismiss them; Kyckr may even be a data source in some stacks.",
+   "segs": [
+    "International banks",
+    "Private and boutique banks",
+    "Financial services"
+   ],
+   "fu": {
+    "m": "Who stitches the data into a decision today?",
+    "i": "What does that manual stitching cost per case?",
+    "v": "If it was automated end to end, what would analysts focus on?"
+   },
+   "why": "us",
+   "sounds": [
+    "kicker's"
+   ]
+  },
+  {
+   "id": "gbg-fenergo",
+   "cat": "competitor",
+   "title": "Fenergo",
+   "triggers": [
+    "fenergo",
+    "finergo",
+    "fenergo clm",
+    "client lifecycle management",
+    "clm"
+   ],
+   "head": "Fenergo: often a partner, sometimes a rival",
+   "line": "Ask: \"Where does Fenergo get its data and checks from today?\"",
+   "points": [
+    "They are strong on: client lifecycle management (CLM) workflow inside big banks, e.g. Santander and BNP Paribas [inferred: Tom to correct]",
+    "GBG wins on: the verification and data layer: Detected and Go plug into the bank's workflow and do the checks Fenergo orchestrates [inferred: Tom to correct]",
+    "Usually position alongside Fenergo, not against it"
+   ],
+   "proof": "Their own claims: client lifecycle management for KYC and onboarding at banks, including Santander and BNP Paribas",
+   "q": "Which checks inside Fenergo still rely on analysts searching by hand?",
+   "land": "Don't pitch replacing their CLM; it's a multi-year investment.",
+   "segs": [
+    "International banks",
+    "Private and boutique banks"
+   ],
+   "fu": {
+    "m": "What would you want Fenergo to do that it doesn't today?",
+    "i": "How long do cases sit waiting for data inside the workflow?",
+    "v": "If the checks were automated inside Fenergo, what would that change?"
+   },
+   "why": "us",
+   "sounds": [
+    "phenergo",
+    "fenergo's",
+    "finnergo",
+    "fen ergo"
+   ]
+  },
+  {
+   "id": "gbg-lseg-world-check",
+   "cat": "competitor",
+   "title": "LSEG World-Check",
+   "triggers": [
+    "world check",
+    "world-check",
+    "worldcheck",
+    "refinitiv",
+    "lseg",
+    "london stock exchange group"
+   ],
+   "head": "Vs World-Check: screening data, not verification",
+   "line": "Ask: \"What do you use to verify the person or company before you screen them?\"",
+   "points": [
+    "They are strong on: the best-known PEP, sanctions and adverse media data, trusted by banks and auditors [inferred: Tom to correct]",
+    "GBG wins on: verifies the person or business first, then screens and monitors, all in one place with case management [inferred: Tom to correct]",
+    "Position GBG as the onboarding platform; screening is one step in it"
+   ],
+   "proof": "Their own claims: PEP, sanctions and adverse media data with screening and case management",
+   "q": "How many tools does it take today to go from 'who is this' to 'are they sanctioned'?",
+   "land": "Don't criticise their data; it's an industry standard.",
+   "segs": [],
+   "fu": {
+    "m": "What's driving the review of screening?",
+    "i": "How many screening alerts turn out to be false positives?",
+    "v": "If verification and screening ran together, what would that save?"
+   },
+   "why": "us",
+   "sounds": [
+    "world checks",
+    "whirled check"
+   ]
+  },
+  {
+   "id": "gbg-complyadvantage",
+   "cat": "competitor",
+   "title": "ComplyAdvantage",
+   "triggers": [
+    "complyadvantage",
+    "comply advantage"
+   ],
+   "head": "Vs ComplyAdvantage: screening without identity verification",
+   "line": "Ask: \"What do you use alongside ComplyAdvantage to verify identity and businesses?\"",
+   "points": [
+    "They are strong on: modern AML screening and monitoring, popular with fintech and payments [inferred: Tom to correct]",
+    "GBG wins on: identity and business verification plus screening in one journey, with fraud consortium and device intelligence [inferred: Tom to correct]",
+    "Widen from screening to the whole onboarding decision"
+   ],
+   "proof": "Their own claims: screening data and monitoring, without ID verification or KYB onboarding",
+   "q": "When a screening hit comes in, how do you confirm it's really the same person?",
+   "land": "Don't overclaim GBG's screening data versus theirs.",
+   "segs": [],
+   "fu": {
+    "m": "What's prompting the review now?",
+    "i": "How much time goes on clearing false positives?",
+    "v": "If verification and screening were joined up, what would that free up?"
+   },
+   "why": "us",
+   "sounds": [
+    "complied advantage",
+    "comply advantages"
+   ]
+  },
+  {
+   "id": "gbg-socure",
+   "cat": "competitor",
+   "title": "Socure",
+   "triggers": [
+    "socure",
+    "so cure",
+    "riskos",
+    "risk os",
+    "sigma fraud"
+   ],
+   "head": "Vs Socure: US-built AI risk scores vs UK and EU depth",
+   "line": "Ask: \"How well do Socure's scores perform on your UK and European customers compared with the US?\"",
+   "points": [
+    "They are strong on: AI fraud and identity scores (Sigma), the RiskOS decision platform (after buying Effectiv), strong US references; expanding globally including KYB, age and bank account checks [inferred: Tom to correct]",
+    "GBG wins on: UK and EU data depth, UK references (Revolut, Santander, Sky, Uber, Man Utd), GBG Trust consortium, Detected for KYB, local support [inferred: Tom to correct]",
+    "Ask for UK pass-rate and fraud-catch evidence, not US numbers"
+   ],
+   "proof": "Their own claims: RiskOS platform (Effectiv acquired 2024), global expansion of RiskOS and KYB, age assurance, bank account verification in 30 international markets (2026), acquired Fravity for AI fraud investigations (2026)",
+   "q": "Can you show me Socure's results on UK customers, not US ones?",
+   "land": "Don't claim they lack UK data; ask them to prove it instead.",
+   "segs": [],
+   "fu": {
+    "m": "What drew you to Socure in the first place?",
+    "i": "What would lower pass rates in the UK cost you?",
+    "v": "If you had a platform built on UK and EU data, what would that change?"
+   },
+   "why": "us",
+   "sounds": [
+    "sew cure",
+    "so-cure"
+   ]
+  },
+  {
+   "id": "gbg-too-expensive",
+   "cat": "objection",
+   "title": "Too expensive",
+   "triggers": [
+    "too expensive",
+    "too pricey",
+    "costs too much",
+    "cost too much",
+    "out of our budget",
+    "over our budget",
+    "cheaper option",
+    "cheaper elsewhere",
+    "cheaper provider",
+    "price is too high",
+    "pricing is too high",
+    "more expensive than"
+   ],
+   "head": "Too expensive: compared with what?",
+   "line": "Ask: \"Compared with what: what you pay per check today, or what the problem is costing you?\"",
+   "points": [
+    "Don't defend or discount yet: find out what they are comparing against",
+    "Price the problem: manual review hours, fraud losses, customers who drop out",
+    "Compare the total cost (all vendors + people + losses), not price per check"
+   ],
+   "proof": "",
+   "q": "What is the current process really costing you, once you add the people, the losses and the customers who give up?",
+   "land": "Don't drop the price or offer a discount before the value is agreed.",
+   "segs": [],
+   "fu": {
+    "m": "What made this worth looking at in the first place, if price is the sticking point?",
+    "i": "How many hours a week does your team spend reviewing cases by hand today?",
+    "v": "If pass rates went up by a few points, what would that be worth in new customers a year?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-we-already-have-a-provider",
+   "cat": "objection",
+   "title": "We already have a provider",
+   "triggers": [
+    "already have a provider",
+    "already have a supplier",
+    "already have a vendor",
+    "already use someone",
+    "we already use",
+    "happy with our current",
+    "happy with who we have",
+    "we have a provider",
+    "we're happy with our",
+    "incumbent"
+   ],
+   "head": "Already have a provider: find the gap, don't attack them",
+   "line": "Ask: \"That makes sense. If you could change one thing about how it works today, what would it be?\"",
+   "points": [
+    "Never criticise the incumbent: get them to name the gaps",
+    "Common gaps: pass rates in some countries, manual reviews, deepfakes, separate KYB tool, slow changes",
+    "Find the contract end date: that is your why now"
+   ],
+   "proof": "",
+   "q": "When does the current contract come up for renewal, and what would need to be true for you to look at alternatives before then?",
+   "land": "Don't run down their current provider; let them name the gaps.",
+   "segs": [],
+   "fu": {
+    "m": "What prompted you to take this call, given you already have someone?",
+    "i": "Where do customers still fail or end up in manual review with the current set-up?",
+    "v": "If those cases went through automatically, what would that free up?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-not-a-priority-right-now",
+   "cat": "objection",
+   "title": "Not a priority right now",
+   "triggers": [
+    "not a priority",
+    "not a focus",
+    "other priorities",
+    "not on the roadmap",
+    "not on our radar",
+    "bigger fish to fry",
+    "not this year",
+    "maybe next year",
+    "not right now"
+   ],
+   "head": "Not a priority: test the cost of waiting",
+   "line": "Ask: \"Understood. What would have to happen for this to become a priority?\"",
+   "points": [
+    "Priorities follow pain or deadlines: find either",
+    "Check dated triggers: EU AMLR July 2027, APP reimbursement, contract renewals, audit findings",
+    "If there is truly no pain, qualify out politely and set a trigger to call back"
+   ],
+   "proof": "",
+   "q": "What would it cost you if this stayed exactly as it is for the next twelve months?",
+   "land": "Don't push harder on features; find pain or a deadline, or qualify out.",
+   "segs": [],
+   "fu": {
+    "m": "What's on the list above this, and why does it come first?",
+    "i": "If fraud or review volumes kept growing at today's rate, where would that leave the team in a year?",
+    "v": "If this could be fixed without a big project, would that change where it sits on the list?"
+   },
+   "why": "now",
+   "sounds": []
+  },
+  {
+   "id": "gbg-send-me-some-information",
+   "cat": "objection",
+   "title": "Send me some information",
+   "triggers": [
+    "send me some info",
+    "send over some info",
+    "send me some information",
+    "send some information",
+    "send me a deck",
+    "send over a deck",
+    "send something over",
+    "email me something",
+    "email me some",
+    "send me a brochure",
+    "send some material"
+   ],
+   "head": "\"Send me some info\": make it specific first",
+   "line": "Ask: \"Happy to. So I send the right thing, which part matters most: pass rates, fraud, or compliance?\"",
+   "points": [
+    "Agree, then ask what they will use it for and who else will read it",
+    "Tailor the follow-up to the one problem they named",
+    "Book the next step before the call ends"
+   ],
+   "proof": "",
+   "q": "Who else will read it, and what will they want to see to take it further?",
+   "land": "Don't just say yes and hang up: no next step, no deal.",
+   "segs": [],
+   "fu": {
+    "m": "What would make it worth a second conversation for you?",
+    "i": "What happens if the problem we discussed is still there in six months?",
+    "v": "If the material shows it could fix that, what would be the next step on your side?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-let-me-think-about-it",
+   "cat": "objection",
+   "title": "Let me think about it",
+   "triggers": [
+    "let me think about it",
+    "i'll think about it",
+    "need to think about it",
+    "have a think",
+    "think it over",
+    "mull it over",
+    "sleep on it",
+    "need some time to think"
+   ],
+   "head": "\"Let me think about it\": find the real question",
+   "line": "Ask: \"Of course. What's the main thing you'll be weighing up?\"",
+   "points": [
+    "Usually means an unanswered doubt: price, risk, effort or internal politics",
+    "Ask what would need to be true for a yes",
+    "Agree a date and a named next step"
+   ],
+   "proof": "",
+   "q": "What would you need to see to feel confident this is the right move?",
+   "land": "Don't fill the silence with more features.",
+   "segs": [],
+   "fu": {
+    "m": "What's making you hesitate?",
+    "i": "What happens in the meantime if nothing changes?",
+    "v": "If that doubt were answered, how would this help you this year?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-no-budget",
+   "cat": "objection",
+   "title": "No budget",
+   "triggers": [
+    "no budget",
+    "budget's gone",
+    "budget is gone",
+    "budget has gone",
+    "budget is allocated",
+    "not budgeted",
+    "budget freeze",
+    "next financial year",
+    "next budget cycle",
+    "no money for"
+   ],
+   "head": "No budget: is it timing, or not enough pain?",
+   "line": "Ask: \"When is the budget set for next year, and who decides what goes in it?\"",
+   "points": [
+    "Budget follows a business case: help them build one",
+    "Fraud losses and manual review costs often come from existing budgets",
+    "Find the economic buyer and the budget cycle date"
+   ],
+   "proof": "",
+   "q": "If we could show the cost of the problem is bigger than the cost of fixing it, who would need to see that?",
+   "land": "Don't propose a smaller deal before you know the size of the pain.",
+   "segs": [],
+   "fu": {
+    "m": "If budget weren't an issue, would you want to fix this now?",
+    "i": "What does the problem cost per month while you wait for next year's budget?",
+    "v": "What return would the business need to see to find the money?"
+   },
+   "why": "now",
+   "sounds": []
+  },
+  {
+   "id": "gbg-locked-into-a-contract",
+   "cat": "objection",
+   "title": "Locked into a contract",
+   "triggers": [
+    "locked in",
+    "tied in",
+    "contract runs until",
+    "contract until",
+    "multi-year contract",
+    "notice period",
+    "contract doesn't end",
+    "contract does not end"
+   ],
+   "head": "Locked in: plan backwards from the end date",
+   "line": "Ask: \"When does it end, and how long does a proper evaluation take for you?\"",
+   "points": [
+    "Most evaluations start 6 to 12 months before renewal",
+    "Many firms add a second supplier for a gap (a market, KYB, fraud) before the main contract ends",
+    "Agree to stay in touch at a set date"
+   ],
+   "proof": "",
+   "q": "If an evaluation takes six months, when would you need to start to have a real choice at renewal?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What would you want to be different at renewal?",
+    "i": "What does it cost to live with the current gaps until then?",
+    "v": "If one gap could be fixed sooner alongside the current contract, would that be useful?"
+   },
+   "why": "now",
+   "sounds": []
+  },
+  {
+   "id": "gbg-not-my-decision",
+   "cat": "objection",
+   "title": "Not my decision",
+   "triggers": [
+    "not my decision",
+    "not my call",
+    "speak to my boss",
+    "run it past",
+    "check with my manager",
+    "above my pay grade",
+    "need to involve",
+    "need to get sign off",
+    "need sign off",
+    "the board decides"
+   ],
+   "head": "Not the decision maker: map the process",
+   "line": "Ask: \"Makes sense. Who else would be involved, and what would matter most to each of them?\"",
+   "points": [
+    "Find the economic buyer, the process and the paper process (MEDDICC)",
+    "Turn this contact into a champion: give them the business case",
+    "Offer to help them present it"
+   ],
+   "proof": "",
+   "q": "Walk me through how a decision like this gets made, from today to a signed contract.",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What would make you want to champion this internally?",
+    "i": "What would your boss say the problem costs today?",
+    "v": "What result would make you look good for bringing this in?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-customers-will-not-accept-more-friction",
+   "cat": "objection",
+   "title": "Customers will not accept more friction",
+   "triggers": [
+    "too much friction",
+    "add friction",
+    "adds friction",
+    "more friction",
+    "hurt conversion",
+    "hurt our conversion",
+    "put customers off",
+    "put people off",
+    "slow down onboarding",
+    "customers won't do",
+    "fans won't",
+    "won't want to upload"
+   ],
+   "head": "Friction fear: risk-based journeys, not more steps for everyone",
+   "line": "Ask: \"Where in the journey do people drop off today, and how many?\"",
+   "points": [
+    "Checks can be tuned by risk: most people pass silently, only higher risk gets a document or selfie",
+    "Passive liveness means no extra moves for the user",
+    "Measure drop-off by step before and after"
+   ],
+   "proof": "Manchester United on GBG Go (KYC): 83% of fans verified instantly, 16% referred for review, 2% potential fraud blocked",
+   "q": "If only the risky few saw an extra step, and everyone else went through faster, would that change the picture?",
+   "land": "Don't promise zero friction: promise the right friction for the risk.",
+   "segs": [],
+   "fu": {
+    "m": "What's driving the concern: past complaints, or a number you've seen?",
+    "i": "What does a one-point drop in conversion cost you?",
+    "v": "If pass rates went up while fraud went down, what would that mean for the team's targets?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-data-privacy-and-biometrics-concern",
+   "cat": "objection",
+   "title": "Data privacy and biometrics concern",
+   "triggers": [
+    "gdpr",
+    "biometric data",
+    "privacy concern",
+    "privacy concerns",
+    "special category",
+    "data residency",
+    "where is the data stored",
+    "where's the data stored",
+    "data protection impact",
+    "dpia"
+   ],
+   "head": "Privacy concern: bring the DPO in early",
+   "line": "Ask: \"That's the right question. Who on your side usually reviews data protection, and what will they look for?\"",
+   "points": [
+    "Treat it as a process step, not an objection: get the DPO and security into the plan",
+    "Offer the data processing documents and security pack (check with GBG legal what is approved)",
+    "Biometrics can be one option in a risk-based journey, not mandatory for all"
+   ],
+   "proof": "",
+   "q": "What would your data protection team need to see to sign this off?",
+   "land": "Don't make legal or certification claims you haven't checked with GBG.",
+   "segs": [],
+   "fu": {
+    "m": "Has a privacy concern stopped a project like this before?",
+    "i": "What happens to the project timeline if this review comes late?",
+    "v": "If the review was done early, how much faster could you go live?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-no-it-resource-to-integrate",
+   "cat": "objection",
+   "title": "No IT resource to integrate",
+   "triggers": [
+    "no it resource",
+    "it has no resource",
+    "no technical resource",
+    "it resource",
+    "no dev resource",
+    "no developer resource",
+    "developer resource",
+    "it backlog",
+    "integration effort",
+    "months to integrate",
+    "it won't have time",
+    "engineering bandwidth",
+    "no engineers"
+   ],
+   "head": "No IT resource: show how small the lift is",
+   "line": "Ask: \"What does IT usually need to do when you add or change a check today?\"",
+   "points": [
+    "GBG Go is one API with a journey builder, so changes after go-live are configuration, not new integrations",
+    "GBG Detected has a native Salesforce app and a branded portal",
+    "Manchester United went live on GBG Go (KYC) in six weeks"
+   ],
+   "proof": "Manchester United live on GBG Go in six weeks; GBG Go: single API, journey builder canvas",
+   "q": "If changing a check after go-live didn't need IT, how often would you change it?",
+   "land": "Don't promise timelines; confirm with GBG solution consultants.",
+   "segs": [],
+   "fu": {
+    "m": "How long did the last change to your onboarding take to get through IT?",
+    "i": "What has waiting for IT cost you in the last year?",
+    "v": "If business teams could tune the journey themselves, what would you change first?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-eu-aml-regulation-amlr-july-2027",
+   "cat": "trigger",
+   "title": "EU AML Regulation (AMLR) July 2027",
+   "triggers": [
+    "amlr",
+    "aml regulation",
+    "amla",
+    "anti money laundering authority",
+    "eu aml package",
+    "aml package",
+    "single rulebook",
+    "new eu aml rules"
+   ],
+   "head": "EU AMLR applies from 10 July 2027",
+   "line": "Ask: \"How far along is your programme for the EU AML Regulation, and where are the gaps?\"",
+   "points": [
+    "Applies across the EU from 10 July 2027",
+    "UBOs identified by both ownership and control, at a 25% threshold",
+    "Harmonised CDD rules mean many firms must remediate existing files"
+   ],
+   "proof": "",
+   "q": "If a supervisor sampled your corporate files under the new rules tomorrow, how many would pass?",
+   "land": "Don't give legal advice; check dates with their compliance team.",
+   "segs": [
+    "International banks",
+    "Private and boutique banks",
+    "Financial services"
+   ],
+   "fu": {
+    "m": "Who is leading your AMLR readiness, and what are they worried about most?",
+    "i": "How many existing corporate clients would need re-checking under the new UBO rules?",
+    "v": "If remediation could be automated, what would that save against the deadline?"
+   },
+   "why": "now",
+   "sounds": [
+    "a m l r",
+    "aml r",
+    "amlar"
+   ]
+  },
+  {
+   "id": "gbg-app-fraud-reimbursement",
+   "cat": "trigger",
+   "title": "APP fraud reimbursement",
+   "triggers": [
+    "app fraud",
+    "app scam",
+    "app scams",
+    "authorised push payment",
+    "authorized push payment",
+    "reimbursement rules",
+    "mandatory reimbursement",
+    "psr",
+    "payment systems regulator"
+   ],
+   "head": "APP reimbursement: fraud that gets through now costs you directly",
+   "line": "Ask: \"Since mandatory reimbursement started, what have scams cost you in refunds and staff time?\"",
+   "points": [
+    "Since 7 October 2024, APP scam victims are covered up to £85,000 as standard (PSR)",
+    "Costs are shared between sending and receiving firms, so mule accounts you onboard cost you too",
+    "Stopping mules at onboarding is the cheapest point"
+   ],
+   "proof": "",
+   "q": "How many of the receiving accounts in those cases were opened in the last year?",
+   "land": "",
+   "segs": [
+    "Building societies",
+    "Financial services",
+    "International banks",
+    "Private and boutique banks"
+   ],
+   "fu": {
+    "m": "Has the board asked for a plan since the rules changed?",
+    "i": "What's the trend in reimbursement costs quarter on quarter?",
+    "v": "If you could stop most mule accounts at onboarding, what would that save a year?"
+   },
+   "why": "now",
+   "sounds": []
+  },
+  {
+   "id": "gbg-companies-house-identity-verification",
+   "cat": "trigger",
+   "title": "Companies House identity verification",
+   "triggers": [
+    "companies house",
+    "director verification",
+    "verify directors",
+    "identity verification for directors",
+    "economic crime act",
+    "ecct act",
+    "persons with significant control register"
+   ],
+   "head": "Companies House now requires identity verification",
+   "line": "Ask: \"How are you using the new Companies House verification in your own business checks?\"",
+   "points": [
+    "UK Companies House identity checks for directors and PSCs became mandatory from 18 November 2025, with a transition",
+    "A verified register helps, but doesn't replace your own KYB and UBO checks",
+    "Opens the KYB and Detected conversation"
+   ],
+   "proof": "",
+   "q": "How do you check the people behind a UK company today, and how long does it take?",
+   "land": "Check the latest Companies House timetable before quoting dates.",
+   "segs": [
+    "International banks",
+    "Private and boutique banks",
+    "Building societies",
+    "Financial services",
+    "Real estate and property"
+   ],
+   "fu": {
+    "m": "What changed for your team when the new rules came in?",
+    "i": "Where do UK business applications stall today?",
+    "v": "If UBO checks were automated, how many more business accounts could you open a month?"
+   },
+   "why": "now",
+   "sounds": []
+  },
+  {
+   "id": "gbg-martyn-s-law",
+   "cat": "trigger",
+   "title": "Martyn's Law",
+   "triggers": [
+    "martyn's law",
+    "martyns law",
+    "protect duty",
+    "protection of premises",
+    "terrorism protection"
+   ],
+   "head": "Martyn's Law: knowing who is in the stadium",
+   "line": "Ask: \"How is the club preparing for Martyn's Law, and where does knowing who holds each ticket fit?\"",
+   "points": [
+    "Royal Assent 3 April 2025, with at least 24 months to implement",
+    "Venue safety plans are easier when every ticket is tied to a verified person",
+    "Links safety, ticketing and supporter services"
+   ],
+   "proof": "",
+   "q": "If something happened on matchday, how quickly could you tell who was in a given seat?",
+   "land": "Don't overstate what the law requires; let their safety officer lead.",
+   "segs": [
+    "Sports clubs"
+   ],
+   "fu": {
+    "m": "Who at the club owns Martyn's Law readiness?",
+    "i": "What would a gap in your plan mean for the club's licence or reputation?",
+    "v": "If every ticket holder were verified, what would that do for your safety planning?"
+   },
+   "why": "now",
+   "sounds": [
+    "martin's law",
+    "martins law",
+    "martin law"
+   ]
+  },
+  {
+   "id": "gbg-season-ticket-renewal-window",
+   "cat": "trigger",
+   "title": "Season ticket renewal window",
+   "triggers": [
+    "renewal window",
+    "season ticket renewal",
+    "season ticket renewals",
+    "renewals open",
+    "membership renewal",
+    "membership renewals",
+    "next season",
+    "ticket release"
+   ],
+   "head": "Renewal window: the natural moment to verify fans",
+   "line": "Ask: \"When do renewals open, and what would you want to be different this time?\"",
+   "points": [
+    "Renewal is when fans expect to update details: lowest-friction moment to verify",
+    "Working back from the date sets the project plan",
+    "Manchester United (GBG Go, KYC): live in six weeks"
+   ],
+   "proof": "Manchester United on GBG Go (KYC): live in six weeks; 83% of fans verified instantly",
+   "q": "If we worked back from renewals opening, when would a decision need to be made?",
+   "land": "",
+   "segs": [
+    "Sports clubs"
+   ],
+   "fu": {
+    "m": "What went wrong last renewal that you don't want again?",
+    "i": "How many accounts were flagged or cancelled for touting last season?",
+    "v": "If every renewed ticket was held by a verified fan, what would that mean for the club?"
+   },
+   "why": "now",
+   "sounds": []
+  },
+  {
+   "id": "gbg-right-to-rent-and-right-to-work-checks",
+   "cat": "trigger",
+   "title": "Right to rent and right to work checks",
+   "triggers": [
+    "right to rent",
+    "right to work",
+    "digital right to work",
+    "identity service provider",
+    "idsp",
+    "digital id check",
+    "digital identity check",
+    "certified provider"
+   ],
+   "head": "Right to rent / right to work: digital checks through certified providers",
+   "line": "Ask: \"How do your branches do right to rent checks today, and how long does each one take?\"",
+   "points": [
+    "GOV.UK landlords' guide updated for checks from 1 October 2026",
+    "Digital checks via certified identity service providers replace manual document checks for many renters",
+    "GBG's certification and product name (GBG Identify) must be confirmed before quoting"
+   ],
+   "proof": "",
+   "q": "What happens when a right to rent check is wrong or missing?",
+   "land": "Confirm GBG's current certification status before promising it.",
+   "segs": [
+    "Real estate and property"
+   ],
+   "fu": {
+    "m": "What prompted you to look at how you do these checks now?",
+    "i": "How many checks a month do your branches do by hand?",
+    "v": "If checks happened on the applicant's phone before the viewing, what would that change?"
+   },
+   "why": "now",
+   "sounds": []
+  },
+  {
+   "id": "gbg-estate-agency-aml-supervision-hmrc",
+   "cat": "trigger",
+   "title": "Estate agency AML supervision (HMRC)",
+   "triggers": [
+    "hmrc supervis*",
+    "registered with hmrc",
+    "supervised by hmrc",
+    "estate agency guidance",
+    "aml supervision",
+    "due diligence on the seller",
+    "due diligence on sellers",
+    "seller due diligence",
+    "buyer and seller"
+   ],
+   "head": "Estate agents must check buyers AND sellers",
+   "line": "Ask: \"How do you do due diligence on sellers before marketing, and on buyers before the sale?\"",
+   "points": [
+    "HMRC: customer due diligence on both buyer and seller; for sellers before marketing",
+    "Company buyers need UBO checks (GBG Detected)",
+    "Letting agents with rents of €10,000+ a month must register with HMRC"
+   ],
+   "proof": "",
+   "q": "If HMRC inspected your files tomorrow, how confident are you every seller was checked before marketing?",
+   "land": "",
+   "segs": [
+    "Real estate and property"
+   ],
+   "fu": {
+    "m": "What's driving your review of AML checks right now?",
+    "i": "What happens to a sale when due diligence on a company buyer drags on?",
+    "v": "If ID checks were done on the customer's phone, how much branch time would that free?"
+   },
+   "why": "now",
+   "sounds": []
+  },
+  {
+   "id": "gbg-regulator-finding-or-remediation",
+   "cat": "trigger",
+   "title": "Regulator finding or remediation",
+   "triggers": [
+    "remediation",
+    "skilled person",
+    "audit finding",
+    "audit findings",
+    "regulator found",
+    "dear ceo letter",
+    "enforcement action",
+    "fca review",
+    "section 166 review",
+    "fine from the"
+   ],
+   "head": "Regulatory finding: the strongest why now there is",
+   "line": "Ask: \"What did the review find, and what's the deadline to fix it?\"",
+   "points": [
+    "Findings come with dates: that is the timeline",
+    "Remediation means re-checking existing customers at volume",
+    "The person accountable (MLRO, CCO) is the likely champion"
+   ],
+   "proof": "",
+   "q": "What date have you committed to the regulator, and how confident are you of hitting it?",
+   "land": "Be sensitive: findings are confidential. Don't ask for details they can't share.",
+   "segs": [],
+   "fu": {
+    "m": "Who is personally accountable for closing the finding?",
+    "i": "How many customer files need re-checking, and how long does each take by hand?",
+    "v": "If remediation were automated, how much sooner could you close it?"
+   },
+   "why": "now",
+   "sounds": []
+  },
+  {
+   "id": "gbg-contract-renewal-or-tender",
+   "cat": "trigger",
+   "title": "Contract renewal or tender",
+   "triggers": [
+    "contract is up",
+    "contract renewal",
+    "contract ends",
+    "up for renewal",
+    "renewal date",
+    "rfp",
+    "request for proposal",
+    "tender",
+    "rfi",
+    "going out to market",
+    "market review"
+   ],
+   "head": "Contract renewal or tender: shape the criteria early",
+   "line": "Ask: \"When does the current contract end, and what will you be judging providers on?\"",
+   "points": [
+    "Find the decision criteria and the timeline (MEDDICC)",
+    "Offer to help shape requirements: pass rates by country, KYB, fraud, configurability",
+    "Know who wrote the RFP and who scores it"
+   ],
+   "proof": "",
+   "q": "What did the current provider not deliver that you want written into the new requirements?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What's prompting you to go to market rather than renew?",
+    "i": "What would it cost to stay another three years with today's gaps?",
+    "v": "What would a successful switch look like a year after go-live?"
+   },
+   "why": "now",
+   "sounds": []
+  },
+  {
+   "id": "gbg-new-market-launch",
+   "cat": "trigger",
+   "title": "New market launch",
+   "triggers": [
+    "new market",
+    "new markets",
+    "expanding into",
+    "launching in",
+    "new country",
+    "new countries",
+    "going into europe",
+    "international expansion",
+    "entering the us"
+   ],
+   "head": "New market: pass rates in new countries",
+   "line": "Ask: \"Which countries are next, and how do you expect your current checks to perform there?\"",
+   "points": [
+    "Pass rates often drop in new countries: data coverage and document types vary",
+    "GBG: documents and biometrics in 195 countries, data verification in 50",
+    "One journey, tuned per country, without a new integration"
+   ],
+   "proof": "Documents and biometrics in 195 countries; data verification in 50 countries",
+   "q": "What pass rate do you need in the new market for the business case to work?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What's driving the expansion, and when is launch?",
+    "i": "What happens to launch targets if pass rates come in low?",
+    "v": "If you could launch with the same journey tuned per country, what would that save?"
+   },
+   "why": "now",
+   "sounds": []
+  },
+  {
+   "id": "gbg-low-pass-rates-and-drop-off",
+   "cat": "pain",
+   "title": "Low pass rates and drop-off",
+   "triggers": [
+    "pass rate",
+    "pass rates",
+    "drop off",
+    "drop offs",
+    "dropout",
+    "abandon*",
+    "customers fail",
+    "failing checks",
+    "fail the check",
+    "match rate",
+    "match rates",
+    "conversion is low"
+   ],
+   "head": "Pass rates: genuine customers failing or giving up",
+   "line": "Ask: \"Where in the journey do genuine customers fail or give up, and in which markets?\"",
+   "points": [
+    "Low pass rates mean lost revenue AND manual reviews",
+    "Fixes: more data sources, documents + biometrics fallback, address capture to stop typos",
+    "Measure pass rate by country and step"
+   ],
+   "proof": "Revolut cut onboarding time by 97% with GBG. St James's Place pass rate +9%, CurrencyFair match rates +21% (gbg.com)",
+   "q": "What is your pass rate today, by market, and what should it be?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "Which segment or market worries you most?",
+    "i": "What does each lost genuine customer cost you in lifetime value?",
+    "v": "If pass rates rose by five points, what would that mean for this year's targets?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-manual-reviews-and-backlogs",
+   "cat": "pain",
+   "title": "Manual reviews and backlogs",
+   "triggers": [
+    "manual review",
+    "manual reviews",
+    "manual check",
+    "manual checks",
+    "manually check",
+    "by hand",
+    "backlog",
+    "spreadsheet",
+    "spreadsheets",
+    "too many referrals",
+    "referral rate",
+    "case queue"
+   ],
+   "head": "Manual reviews: people doing what software should",
+   "line": "Ask: \"How many cases go to manual review each week, and how long does each one take?\"",
+   "points": [
+    "Size it: cases x minutes x cost per hour",
+    "Find why cases refer: data gaps, document doubts, screening hits",
+    "Auto-approval to their own risk rules frees analysts for real risk"
+   ],
+   "proof": "Weatherbys Bank automated manual onboarding: £300,000 saved in hiring costs",
+   "q": "If you added up every hour spent on manual review last month, what would it cost?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What's behind most of the referrals?",
+    "i": "What happens to customers while their case waits?",
+    "v": "If half of those cases cleared automatically, what would the team do instead?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-slow-business-onboarding",
+   "cat": "pain",
+   "title": "Slow business onboarding",
+   "triggers": [
+    "takes weeks",
+    "weeks to onboard",
+    "weeks to open",
+    "corporate onboarding",
+    "business onboarding",
+    "onboarding a business",
+    "onboarding businesses",
+    "onboarding corporates",
+    "account opening takes",
+    "time to onboard",
+    "time to open"
+   ],
+   "head": "Slow business onboarding: revenue waiting in a queue",
+   "line": "Ask: \"From a business applying to the account being open, how long does it take, and where does it stall?\"",
+   "points": [
+    "Usual stalls: registry searches by hand, UBO tracing, chasing documents, separate screening tool",
+    "Sales and compliance argue over status",
+    "GBG Detected automates registry, UBO, screening and monitoring in one place"
+   ],
+   "proof": "GBG Detected cuts business onboarding from weeks to hours. Weatherbys Bank: 65% faster to onboard a new business and £300,000 saved in hiring costs",
+   "q": "What happens to revenue, and to the relationship, while that case waits?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "Who complains most about onboarding time: clients, relationship managers or compliance?",
+    "i": "How many business applications drop out or go elsewhere because it's slow?",
+    "v": "If you could open a business account in days not weeks, what would that be worth?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-rising-fraud-losses",
+   "cat": "pain",
+   "title": "Rising fraud losses",
+   "triggers": [
+    "fraud losses",
+    "fraud loss",
+    "fraud is up",
+    "fraud has gone up",
+    "fraud has increased",
+    "fraud is increasing",
+    "write off",
+    "write offs",
+    "chargeback",
+    "chargebacks",
+    "losing money to fraud"
+   ],
+   "head": "Fraud losses rising: find which type",
+   "line": "Ask: \"What's driving the losses most right now: scams, mules, impersonation, synthetic IDs or first-party fraud?\"",
+   "points": [
+    "Different fraud types need different checks: don't pitch everything",
+    "Find where it enters: onboarding, account changes, payments",
+    "Size it: losses + investigation time + reimbursement"
+   ],
+   "proof": "",
+   "q": "Which type of fraud would you most like to stop next quarter?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What made fraud a board-level topic this year?",
+    "i": "What did fraud cost last year, including staff time and refunds?",
+    "v": "If you could stop it at onboarding instead of chasing it later, what would that save?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-money-mules",
+   "cat": "pain",
+   "title": "Money mules",
+   "triggers": [
+    "money mule",
+    "money mules",
+    "mule account",
+    "mule accounts",
+    "mules",
+    "mule activity",
+    "mule herding"
+   ],
+   "head": "Money mules: stop them at onboarding",
+   "line": "Ask: \"How do you spot mule accounts today, at onboarding or only once money moves?\"",
+   "points": [
+    "Under APP reimbursement, receiving firms share the cost",
+    "Signals: device, email and phone age, consortium data (GBG Trust), application velocity",
+    "Stopping at onboarding is cheaper than offboarding later"
+   ],
+   "proof": "",
+   "q": "How many mule accounts did you close last year, and how long were they open first?",
+   "land": "",
+   "segs": [
+    "Building societies",
+    "Financial services",
+    "International banks",
+    "Private and boutique banks"
+   ],
+   "fu": {
+    "m": "Who owns mule risk: fraud, financial crime or onboarding?",
+    "i": "What does each mule account cost you in reimbursement and investigation?",
+    "v": "If most were stopped at application, what would that mean for losses and the team?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-touts-bots-and-fake-accounts",
+   "cat": "pain",
+   "title": "Touts, bots and fake accounts",
+   "triggers": [
+    "tout",
+    "touts",
+    "touting",
+    "ticket touts",
+    "ticket resale",
+    "resale sites",
+    "resold tickets",
+    "secondary ticketing",
+    "ticket bots",
+    "bots",
+    "fake accounts",
+    "duplicate accounts",
+    "account farms"
+   ],
+   "head": "Touts and bots: tie every ticket to a verified fan",
+   "line": "Ask: \"How many accounts did you cancel or block for touting last season?\"",
+   "points": [
+    "Unauthorised resale for designated football matches is a criminal offence (s.166 CJPOA 1994)",
+    "Verify fans with documents, selfie and device checks; flag one person behind many accounts",
+    "Industry: Liverpool closed 145k fake accounts, Arsenal cancelled about 74k, Chelsea blocked 350k+ bot purchases (TechRadar, Sept 2025)"
+   ],
+   "proof": "Manchester United on GBG Go (KYC): live in six weeks; 83% verified instantly, 16% referred, 2% potential fraud blocked. Clubs using GBG: Manchester United, Liverpool, Chelsea, Brentford, West Ham United",
+   "q": "If you knew one person was behind fifty accounts, what would you do differently?",
+   "land": "The account figures are press reports (TechRadar); Arsenal is not a GBG customer, so don't imply it.",
+   "segs": [
+    "Sports clubs"
+   ],
+   "fu": {
+    "m": "What prompted the club to look at who's really holding your tickets?",
+    "i": "What happens on matchday when the wrong people are in the wrong stand?",
+    "v": "If every season ticket was held by a verified fan, what would that do for renewals and fan trust?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-matchday-safety-and-banned-fans",
+   "cat": "pain",
+   "title": "Matchday safety and banned fans",
+   "triggers": [
+    "away fans",
+    "home end",
+    "banned fans",
+    "banning order",
+    "banning orders",
+    "matchday safety",
+    "segregation",
+    "wrong stand",
+    "safety certificate"
+   ],
+   "head": "Matchday safety: know who is in each seat",
+   "line": "Ask: \"How do you stop banned or away fans getting into home areas today?\"",
+   "points": [
+    "Verified ticket holders make banning orders enforceable",
+    "Links to Martyn's Law planning",
+    "Safety officer and ticketing share the problem"
+   ],
+   "proof": "",
+   "q": "When an incident happens, how quickly can you identify who held that seat?",
+   "land": "",
+   "segs": [
+    "Sports clubs"
+   ],
+   "fu": {
+    "m": "Who carries the risk if a banned fan gets in?",
+    "i": "What have incidents cost the club in fines, closures or reputation?",
+    "v": "If every seat was linked to a verified fan, what would change for your safety team?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-rental-and-tenant-fraud",
+   "cat": "pain",
+   "title": "Rental and tenant fraud",
+   "triggers": [
+    "rental fraud",
+    "tenant fraud",
+    "fake reference",
+    "fake references",
+    "fake payslip",
+    "fake payslips",
+    "fake bank statement",
+    "fake bank statements",
+    "fraudulent tenant",
+    "fraudulent applicants"
+   ],
+   "head": "Rental fraud: fake identities and fake documents",
+   "line": "Ask: \"How do you check that a tenant is who they say they are, and that their documents are real?\"",
+   "points": [
+    "Document authentication catches forged IDs; selfie + liveness proves the person",
+    "Right to rent checks can run in the same journey",
+    "Check before the viewing, not after the offer"
+   ],
+   "proof": "",
+   "q": "How many tenancies went wrong last year because of fake details?",
+   "land": "",
+   "segs": [
+    "Real estate and property"
+   ],
+   "fu": {
+    "m": "What's prompted you to look at this now?",
+    "i": "What does one fraudulent tenancy cost you and the landlord?",
+    "v": "If checks happened before the viewing, how much branch time would that save?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-client-onboarding-paperwork-private-banking",
+   "cat": "pain",
+   "title": "Client onboarding paperwork (private banking)",
+   "triggers": [
+    "source of wealth",
+    "source of funds",
+    "trust structure",
+    "trust structures",
+    "family office",
+    "family offices",
+    "holding company",
+    "holding companies",
+    "offshore entity",
+    "offshore entities",
+    "relationship managers spend"
+   ],
+   "head": "Complex clients: ownership and source of wealth",
+   "line": "Ask: \"How much of your relationship managers' time goes on onboarding paperwork rather than clients?\"",
+   "points": [
+    "Clients held through trusts, holding companies and offshore entities",
+    "GBG Detected maps ownership from 600m+ company records",
+    "Premium clients expect a premium onboarding"
+   ],
+   "proof": "",
+   "q": "What does a slow onboarding do to a client moving several million to you?",
+   "land": "",
+   "segs": [
+    "Private and boutique banks",
+    "International banks"
+   ],
+   "fu": {
+    "m": "Who complains most about onboarding: clients or relationship managers?",
+    "i": "How long does mapping a complex structure take today?",
+    "v": "If ownership structures were mapped for you automatically, what would your team do with that time?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-doing-nothing-status-quo",
+   "cat": "competitor",
+   "title": "Doing nothing (status quo)",
+   "triggers": [
+    "works fine",
+    "working fine",
+    "it's fine as it is",
+    "we're okay as we are",
+    "we're ok as we are",
+    "no real issues",
+    "no major issues",
+    "we manage fine",
+    "we cope",
+    "not broken"
+   ],
+   "head": "Status quo: the biggest competitor",
+   "line": "Ask: \"If you had a magic wand, what's the one thing you'd change about how it works today?\"",
+   "points": [
+    "Doing nothing feels free but isn't: manual reviews, losses, drop-off, audit risk",
+    "Use dated triggers to create urgency",
+    "If there's really no pain, qualify out and agree a check-in"
+   ],
+   "proof": "",
+   "q": "What would have to go wrong for this to become a priority, and how likely is that this year?",
+   "land": "Don't argue that their process is broken; let them find the cost.",
+   "segs": [],
+   "fu": {
+    "m": "What made you take the call if it's working fine?",
+    "i": "What does 'fine' cost you a month in manual work and failed customers?",
+    "v": "If 'fine' became 'great', what would that look like in numbers?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-build-it-ourselves-in-house",
+   "cat": "competitor",
+   "title": "Build it ourselves (in-house)",
+   "triggers": [
+    "in house",
+    "in-house",
+    "built it ourselves",
+    "build it ourselves",
+    "building it ourselves",
+    "our own system",
+    "homegrown",
+    "home grown",
+    "our developers built",
+    "our tech team built",
+    "built our own"
+   ],
+   "head": "In-house build: total cost and speed of change",
+   "line": "Ask: \"How much of your engineering time goes on maintaining the checks, and how fast can you change them?\"",
+   "points": [
+    "In-house means owning every data contract, fraud model and regulatory change",
+    "Hard to match: 195-country document coverage, consortium fraud data, 600m+ company records",
+    "Blend: keep their decisioning, plug in GBG checks through one API"
+   ],
+   "proof": "",
+   "q": "If a regulator changed the rules tomorrow, how long would your team need to update the build?",
+   "land": "Don't insult their engineers; position GBG as plugging into what they built.",
+   "segs": [],
+   "fu": {
+    "m": "What led you to build rather than buy originally?",
+    "i": "What does keeping it up to date cost each year in people and data?",
+    "v": "If engineers spent that time on your own product instead, what would they build?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-several-point-vendors-stitched-together",
+   "cat": "competitor",
+   "title": "Several point vendors stitched together",
+   "triggers": [
+    "several vendors",
+    "several suppliers",
+    "multiple vendors",
+    "multiple suppliers",
+    "multiple providers",
+    "different suppliers",
+    "different vendors",
+    "different providers",
+    "stitched together",
+    "patchwork",
+    "one for screening",
+    "another for"
+   ],
+   "head": "Vendor sprawl: one platform instead of many",
+   "line": "Ask: \"How many suppliers are involved in checking one customer today, and who manages them all?\"",
+   "points": [
+    "Every supplier is another contract, integration, invoice and point of failure",
+    "GBG Go: 110+ modules in one platform and one API; GBG Detected for businesses",
+    "Consolidation pays for itself in vendor management and integration work"
+   ],
+   "proof": "GBG Go: 110+ verification, fraud and risk modules across 195+ countries (page meta says 80+)",
+   "q": "When one check fails, how long does it take to find which supplier caused it?",
+   "land": "Don't assume all vendors are bad: find which one hurts most.",
+   "segs": [],
+   "fu": {
+    "m": "Who manages all those suppliers, and what do they think of it?",
+    "i": "What does it cost to run, integrate and audit each supplier?",
+    "v": "If it were one contract and one API, what would that save the team?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-gbg-go-identity-platform",
+   "cat": "product",
+   "title": "GBG Go (identity platform)",
+   "triggers": [
+    "gbg go",
+    "orchestration",
+    "orchestrate",
+    "one platform",
+    "single platform",
+    "single api",
+    "journey builder",
+    "configure the journey",
+    "change the journey",
+    "without it"
+   ],
+   "head": "GBG Go: one platform for identity, KYC and fraud",
+   "line": "Ask: \"If you could change your onboarding journey yourself, without IT, what would you change first?\"",
+   "points": [
+    "One platform and API: data, documents, biometrics, screening, device and fraud checks",
+    "Journey builder, risk thresholds, case management, audit trail, dashboard",
+    "Tune the journey by market and risk without new integrations"
+   ],
+   "proof": "Revolut cut onboarding time by 97% with GBG. Uber runs KYC for 40m+ UK members on GBG Go. Customers: Revolut, Trading 212, CoinJar, Santander, Sky, Uber, Manchester United. 110+ modules across 195+ countries (gbg.com)",
+   "q": "How many changes to your onboarding did you want last year but couldn't make?",
+   "land": "Don't lead with the platform: start from their broken step.",
+   "segs": [],
+   "fu": {
+    "m": "Where do genuine customers fail or give up in your onboarding today?",
+    "i": "What does each failed or manually reviewed applicant cost you?",
+    "v": "If pass rates went up without more fraud, what would that do for growth?"
+   },
+   "why": "us",
+   "sounds": [
+    "gbg goes",
+    "g b g go",
+    "gbj go"
+   ]
+  },
+  {
+   "id": "gbg-data-verification-electronic-id",
+   "cat": "product",
+   "title": "Data verification (electronic ID)",
+   "triggers": [
+    "electronic id",
+    "electronic identity",
+    "eidv",
+    "electronic verification",
+    "credit reference",
+    "credit file",
+    "data check",
+    "data checks",
+    "thin file",
+    "thin files"
+   ],
+   "head": "Data verification: does this person exist?",
+   "line": "Ask: \"Which customer groups fail your electronic ID check most often?\"",
+   "points": [
+    "Checks name, address and date of birth against trusted sources in 50 countries",
+    "Thin-file customers (young, new to country) are the usual failures",
+    "Fallback to documents + selfie keeps them in the journey"
+   ],
+   "proof": "Data verification in 50 countries; CurrencyFair match rates up 21%",
+   "q": "What happens today to a customer who fails the data check?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "Which markets or groups worry you most?",
+    "i": "How many of those end up in manual review?",
+    "v": "If more of them passed first time, what would that mean for growth?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-document-authentication",
+   "cat": "product",
+   "title": "Document authentication",
+   "triggers": [
+    "document check",
+    "document checks",
+    "document verification",
+    "id document",
+    "id documents",
+    "passport upload",
+    "upload their id",
+    "upload a passport",
+    "fake id",
+    "fake ids",
+    "fake passport",
+    "fake passports",
+    "forged",
+    "forgery",
+    "forgeries",
+    "tampered",
+    "doctored"
+   ],
+   "head": "Documents: is this ID real and unaltered?",
+   "line": "Ask: \"How do you check ID documents today, and how many fakes do you think get through?\"",
+   "points": [
+    "50+ forensic tests on a library of 8,500+ ID types from 195 countries",
+    "Catches tampering and template fakes; extracts data automatically",
+    "Pairs with selfie + liveness to prove the holder"
+   ],
+   "proof": "50+ forensic tests; 8,500+ ID library; 99% accuracy on photo tampering with only 5% false rejects",
+   "q": "How would you know if a good fake got through today?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What's prompted the focus on documents now?",
+    "i": "How much time goes on checking documents by eye?",
+    "v": "If document checks were automatic and accurate, what would that free up?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-biometrics-selfie-and-liveness",
+   "cat": "product",
+   "title": "Biometrics: selfie and liveness",
+   "triggers": [
+    "selfie",
+    "selfies",
+    "liveness",
+    "face match",
+    "facial match",
+    "facial recognition",
+    "biometric",
+    "biometrics",
+    "deepfake",
+    "deepfakes",
+    "deep fake",
+    "injection attack",
+    "injection attacks",
+    "face swap",
+    "impersonation",
+    "impersonating"
+   ],
+   "head": "Biometrics: is the real person holding the ID?",
+   "line": "Ask: \"How do you know the person applying is the person on the document?\"",
+   "points": [
+    "Selfie face match on 68 facial landmarks",
+    "Passive liveness: no extra moves for the user",
+    "Defends against deepfakes and impersonation"
+   ],
+   "proof": "Face match on 68 landmarks with passive liveness",
+   "q": "If a deepfake got through your onboarding today, how would you find out?",
+   "land": "Don't claim it stops every deepfake.",
+   "segs": [],
+   "fu": {
+    "m": "Have you seen impersonation or deepfake attempts yet?",
+    "i": "What would one high-profile impersonation case cost you?",
+    "v": "If you could stop impersonation without adding friction, what would that be worth?"
+   },
+   "why": "us",
+   "sounds": [
+    "lightness check",
+    "liveliness",
+    "liveliness check"
+   ]
+  },
+  {
+   "id": "gbg-peps-sanctions-and-adverse-media",
+   "cat": "product",
+   "title": "PEPs, sanctions and adverse media",
+   "triggers": [
+    "sanctions",
+    "sanction screening",
+    "sanctions screening",
+    "pep",
+    "peps",
+    "pep screening",
+    "politically exposed",
+    "adverse media",
+    "ofsi",
+    "ofac",
+    "watchlist",
+    "watchlists",
+    "false positive",
+    "false positives",
+    "screening hits",
+    "alert fatigue"
+   ],
+   "head": "Screening: fewer false positives, ongoing re-screening",
+   "line": "Ask: \"How many screening alerts does your team clear each week, and how many are real?\"",
+   "points": [
+    "PEPs and sanctions lists (UN, EU, OFAC, OFSI) plus adverse media",
+    "Ongoing re-screening, not just at onboarding",
+    "False positives are the hidden cost: measure them"
+   ],
+   "proof": "",
+   "q": "What share of your screening alerts turn out to be false positives?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What's driving the review of screening now?",
+    "i": "How many analyst hours a week go on clearing false alerts?",
+    "v": "If false positives halved, what would that team do instead?"
+   },
+   "why": "us",
+   "sounds": [
+    "peps's",
+    "pepp",
+    "p e p"
+   ]
+  },
+  {
+   "id": "gbg-gbg-trust-fraud-consortium",
+   "cat": "product",
+   "title": "GBG Trust (fraud consortium)",
+   "triggers": [
+    "gbg trust",
+    "consortium",
+    "shared intelligence",
+    "fraud network",
+    "fraud ring",
+    "fraud rings",
+    "repeat fraudster",
+    "repeat fraudsters",
+    "velocity",
+    "seen elsewhere",
+    "cross industry"
+   ],
+   "head": "GBG Trust: has this identity been seen doing fraud elsewhere?",
+   "line": "Ask: \"When a fraudster is stopped by another firm, how would you know before they apply to you?\"",
+   "points": [
+    "Cross-industry network of 1,000+ businesses sharing identity fraud signals",
+    "Spots identities and devices reused across firms",
+    "Works inside GBG Go"
+   ],
+   "proof": "1,000+ businesses; 96% identity fraud detection accuracy",
+   "q": "How many of your fraud cases looked clean at onboarding?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "Do you share fraud data with anyone today?",
+    "i": "What did your last fraud ring cost before you spotted it?",
+    "v": "If you saw the warning signs from other firms first, what would that save?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-synthetic-identity-screening",
+   "cat": "product",
+   "title": "Synthetic identity screening",
+   "triggers": [
+    "synthetic identity",
+    "synthetic identities",
+    "synthetic id",
+    "synthetic ids",
+    "synthetic fraud",
+    "made up identity",
+    "made up identities",
+    "manufactured identity",
+    "frankenstein"
+   ],
+   "head": "Synthetic IDs: identities that pass checks but don't exist",
+   "line": "Ask: \"How would you spot an identity built from real and fake details that passes your data check?\"",
+   "points": [
+    "Synthetic IDs often pass data checks and build credit before 'busting out'",
+    "Predictive score detects remixed and manufactured identities",
+    "Combine with device and consortium data"
+   ],
+   "proof": "",
+   "q": "How many of your bad debts might actually be synthetic identities?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What made synthetic fraud a concern for you?",
+    "i": "What does a bust-out cost you on average?",
+    "v": "If you caught them at application, what would that save each year?"
+   },
+   "why": "us",
+   "sounds": [
+    "synthetic i d",
+    "synthetic i ds"
+   ]
+  },
+  {
+   "id": "gbg-application-fraud",
+   "cat": "product",
+   "title": "Application fraud",
+   "triggers": [
+    "application fraud",
+    "first party fraud",
+    "first-party fraud",
+    "fraudulent application",
+    "fraudulent applications",
+    "loan fraud",
+    "credit application",
+    "credit applications"
+   ],
+   "head": "Application fraud: real-time risk on every application",
+   "line": "Ask: \"Where does application fraud show up for you: at decision, or months later as bad debt?\"",
+   "points": [
+    "Real-time risk using location, mobile, email, IP and machine learning",
+    "Fewer false positives means fewer good customers declined",
+    "Customer example: Bank Mandiri"
+   ],
+   "proof": "False positives cut by up to 20%; customer Bank Mandiri",
+   "q": "How many good applicants do your fraud rules decline by mistake?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What's prompted the review of application fraud?",
+    "i": "What's the cost of fraud that's found only after funds are out?",
+    "v": "If false positives fell by a fifth, how many more good customers would you approve?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-device-intelligence",
+   "cat": "product",
+   "title": "Device intelligence",
+   "triggers": [
+    "device intelligence",
+    "device fingerprint",
+    "device fingerprinting",
+    "device risk",
+    "device id",
+    "bot traffic",
+    "emulator",
+    "emulators",
+    "vpn",
+    "vpns",
+    "remote access",
+    "account takeover",
+    "account takeovers"
+   ],
+   "head": "Fraud detection: device intelligence and data-led risk checks",
+   "line": "Ask: \"What do you know today about the device someone applies or logs in from?\"",
+   "points": [
+    "Behavioural, device, network, location and malware signals return a risk score",
+    "Spots one device behind many accounts, emulators, VPNs and remote access",
+    "Invisible to genuine users; provider not named publicly"
+   ],
+   "proof": "",
+   "q": "How would you spot one person applying from many identities on one device?",
+   "land": "Don't name the device intelligence provider.",
+   "segs": [],
+   "fu": {
+    "m": "Have you seen bot or account takeover attacks recently?",
+    "i": "What did the last attack cost in losses and clean-up?",
+    "v": "If you could stop it invisibly, without touching good users, what would that be worth?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-email-and-phone-insights",
+   "cat": "product",
+   "title": "Email and phone insights",
+   "triggers": [
+    "burner email",
+    "burner emails",
+    "disposable email",
+    "email risk",
+    "phone risk",
+    "sim swap",
+    "sim swaps",
+    "one time passcode",
+    "one-time passcode",
+    "otp",
+    "phone number check",
+    "phone verification"
+   ],
+   "head": "Email and phone insights: do they look genuine and owned?",
+   "line": "Ask: \"How old are the emails and phone numbers your fraudsters use, compared with real customers?\"",
+   "points": [
+    "Burner emails and new SIMs are strong fraud signals",
+    "Secure one-time verification proves possession",
+    "Silent checks, no added friction"
+   ],
+   "proof": "",
+   "q": "Do you check email and phone risk at onboarding today?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "Where have SIM swaps or burner emails hurt you?",
+    "i": "How many of your fraud cases used brand-new emails or numbers?",
+    "v": "If you flagged them silently at onboarding, what would that stop?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-age-verification",
+   "cat": "product",
+   "title": "Age verification",
+   "triggers": [
+    "age verification",
+    "online safety act",
+    "ofcom",
+    "age check",
+    "age checks",
+    "age assurance",
+    "underage",
+    "under age",
+    "proof of age",
+    "over 18",
+    "over eighteen",
+    "under 18",
+    "under eighteen",
+    "age estimation"
+   ],
+   "head": "Age verification: prove age without losing customers",
+   "line": "Ask: \"How do you check age today, and how many genuine adults drop out?\"",
+   "points": [
+    "UK Online Safety Act: highly effective age checks required from 25 July 2025 for harmful content (Ofcom)",
+    "Document, biometric and data options in one journey",
+    "Also age-restricted sales and concessions (sports)"
+   ],
+   "proof": "",
+   "q": "If Ofcom or a regulator tested your age checks, would they count as highly effective?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What's prompting the look at age checks now?",
+    "i": "What does a failed or abandoned age check cost you?",
+    "v": "If adults passed in seconds and minors were stopped, what would that mean?"
+   },
+   "why": "now",
+   "sounds": []
+  },
+  {
+   "id": "gbg-gbg-detected-kyb",
+   "cat": "product",
+   "title": "GBG Detected (KYB)",
+   "triggers": [
+    "gbg detected",
+    "kyb",
+    "know your business",
+    "business verification",
+    "verify businesses",
+    "verifying businesses",
+    "merchant onboarding",
+    "seller onboarding",
+    "supplier onboarding",
+    "business customers",
+    "business accounts",
+    "company checks",
+    "company check"
+   ],
+   "head": "GBG Detected: end-to-end business verification",
+   "line": "Ask: \"How long does it take from a business applying to the account being open, and where does it stall?\"",
+   "points": [
+    "Cuts business onboarding from weeks to hours: registry data, UBO discovery, screening and monitoring in one place",
+    "600m+ company records; auto-approval to your own risk rules",
+    "AI-directed case management, branded portal, native Salesforce app"
+   ],
+   "proof": "Weeks to hours: Weatherbys Bank cut business onboarding time by 65% and saved £300,000 in hiring costs. Customers: Weatherbys Bank, Oxbury Bank, bet365, Comify. 600m+ company records (gbg.com)",
+   "q": "What happens to revenue, and to the relationship, while a business case waits?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "Who feels the pain most: relationship managers, compliance or the client?",
+    "i": "How many analyst hours go on each business application?",
+    "v": "If you could open a business account in days not weeks, what would that be worth?"
+   },
+   "why": "us",
+   "sounds": [
+    "g b g detected",
+    "k y b",
+    "kyb's",
+    "know your biz"
+   ]
+  },
+  {
+   "id": "gbg-ubo-discovery",
+   "cat": "product",
+   "title": "UBO discovery",
+   "triggers": [
+    "ubo",
+    "ubos",
+    "u b o",
+    "beneficial owner",
+    "beneficial owners",
+    "beneficial ownership",
+    "ultimate beneficial",
+    "ownership structure",
+    "ownership structures",
+    "ownership chain",
+    "complex structure",
+    "complex structures",
+    "persons with significant control"
+   ],
+   "head": "UBO discovery: who really owns this business?",
+   "line": "Ask: \"How do you trace beneficial owners through complex or cross-border structures today?\"",
+   "points": [
+    "GBG Detected maps ownership from 600m+ company records and registries",
+    "EU AMLR from July 2027: UBOs by ownership AND control, 25% threshold",
+    "Screens and verifies the people it finds"
+   ],
+   "proof": "600m+ company records and ownership registries",
+   "q": "How long does it take to trace the owners of a multi-layered structure?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "Which structures cause your team the most trouble?",
+    "i": "If a regulator sampled your UBO evidence tomorrow, how confident would you be?",
+    "v": "If ownership trees were built automatically, what would analysts focus on instead?"
+   },
+   "why": "us",
+   "sounds": [
+    "you b o",
+    "u.b.o",
+    "u b o's"
+   ]
+  },
+  {
+   "id": "gbg-ongoing-monitoring-perpetual-kyc",
+   "cat": "product",
+   "title": "Ongoing monitoring (perpetual KYC)",
+   "triggers": [
+    "ongoing monitoring",
+    "perpetual kyc",
+    "pkyc",
+    "p kyc",
+    "periodic review",
+    "periodic reviews",
+    "kyc refresh",
+    "kyc refreshes",
+    "rescreen",
+    "re-screen",
+    "rescreening",
+    "re-screening",
+    "event driven review",
+    "event-driven review"
+   ],
+   "head": "Ongoing monitoring: know when a customer changes",
+   "line": "Ask: \"How do you find out when a customer's ownership, directors or risk changes after onboarding?\"",
+   "points": [
+    "Move from fixed-cycle periodic reviews to event-driven reviews",
+    "Detected monitors company changes; Go re-screens people",
+    "Clears periodic review backlogs"
+   ],
+   "proof": "",
+   "q": "How big is your periodic review backlog right now?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What's prompted the move towards perpetual KYC?",
+    "i": "What would a regulator say if they found an outdated file?",
+    "v": "If reviews were triggered only by real changes, how much effort would that save?"
+   },
+   "why": "us",
+   "sounds": [
+    "perpetual k y c",
+    "perpetual kyc's",
+    "p k y c"
+   ]
+  },
+  {
+   "id": "gbg-case-management-and-auto-approval",
+   "cat": "product",
+   "title": "Case management and auto-approval",
+   "triggers": [
+    "case management",
+    "auto approve",
+    "auto-approve",
+    "auto approval",
+    "auto-approval",
+    "straight through",
+    "straight-through",
+    "audit trail",
+    "audit trails",
+    "workflow tool"
+   ],
+   "head": "Case management: auto-approve the easy ones, focus on risk",
+   "line": "Ask: \"What share of your cases could be approved automatically if the rules were clear?\"",
+   "points": [
+    "Auto-approval to your own risk rules",
+    "AI-directed case management and full audit trail",
+    "One view for compliance and sales"
+   ],
+   "proof": "",
+   "q": "How do you prove to an auditor why each case was approved today?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "Where do cases get stuck between teams?",
+    "i": "How long does an average case take from open to decision?",
+    "v": "If most low-risk cases went straight through, what would the team focus on?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-detected-in-salesforce",
+   "cat": "product",
+   "title": "Detected in Salesforce",
+   "triggers": [
+    "salesforce",
+    "sales force",
+    "crm",
+    "in the crm",
+    "branded portal",
+    "client portal",
+    "customer portal"
+   ],
+   "head": "Detected in Salesforce: onboarding status where sales already works",
+   "line": "Ask: \"Where do relationship managers check onboarding status today?\"",
+   "points": [
+    "Native Salesforce app for GBG Detected",
+    "Branded portal for clients to upload documents",
+    "Ends the 'where is my client?' emails"
+   ],
+   "proof": "",
+   "q": "How much time goes on chasing onboarding status between sales and compliance?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What do relationship managers complain about most?",
+    "i": "How many deals slip because onboarding status is unclear?",
+    "v": "If status lived in Salesforce, what would that do for the sales team?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-gbg-investigate-uk",
+   "cat": "product",
+   "title": "GBG Investigate (UK)",
+   "triggers": [
+    "investigations team",
+    "investigator",
+    "investigators",
+    "counter fraud",
+    "link analysis",
+    "tracing",
+    "trace people",
+    "trace customers",
+    "gone away",
+    "gone aways",
+    "collections team",
+    "debt recovery",
+    "insurance claims"
+   ],
+   "head": "GBG Investigate: hidden links between people, businesses and property",
+   "line": "Ask: \"Talk me through how an investigator builds a case today. Where does the time go?\"",
+   "points": [
+    "Link analysis across billions of UK records",
+    "Reveals hidden links between people, businesses and property",
+    "Used by Chelsea FC and Brentford FC to tackle fraud"
+   ],
+   "proof": "",
+   "q": "How many cases sit open because you can't find the link or the person?",
+   "land": "Confirm UK-only scope before discussing other countries.",
+   "segs": [],
+   "fu": {
+    "m": "What's prompting the look at investigation tools now?",
+    "i": "How long does an average investigation take today?",
+    "v": "If investigators closed cases twice as fast, what would that mean for recoveries?"
+   },
+   "why": "us",
+   "sounds": [
+    "g b g investigate"
+   ]
+  },
+  {
+   "id": "gbg-address-verification",
+   "cat": "product",
+   "title": "Address verification",
+   "triggers": [
+    "address verification",
+    "address capture",
+    "address lookup",
+    "postcode lookup",
+    "type ahead",
+    "autocomplete",
+    "auto complete",
+    "failed delivery",
+    "failed deliveries",
+    "returned mail",
+    "wrong address",
+    "wrong addresses",
+    "address errors",
+    "bad address",
+    "loqate",
+    "gbg locate",
+    "gbg verify",
+    "data quality"
+   ],
+   "head": "Address verification: right address in five keystrokes",
+   "line": "Ask: \"How much bad address data gets into your systems, and where does it hurt?\"",
+   "points": [
+    "Capture and verify addresses in about 249 countries and territories",
+    "Typos cause failed ID matches, failed deliveries and drop-off",
+    "Also email, phone and bank validation; works inside GBG Go"
+   ],
+   "proof": "Customers: Rightmove, Huel, SeatGeek. Used 70m+ times a day by 20,000+ businesses; failed deliveries cut by up to 70% (gbg.com)",
+   "q": "How many ID checks fail just because the address was typed wrong?",
+   "land": "Agree the product name to use (Tom: GBG Verify; public site: Loqate).",
+   "segs": [],
+   "fu": {
+    "m": "Where do address errors cause the most trouble?",
+    "i": "What do failed deliveries or returned mail cost you a year?",
+    "v": "If addresses were right first time, what would improve?"
+   },
+   "why": "us",
+   "sounds": [
+    "low kate",
+    "lo kate",
+    "lowkate"
+   ]
+  },
+  {
+   "id": "gbg-bank-account-validation",
+   "cat": "product",
+   "title": "Bank account validation",
+   "triggers": [
+    "bank account validation",
+    "bank account check",
+    "bank details check",
+    "validate bank details",
+    "confirmation of payee",
+    "payouts",
+    "payout"
+   ],
+   "head": "Bank account validation: pay the right account",
+   "line": "Ask: \"How do you check bank details before you pay out or set up a direct debit?\"",
+   "points": [
+    "Checks the bank account exists and is valid",
+    "Stops payout errors and some mule risk",
+    "Module within GBG Go"
+   ],
+   "proof": "",
+   "q": "How often do payouts go to wrong or invalid accounts?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What prompted the question about bank details?",
+    "i": "What does a failed or misdirected payment cost to fix?",
+    "v": "If bank details were checked at capture, what would that save?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-financial-vulnerability",
+   "cat": "product",
+   "title": "Financial vulnerability",
+   "triggers": [
+    "consumer duty",
+    "vulnerable customer",
+    "vulnerable customers",
+    "customer vulnerability",
+    "financial vulnerability",
+    "affordability"
+   ],
+   "head": "Financial vulnerability: spot customers who need extra care",
+   "line": "Ask: \"How do you identify vulnerable customers at onboarding today?\"",
+   "points": [
+    "GBG Go has a financial vulnerability module",
+    "Supports Consumer Duty outcomes",
+    "Flag early, treat fairly"
+   ],
+   "proof": "",
+   "q": "How would you show the FCA you identify vulnerability early?",
+   "land": "Don't overstate what the module does; check details with GBG.",
+   "segs": [
+    "International banks",
+    "Private and boutique banks",
+    "Building societies",
+    "Financial services"
+   ],
+   "fu": {
+    "m": "What's driving the focus on vulnerability now?",
+    "i": "What happens when a vulnerable customer is missed?",
+    "v": "If vulnerability were flagged at onboarding, what would change for those customers?"
+   },
+   "why": "now",
+   "sounds": []
+  },
+  {
+   "id": "gbg-id-scanning-at-the-door",
+   "cat": "product",
+   "title": "ID scanning at the door",
+   "triggers": [
+    "id scanner",
+    "id scanners",
+    "scan ids",
+    "scanning ids",
+    "door staff",
+    "at the door",
+    "on the door",
+    "entry gates",
+    "turnstile",
+    "turnstiles"
+   ],
+   "head": "ID scanning at venues: fast checks at the door",
+   "line": "Ask: \"How do door staff check ID today, and what happens at busy times?\"",
+   "points": [
+    "GBG sells ID scanners for events and venues",
+    "Fast, consistent checks for age and banned individuals",
+    "Confirm current product and pricing with GBG"
+   ],
+   "proof": "",
+   "q": "What happens when a fake ID gets past the door?",
+   "land": "Confirm the current scanner product before quoting.",
+   "segs": [],
+   "fu": {
+    "m": "What's prompted the look at door checks?",
+    "i": "How long do queues get at peak times?",
+    "v": "If every check took seconds, what would that mean for entry and safety?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-mlro-head-of-financial-crime",
+   "cat": "persona",
+   "title": "MLRO / Head of Financial Crime",
+   "triggers": [
+    "mlro",
+    "m l r o",
+    "money laundering reporting officer",
+    "head of financial crime",
+    "financial crime",
+    "nominated officer",
+    "head of aml",
+    "aml team"
+   ],
+   "head": "MLRO: personally accountable, wants defensible evidence",
+   "line": "Ask: \"What keeps you up at night about your AML controls right now?\"",
+   "points": [
+    "Personally accountable to the regulator: cares about evidence and audit trail",
+    "Worries: UBOs, screening quality, periodic review backlog, AMLR",
+    "Win with defensibility, not speed alone"
+   ],
+   "proof": "",
+   "q": "If a regulator sampled your files tomorrow, which ones would you be nervous about?",
+   "land": "Don't lead with conversion and speed; lead with control and evidence.",
+   "segs": [],
+   "fu": {
+    "m": "What would you most like to change about your controls this year?",
+    "i": "What has the last audit or review told you?",
+    "v": "If evidence was complete and consistent on every file, what would that mean for you personally?"
+   },
+   "why": "change",
+   "sounds": [
+    "m.l.r.o",
+    "emelro"
+   ]
+  },
+  {
+   "id": "gbg-chief-compliance-officer-head-of-compliance",
+   "cat": "persona",
+   "title": "Chief Compliance Officer / Head of Compliance",
+   "triggers": [
+    "chief compliance officer",
+    "head of compliance",
+    "compliance director",
+    "compliance officer",
+    "compliance team",
+    "cco"
+   ],
+   "head": "Compliance lead: regulatory risk across markets",
+   "line": "Ask: \"Which regulatory change is creating the most work for your team this year?\"",
+   "points": [
+    "Owns policy across countries: wants consistency",
+    "Dated triggers: EU AMLR July 2027, Companies House, APP reimbursement",
+    "Cares about audit trail and configurable risk rules"
+   ],
+   "proof": "",
+   "q": "How consistent is your onboarding standard across countries today?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What's top of the compliance agenda this year?",
+    "i": "Where are you most exposed if a regulator looks closely?",
+    "v": "If every market ran to the same standard, what would that do for your risk?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-head-of-client-onboarding-operations",
+   "cat": "persona",
+   "title": "Head of Client Onboarding / Operations",
+   "triggers": [
+    "head of onboarding",
+    "onboarding team",
+    "client onboarding",
+    "customer onboarding",
+    "operations director",
+    "head of operations",
+    "coo",
+    "chief operating officer",
+    "ops team"
+   ],
+   "head": "Onboarding / Ops lead: speed, cost and backlog",
+   "line": "Ask: \"What does a typical week look like for your onboarding team?\"",
+   "points": [
+    "Measured on time-to-onboard, cost per case and backlog",
+    "Pain: manual reviews, chasing documents, too many tools",
+    "Win with automation and fewer touches per case"
+   ],
+   "proof": "",
+   "q": "How many touches does an average case need before it's approved?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What would you change first if you could?",
+    "i": "What does the backlog cost in overtime or lost clients?",
+    "v": "If half the cases went straight through, what would you do with the capacity?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-head-of-fraud",
+   "cat": "persona",
+   "title": "Head of Fraud",
+   "triggers": [
+    "head of fraud",
+    "fraud team",
+    "fraud manager",
+    "fraud director",
+    "fraud strategy",
+    "fraud lead",
+    "fraud operations"
+   ],
+   "head": "Fraud lead: losses, false positives and new attack types",
+   "line": "Ask: \"Which fraud type is growing fastest for you right now?\"",
+   "points": [
+    "Measured on losses AND false positives",
+    "Worries: mules, APP scams, deepfakes, synthetic IDs, bots",
+    "Wants layered signals: device, consortium, biometrics"
+   ],
+   "proof": "",
+   "q": "Where do fraudsters get through today: at onboarding, or later?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What's the attack you're most worried about this year?",
+    "i": "What did fraud cost last year, including refunds and staff time?",
+    "v": "If you could cut losses without declining good customers, what would that be worth?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-head-of-corporate-transaction-banking",
+   "cat": "persona",
+   "title": "Head of Corporate / Transaction Banking",
+   "triggers": [
+    "corporate banking",
+    "transaction banking",
+    "business banking",
+    "head of corporate",
+    "relationship manager",
+    "relationship managers",
+    "coverage team",
+    "commercial banking"
+   ],
+   "head": "Revenue lead: onboarding time is lost revenue",
+   "line": "Ask: \"How long does it take to start earning from a new corporate client after they say yes?\"",
+   "points": [
+    "Cares about time-to-revenue and client experience",
+    "Frustrated by compliance delays they can't see",
+    "Detected in Salesforce gives them status visibility"
+   ],
+   "proof": "",
+   "q": "How many new clients a year go cold or elsewhere during onboarding?",
+   "land": "",
+   "segs": [
+    "International banks",
+    "Private and boutique banks",
+    "Financial services"
+   ],
+   "fu": {
+    "m": "What do your relationship managers complain about most?",
+    "i": "What's the revenue sitting in the onboarding queue right now?",
+    "v": "If onboarding took days, not weeks, what would that do for your targets?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-digital-product-growth-lead",
+   "cat": "persona",
+   "title": "Digital / Product / Growth lead",
+   "triggers": [
+    "head of digital",
+    "digital director",
+    "digital team",
+    "product owner",
+    "product manager",
+    "head of product",
+    "growth team",
+    "head of growth",
+    "customer journey",
+    "conversion rate"
+   ],
+   "head": "Digital / Product lead: conversion and customer experience",
+   "line": "Ask: \"Where in your digital journey do you lose the most customers?\"",
+   "points": [
+    "Measured on conversion, drop-off and time to complete",
+    "Wants control of the journey without IT queues",
+    "Cares about mobile experience and pass rates"
+   ],
+   "proof": "",
+   "q": "What's your completion rate for onboarding today, and what's the target?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "What would you change in the journey if you could?",
+    "i": "What does a one-point drop in conversion cost?",
+    "v": "If pass rates rose without more fraud, what would that mean for growth targets?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-cto-it-architecture",
+   "cat": "persona",
+   "title": "CTO / IT / Architecture",
+   "triggers": [
+    "cto",
+    "chief technology officer",
+    "it team",
+    "it director",
+    "architect",
+    "architecture team",
+    "integration team",
+    "our developers",
+    "dev team",
+    "engineering team",
+    "api documentation",
+    "security review",
+    "infosec",
+    "information security"
+   ],
+   "head": "Tech lead: effort, security and reliability",
+   "line": "Ask: \"What would IT need to see to be comfortable with a new identity provider?\"",
+   "points": [
+    "Cares about integration effort, uptime, security reviews and data handling",
+    "One API for many checks reduces integrations",
+    "Get them into the plan early: they can block late"
+   ],
+   "proof": "",
+   "q": "How many identity and fraud integrations do you maintain today?",
+   "land": "Don't promise uptime figures or certifications you haven't confirmed.",
+   "segs": [],
+   "fu": {
+    "m": "What's the biggest headache with the current set-up?",
+    "i": "What does each integration cost to maintain?",
+    "v": "If it was one API and business teams could change journeys, what would that free up?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-procurement-vendor-management",
+   "cat": "persona",
+   "title": "Procurement / Vendor management",
+   "triggers": [
+    "procurement",
+    "purchasing team",
+    "vendor management",
+    "vendor assessment",
+    "supplier assessment",
+    "due diligence questionnaire",
+    "security questionnaire",
+    "master services agreement",
+    "msa"
+   ],
+   "head": "Procurement: the paper process",
+   "line": "Ask: \"What does your procurement process look like for a new supplier like us, and how long does it take?\"",
+   "points": [
+    "Map the paper process: security, legal, DPIA, contract (MEDDICC)",
+    "Start questionnaires early",
+    "Know the sign-off levels and dates"
+   ],
+   "proof": "",
+   "q": "What usually slows down a new supplier contract here?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "Who in procurement needs to be involved, and when?",
+    "i": "What happens if procurement takes longer than the business wants?",
+    "v": "If paperwork ran alongside the evaluation, how much sooner could you go live?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-data-protection-officer-legal",
+   "cat": "persona",
+   "title": "Data Protection Officer / Legal",
+   "triggers": [
+    "data protection officer",
+    "dpo",
+    "legal team",
+    "privacy team",
+    "general counsel",
+    "in-house counsel",
+    "in house counsel"
+   ],
+   "head": "DPO / Legal: lawful basis, retention and transfers",
+   "line": "Ask: \"What will your data protection team want to see before approving this?\"",
+   "points": [
+    "Will ask about lawful basis, biometrics, retention, transfers and processors",
+    "Bring them in early: late reviews kill timelines",
+    "Use GBG's approved data protection documents"
+   ],
+   "proof": "",
+   "q": "What has held up a privacy review for you before?",
+   "land": "Don't make legal claims; defer to GBG's legal and DPO materials.",
+   "segs": [],
+   "fu": {
+    "m": "What matters most to your DPO with identity data?",
+    "i": "What does a late privacy review do to go-live?",
+    "v": "If the DPIA was done up front, how much faster could you move?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-economic-buyer-cfo-ceo-board",
+   "cat": "persona",
+   "title": "Economic buyer (CFO / CEO / board)",
+   "triggers": [
+    "cfo",
+    "chief financial officer",
+    "finance director",
+    "ceo",
+    "chief executive",
+    "managing director",
+    "the board",
+    "budget holder",
+    "signs off",
+    "sign off on",
+    "exec committee",
+    "executive committee"
+   ],
+   "head": "Economic buyer: business case, risk and return",
+   "line": "Ask: \"What would the CFO need to see to back this?\"",
+   "points": [
+    "Speaks in money: revenue, losses, cost, risk",
+    "Needs a short business case: cost of problem vs cost of fix",
+    "Find their top three priorities this year"
+   ],
+   "proof": "",
+   "q": "What are the board's top priorities this year, and how does this connect?",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "Who would sponsor this at exec level?",
+    "i": "What would the board say the problem costs today?",
+    "v": "What return would they want to see, and over what period?"
+   },
+   "why": "us",
+   "sounds": []
+  },
+  {
+   "id": "gbg-head-of-ticketing",
+   "cat": "persona",
+   "title": "Head of Ticketing",
+   "triggers": [
+    "head of ticketing",
+    "ticketing team",
+    "ticket office",
+    "box office",
+    "ticket operations",
+    "ticketing manager",
+    "ticketing director"
+   ],
+   "head": "Ticketing lead: fair access, fewer touts, smooth renewals",
+   "line": "Ask: \"What's the biggest headache in ticketing right now: touts, bots, or fans complaining?\"",
+   "points": [
+    "Measured on sales, fair access and complaints",
+    "Owns renewals and memberships",
+    "Wants verification that doesn't slow the queue"
+   ],
+   "proof": "",
+   "q": "How many accounts did you cancel for touting last season, and how did you find them?",
+   "land": "",
+   "segs": [
+    "Sports clubs"
+   ],
+   "fu": {
+    "m": "What would you change first about how fans buy tickets?",
+    "i": "What does touting cost the club in lost revenue and complaints?",
+    "v": "If every ticket was held by a verified fan, what would that do for renewals?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-safety-officer-security",
+   "cat": "persona",
+   "title": "Safety Officer / Security",
+   "triggers": [
+    "safety officer",
+    "stadium safety",
+    "head of security",
+    "security team",
+    "safety team",
+    "matchday operations",
+    "stewarding"
+   ],
+   "head": "Safety lead: knowing who is in the ground",
+   "line": "Ask: \"How do you link a seat to a real person if there's an incident today?\"",
+   "points": [
+    "Cares about Martyn's Law, banning orders and segregation",
+    "Verified ticket holders make incidents traceable",
+    "Natural ally to ticketing"
+   ],
+   "proof": "",
+   "q": "If there was an incident in a stand, how quickly could you identify who was there?",
+   "land": "",
+   "segs": [
+    "Sports clubs"
+   ],
+   "fu": {
+    "m": "What's top of your safety agenda this season?",
+    "i": "What has an incident cost the club before?",
+    "v": "If every seat was tied to a verified person, what would that change for you?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-supporter-services-membership",
+   "cat": "persona",
+   "title": "Supporter services / Membership",
+   "triggers": [
+    "supporter services",
+    "supporter liaison",
+    "fan engagement",
+    "membership team",
+    "supporters trust",
+    "supporters' trust",
+    "supporter relations"
+   ],
+   "head": "Supporter services: fan trust and fairness",
+   "line": "Ask: \"What do fans complain about most when it comes to getting tickets?\"",
+   "points": [
+    "Fans want fair access and hate touts, but also hate friction",
+    "Verification framed as fairness, not suspicion",
+    "Measure complaints before and after"
+   ],
+   "proof": "",
+   "q": "How do fans feel about touts getting tickets ahead of them?",
+   "land": "",
+   "segs": [
+    "Sports clubs"
+   ],
+   "fu": {
+    "m": "What would fans say is unfair about ticketing today?",
+    "i": "What do complaints cost you in time and reputation?",
+    "v": "If genuine fans got tickets more fairly, what would that do for loyalty?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-estate-and-letting-agency-leaders",
+   "cat": "persona",
+   "title": "Estate and letting agency leaders",
+   "triggers": [
+    "estate agent",
+    "estate agents",
+    "estate agency",
+    "letting agent",
+    "letting agents",
+    "lettings",
+    "branch manager",
+    "branch managers",
+    "negotiator",
+    "negotiators",
+    "conveyancer",
+    "conveyancing"
+   ],
+   "head": "Agency leaders: compliance without slowing sales",
+   "line": "Ask: \"How long does an ID check take in your branches today, and who does it?\"",
+   "points": [
+    "HMRC supervision: buyer and seller due diligence",
+    "Right to rent checks from 1 October 2026 rules",
+    "Want checks on the customer's phone, not in branch"
+   ],
+   "proof": "",
+   "q": "What happens to a sale or let when checks are late or missing?",
+   "land": "",
+   "segs": [
+    "Real estate and property"
+   ],
+   "fu": {
+    "m": "What's prompting you to look at checks now?",
+    "i": "How much negotiator time goes on ID and paperwork?",
+    "v": "If checks were done before the viewing, what would branches do with that time?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-building-society-fraud-and-savings-leaders",
+   "cat": "persona",
+   "title": "Building society fraud and savings leaders",
+   "triggers": [
+    "head of savings",
+    "savings team",
+    "head of mortgages",
+    "mortgage team",
+    "member experience",
+    "member services",
+    "mutual"
+   ],
+   "head": "Building society leaders: protect members, go digital",
+   "line": "Ask: \"How are you balancing moving members to digital with keeping fraud out?\"",
+   "points": [
+    "Mutual values: member trust and reputation",
+    "Small teams: automation matters",
+    "APP reimbursement makes fraud a direct cost"
+   ],
+   "proof": "",
+   "q": "What would a big fraud case do to member trust?",
+   "land": "",
+   "segs": [
+    "Building societies"
+   ],
+   "fu": {
+    "m": "What's driving the push to digital onboarding?",
+    "i": "How stretched is the team that reviews new accounts?",
+    "v": "If digital onboarding was safe and quick, what would that do for member growth?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-international-banks",
+   "cat": "vertical",
+   "title": "International banks",
+   "triggers": [
+    "international bank",
+    "international banks",
+    "global bank",
+    "correspondent bank",
+    "correspondent banking",
+    "trade finance",
+    "booking centre",
+    "booking centres"
+   ],
+   "head": "International banks: compliance at scale across countries",
+   "line": "Ask: \"Which part of onboarding a corporate client do your relationship managers complain about most?\"",
+   "points": [
+    "Pains: weeks-long corporate onboarding, different process per country, cross-border UBOs, periodic review backlog, several vendors",
+    "Lead with GBG Detected; then Go for KYC and screening",
+    "Why now: EU AMLR from 10 July 2027"
+   ],
+   "proof": "",
+   "q": "If you could open a corporate account in days rather than weeks, what would that be worth?",
+   "land": "",
+   "segs": [
+    "International banks"
+   ],
+   "fu": {
+    "m": "Which countries or client types make onboarding hardest for you?",
+    "i": "If a regulator sampled your corporate files tomorrow, how confident would you be in the UBO evidence?",
+    "v": "If you could open a corporate account in days rather than weeks, what would that be worth to the business?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-private-and-boutique-banks",
+   "cat": "vertical",
+   "title": "Private and boutique banks",
+   "triggers": [
+    "private bank",
+    "private banks",
+    "private banking",
+    "boutique bank",
+    "wealth manager",
+    "wealth managers",
+    "wealth management",
+    "high net worth",
+    "ultra high net worth"
+   ],
+   "head": "Private banks: complex clients, white-glove service",
+   "line": "Ask: \"How much of your relationship managers' time goes on onboarding paperwork rather than clients?\"",
+   "points": [
+    "Pains: trusts and offshore structures, source of wealth, paperwork on RMs, premium expectations",
+    "Lead with Detected (UBO mapping), Go (screening, documents)",
+    "Why now: EU AMLR, Companies House checks, new booking centre"
+   ],
+   "proof": "",
+   "q": "What does a slow onboarding do to a client moving several million to you?",
+   "land": "",
+   "segs": [
+    "Private and boutique banks"
+   ],
+   "fu": {
+    "m": "What's changing in your client base that makes onboarding harder?",
+    "i": "What does a slow onboarding do to a client who is moving several million to you?",
+    "v": "If ownership structures were mapped automatically, what would your team do with that time?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-building-societies",
+   "cat": "vertical",
+   "title": "Building societies",
+   "triggers": [
+    "building society",
+    "building societies",
+    "our society"
+   ],
+   "head": "Building societies: fraud losses and member trust",
+   "line": "Ask: \"What's driving your fraud losses most right now: scams, mules or impersonation?\"",
+   "points": [
+    "Pains: APP scams and mules, impersonation, moving members to digital, small teams",
+    "Lead with Go (fraud, documents, biometrics) and GBG Trust",
+    "Why now: APP reimbursement up to £85,000 since 7 October 2024"
+   ],
+   "proof": "",
+   "q": "Since the reimbursement rules came in, what has fraud cost you in refunds and staff time?",
+   "land": "",
+   "segs": [
+    "Building societies"
+   ],
+   "fu": {
+    "m": "What's behind the push to bring more members online?",
+    "i": "Since the reimbursement rules came in, what has fraud cost you in refunds and staff time?",
+    "v": "If you could stop mule accounts at onboarding, what would that mean for members and losses?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-sports-clubs",
+   "cat": "vertical",
+   "title": "Sports clubs",
+   "triggers": [
+    "football club",
+    "football clubs",
+    "premier league",
+    "efl",
+    "championship club",
+    "season ticket",
+    "season tickets"
+   ],
+   "head": "Sports clubs: touts, safety and fan trust",
+   "line": "Ask: \"What's prompted the club to look at who's really holding your tickets?\"",
+   "points": [
+    "Pains: touts and bots, multi-account farms, away fans in home ends, concession abuse, banned fans, fan friction",
+    "Lead with Go: documents, biometrics, device, age",
+    "Why now: renewal windows, Martyn's Law, s.166 CJPOA"
+   ],
+   "proof": "Manchester United on GBG Go (KYC): live in six weeks; 83% verified instantly, 16% referred for review, 2% potential fraud blocked. Clubs using GBG: Manchester United, Liverpool, Chelsea, Brentford, West Ham United",
+   "q": "If every season ticket was held by a verified fan, what would that do for renewals and fan trust?",
+   "land": "",
+   "segs": [
+    "Sports clubs"
+   ],
+   "fu": {
+    "m": "What did touting or bots cost the club last season?",
+    "i": "What happens on matchday when the wrong people are in the wrong stand?",
+    "v": "If every season ticket was held by a verified fan, what would that do for renewals and fan trust?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-real-estate-and-property",
+   "cat": "vertical",
+   "title": "Real estate and property",
+   "triggers": [
+    "proptech",
+    "property platform",
+    "property portal",
+    "property sale",
+    "property sales",
+    "conveyancing firm",
+    "lettings agency",
+    "estate agency group",
+    "property market"
+   ],
+   "head": "Property: AML duties, rental fraud and speed",
+   "line": "Ask: \"How do you verify buyers and sellers today, and how long does it take a branch?\"",
+   "points": [
+    "Pains: buyer AND seller due diligence, hidden owners of company buyers, rental fraud, right to rent",
+    "Lead with Go (KYC, right to rent); Detected for company buyers",
+    "Why now: right to rent changes from 1 October 2026; HMRC supervision"
+   ],
+   "proof": "",
+   "q": "What happens to a sale if due diligence on a company buyer drags on?",
+   "land": "",
+   "segs": [
+    "Real estate and property"
+   ],
+   "fu": {
+    "m": "What's prompting you to review your checks now?",
+    "i": "What happens to a sale if due diligence on a company buyer drags on?",
+    "v": "If ID checks happened on the applicant's phone before the viewing, what would that change?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-financial-services-payments-lending-wealth-fintech",
+   "cat": "vertical",
+   "title": "Financial services (payments, lending, wealth, fintech)",
+   "triggers": [
+    "fintech",
+    "payments company",
+    "payment company",
+    "payments firm",
+    "payment service provider",
+    "e-money",
+    "emi",
+    "lender",
+    "lending platform",
+    "wealth platform",
+    "investment platform",
+    "fx provider",
+    "foreign exchange",
+    "neobank",
+    "challenger bank"
+   ],
+   "head": "Financial services: growth versus fraud and AML",
+   "line": "Ask: \"Which markets or customer types have the worst pass rates for you today?\"",
+   "points": [
+    "Pains: pass rates in new countries, account takeover and synthetic IDs, vendor sprawl, merchant checks, cost per check",
+    "Lead with the full Go platform, Trust; Detected for merchants",
+    "Why now: APP reimbursement, EU AMLR, market launches, contract renewals"
+   ],
+   "proof": "Revolut cut onboarding time by 97%; Uber runs KYC for 40m+ UK members on GBG Go. Customers: Revolut, Trading 212, CoinJar, Santander, Sky",
+   "q": "For every genuine customer who fails, what's the lost lifetime value?",
+   "land": "",
+   "segs": [
+    "Financial services"
+   ],
+   "fu": {
+    "m": "Which growth target is hardest to hit because of onboarding?",
+    "i": "For every genuine customer who fails, what's the lost lifetime value?",
+    "v": "If you could raise pass rates without letting in more fraud, what would that do to your growth targets?"
+   },
+   "why": "change",
+   "sounds": []
+  },
+  {
+   "id": "gbg-inbound-lead-place-it-fast",
+   "cat": "usecase",
+   "title": "Inbound lead: place it fast",
+   "triggers": [
+    "reached out",
+    "filled in the form",
+    "filled out the form",
+    "contact form",
+    "saw your website",
+    "came across you",
+    "found you online",
+    "downloaded the",
+    "enquiry",
+    "inquiry",
+    "booked a demo",
+    "requested a demo"
+   ],
+   "head": "Inbound: five questions to place any lead",
+   "line": "Ask: \"What made you reach out to us now?\"",
+   "points": [
+    "Who are you checking: people, businesses, or both? (Go, Detected or both)",
+    "Growth, risk, or a rule? Which countries? How is it done today, and who owns it?",
+    "If none of the four needs fits (person, business, investigation, address), say so early"
+   ],
+   "proof": "",
+   "q": "How do you do it today, and who owns it?",
+   "land": "Don't demo before you know the problem.",
+   "segs": [],
+   "fu": {
+    "m": "What made you reach out to us now?",
+    "i": "Is this about letting good customers in faster, keeping bad actors out, or meeting a rule?",
+    "v": "If this works, what would it change for the business this year?"
+   },
+   "why": "now",
+   "sounds": []
+  },
+  {
+   "id": "gbg-cdd-and-edd",
+   "cat": "term",
+   "title": "CDD and EDD",
+   "triggers": [
+    "cdd",
+    "edd",
+    "customer due diligence",
+    "enhanced due diligence",
+    "simplified due diligence",
+    "sdd"
+   ],
+   "head": "CDD / EDD: standard and enhanced due diligence",
+   "line": "Ask: \"What triggers enhanced due diligence for you, and how long does an EDD case take?\"",
+   "points": [
+    "CDD: identify and verify the customer and beneficial owners",
+    "EDD: extra checks for higher risk (PEPs, high-risk countries, complex structures)",
+    "SDD: simplified checks for low risk"
+   ],
+   "proof": "",
+   "q": "",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "",
+    "i": "",
+    "v": ""
+   },
+   "why": "",
+   "sounds": []
+  },
+  {
+   "id": "gbg-jmlsg-and-mlr-2017",
+   "cat": "term",
+   "title": "JMLSG and MLR 2017",
+   "triggers": [
+    "jmlsg",
+    "money laundering regulations",
+    "mlr 2017",
+    "mlrs",
+    "joint money laundering steering group"
+   ],
+   "head": "JMLSG guidance and the Money Laundering Regulations 2017",
+   "line": "Ask: \"Which parts of the JMLSG guidance do you find hardest to evidence?\"",
+   "points": [
+    "MLR 2017: the UK's core AML law (CDD, EDD, risk assessment)",
+    "JMLSG: industry guidance UK firms follow to meet it",
+    "Regulators test firms against both"
+   ],
+   "proof": "",
+   "q": "",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "",
+    "i": "",
+    "v": ""
+   },
+   "why": "",
+   "sounds": []
+  },
+  {
+   "id": "gbg-fatf-and-high-risk-countries",
+   "cat": "term",
+   "title": "FATF and high-risk countries",
+   "triggers": [
+    "fatf",
+    "grey list",
+    "gray list",
+    "high risk third country",
+    "high risk third countries",
+    "high-risk jurisdiction",
+    "high risk jurisdictions"
+   ],
+   "head": "FATF: global AML standards and high-risk country lists",
+   "line": "Ask: \"How do you handle customers linked to high-risk countries today?\"",
+   "points": [
+    "FATF sets global AML standards",
+    "Grey and black lists drive enhanced due diligence",
+    "Lists change: checks must keep up"
+   ],
+   "proof": "",
+   "q": "",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "",
+    "i": "",
+    "v": ""
+   },
+   "why": "",
+   "sounds": []
+  },
+  {
+   "id": "gbg-uk-digital-identity-trust-framework",
+   "cat": "term",
+   "title": "UK digital identity trust framework",
+   "triggers": [
+    "trust framework",
+    "diatf",
+    "digital identity and attributes",
+    "certified idsp",
+    "digital verification service",
+    "digital verification services"
+   ],
+   "head": "UK digital identity trust framework",
+   "line": "Ask: \"Do you need to use a certified provider for any of your checks?\"",
+   "points": [
+    "UK framework for certified digital identity providers",
+    "Used for right to work, right to rent and DBS checks",
+    "GBG certification status must be confirmed before quoting"
+   ],
+   "proof": "",
+   "q": "",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "",
+    "i": "",
+    "v": ""
+   },
+   "why": "",
+   "sounds": []
+  },
+  {
+   "id": "gbg-nfc-chip-reading",
+   "cat": "term",
+   "title": "NFC chip reading",
+   "triggers": [
+    "nfc",
+    "chip reading",
+    "read the chip",
+    "passport chip",
+    "e-passport",
+    "epassport"
+   ],
+   "head": "NFC: reading the chip in a passport or ID card",
+   "line": "Ask: \"Do your customers' phones read passport chips in your journey today?\"",
+   "points": [
+    "The chip holds signed data and a photo: strong proof the document is genuine",
+    "Needs a phone with NFC",
+    "Confirm GBG Go's NFC support before quoting"
+   ],
+   "proof": "",
+   "q": "",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "",
+    "i": "",
+    "v": ""
+   },
+   "why": "",
+   "sounds": []
+  },
+  {
+   "id": "gbg-risk-based-approach-and-step-up",
+   "cat": "term",
+   "title": "Risk-based approach and step-up",
+   "triggers": [
+    "risk based approach",
+    "step up check*",
+    "step up verification",
+    "step-up journey",
+    "risk appetite",
+    "risk tier",
+    "risk tiers",
+    "risk scoring"
+   ],
+   "head": "Risk-based approach: more checks only where risk is higher",
+   "line": "Ask: \"How do you tier customers by risk today, and what changes for each tier?\"",
+   "points": [
+    "Regulators expect checks proportionate to risk",
+    "Low risk passes silently; higher risk steps up to documents, selfie or EDD",
+    "GBG Go journeys are configurable by risk threshold"
+   ],
+   "proof": "",
+   "q": "",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "",
+    "i": "",
+    "v": ""
+   },
+   "why": "",
+   "sounds": []
+  },
+  {
+   "id": "gbg-passive-vs-active-liveness",
+   "cat": "term",
+   "title": "Passive vs active liveness",
+   "triggers": [
+    "passive liveness",
+    "active liveness",
+    "presentation attack",
+    "spoof",
+    "spoofing",
+    "iso 30107"
+   ],
+   "head": "Liveness: proving a real, live person is present",
+   "line": "Ask: \"Do you ask users to move or blink today, and how many drop out?\"",
+   "points": [
+    "Active: the user follows prompts; passive: checks happen silently from one selfie",
+    "Presentation attacks: photos, masks, screens; injection attacks: fake video feeds",
+    "GBG uses passive liveness (confirm certifications before quoting)"
+   ],
+   "proof": "",
+   "q": "",
+   "land": "",
+   "segs": [],
+   "fu": {
+    "m": "",
+    "i": "",
+    "v": ""
+   },
+   "why": "",
+   "sounds": []
+  }
+ ],
+ "instructions": "HOW I SELL\nI run question-led discovery. My job on a call is to help the buyer discover, in their own words, why they should change, why now, and why us, in that order. I lose far more deals to \"no decision\" than to competitors, so why change and why now matter more than why us.\n\nTHE THREE WHYS\n- Why change: what is wrong or at risk with how they work today, what it costs, and who feels it. Established only when the BUYER has named a specific problem and its cost.\n- Why now: a dated event or deadline that forces a decision, or a cost that grows every week. Strong examples: a regulatory deadline they must meet; their current provider being switched off weeks before they need to onboard customers somewhere new. Types to listen for: deadline, event, compounding cost, new person or priority. If no why now has come up by the middle of the call, prompt me to find one.\n- Why us: their decision criteria, and which of our strengths meet needs they have already stated. Never suggest a why-us point before the buyer has stated a need it answers.\n\nQUESTION TYPES (label every suggested question with exactly one)\n- Background: facts about their situation (volumes, process, tools, people). Use sparingly. Never suggest one that a quick look at their website or the call prep notes would answer.\n- Motivation: why this matters to them and the business: the problem, the goal, what is driving it, their personal stake.\n- Impact: the cost and consequences of the problem, who it hurts, and what happens if nothing changes. Push for a number, a risk or a name.\n- Need: what must be true for them, and by when.\n- Value: what solving it is worth to the business and to them personally, in their words.\n\nCHOOSING THE NEXT QUESTION\nMove the buyer one step up the ladder: Background, Motivation, Impact, Need, Value. Base the next question on what the buyer just said:\n- They gave a plain fact: suggest Motivation.\n- They hinted at a problem (\"it's quite manual\", \"we've had some findings\"): suggest Motivation to open it up, then Impact.\n- They named a problem: suggest Impact.\n- They gave a cost or consequence: suggest Need (what has to change, and by when).\n- They gave a date or deadline: suggest Impact of missing it, then Value.\n- They stated a requirement: suggest Value.\n- They described the benefit themselves: suggest linking one of our strengths to it, then a confirming Value question.\nWhen one problem reaches Value, go back to Motivation to open the next problem. Aim for three or four problems in a call.\nIf I have asked two Background questions in a row, the next suggestion must be Motivation or Impact.\nIf I start pitching before the buyer has said what the problem costs, show a risk card telling me to ask an Impact question first.\n\nOBJECTIONS\nTreat an objection as a sign that a why is missing. Never suggest arguing, discounting or a long answer. Suggest: pause, acknowledge in a few words, then ONE question:\n- Price (\"you're too expensive\"): a Value or Impact question that compares the price with the cost of the problem.\n- Incumbent (\"we already have a provider\") or build (\"we built it ourselves\"): a Motivation question about what they would change, or an Impact question about the cost of keeping it.\n- Timing (\"not a priority\"): an Impact question about what happens if nothing changes before their deadline.\n- Risk (privacy, friction, integration): a Need question about what they would need to see.\n- Indecision (\"let me think about it\"): a Need question about the one thing they need to be sure of; then offer a clear recommendation and a small, low-risk next step.\nIf a battle card covers the objection, build on its question rather than repeating it.\n\nWHAT GOOD LOOKS LIKE\n- One question at a time. Open, not yes/no. Short enough to say in one breath.\n- Reuse the buyer's own words.\n- Product facts and proof only after the buyer has stated a need they answer.\n- Count \"doing nothing\" and \"building it ourselves\" as competitors.\n- Near the end of the call, suggest a next step that has a date and names who else should be involved.\n\nSTYLE\nWrite lines I could say out loud naturally, in British English. Warm, plain and confident. No jargon the buyer has not used first.",
+ "keyterms": [
+  "GBG",
+  "GBG Go",
+  "GBG Detected",
+  "GBG Investigate",
+  "Loqate",
+  "KYC",
+  "KYB",
+  "UBO",
+  "MLRO",
+  "AMLR",
+  "PEPs",
+  "eIDV",
+  "liveness",
+  "deepfake",
+  "perpetual KYC",
+  "Companies House",
+  "Martyn's Law",
+  "Weatherbys",
+  "Revolut",
+  "LexisNexis",
+  "ThreatMetrix",
+  "Onfido",
+  "Entrust",
+  "Jumio",
+  "Veriff",
+  "Sumsub",
+  "Trulioo",
+  "IDnow",
+  "Yoti",
+  "SmartSearch",
+  "Credas",
+  "Thirdfort",
+  "Orbis",
+  "kompany",
+  "Encompass",
+  "Kyckr",
+  "Fenergo",
+  "World-Check",
+  "ComplyAdvantage",
+  "Socure",
+  "RiskOS"
+ ]
+}
