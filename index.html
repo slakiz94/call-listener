@@ -15,6 +15,7 @@
   --accent:#5b8cff; --good:#34d399; --warn:#fbbf24; --bad:#f87171;
   --c-product:#5b8cff; --c-competitor:#f87171; --c-persona:#c084fc; --c-objection:#fb923c;
   --c-usecase:#34d399; --c-term:#22d3ee; --c-ask:#facc15;
+  --c-signal:#34d399; --c-risk:#f87171; --c-whynow:#f472b6; --c-proof:#60a5fa; --c-next:#a3e635;
   --fs:1;
 }
 *{box-sizing:border-box;min-width:0}
@@ -123,7 +124,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 @keyframes slide{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.card{animation:none}}
 @media(max-width:760px){.live-main{grid-template-columns:minmax(0,1fr)}#txWrap{max-height:30vh}}
-.sim{display:flex;gap:8px}
+.sim{display:flex;gap:8px;flex-wrap:wrap}
+.ai-badge{display:inline-block;margin-left:8px;font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+#practice{display:none;flex-direction:column;gap:8px}
+#practice.open{display:flex}
+.thinking{font-size:13px;color:var(--muted)}
 .sim input{flex:1}
 #liveLog{font-size:13px;color:var(--muted);min-height:1em}
 
@@ -145,7 +150,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><h1>Prepare a call <span class="ver">v0.3.1</span></h1><p class="sub">Give the assistant context before you start. Everything stays on this device.</p></div>
+    <div><h1>Prepare a call <span class="ver">v0.4</span></h1><p class="sub">Give the assistant context before you start. Everything stays on this device.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button></div>
   </div>
   <div class="grid2">
@@ -184,8 +189,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
     <div id="txWrap"><div id="finals"></div><p id="interim"></p></div>
     <div id="feed"><div class="feed-empty" id="feedEmpty">Cards appear here when something worth acting on is said.<br><br>Try it without audio: type a phrase below, such as "we're too expensive" or "we use spreadsheets".</div></div>
   </div>
-  <div class="sim"><input type="text" id="simText" placeholder="Test: type what a prospect might say, then tap Send"><button class="btn ghost sm" id="simSend">Send</button></div>
-  <div id="liveLog"></div>
+  <div class="sim"><input type="text" id="simText" placeholder="Test: type what a prospect might say, then tap Send" style="flex:1 1 300px"><button class="btn ghost sm" id="simSend">Send</button><button class="btn ghost sm" id="practiceBtn">Practice with a transcript</button></div>
+  <div id="practice" class="panel"><label class="f">Paste an old call transcript or notes. Each line or sentence is played in as if it were being said live.<textarea id="practiceText" style="min-height:140px" placeholder="Prospect: We've been using our current provider for three years but onboarding takes weeks...&#10;Me: What's driving the review now?&#10;Prospect: The regulator has given us until March..."></textarea></label><div class="row"><label class="f" style="flex-direction:row;align-items:center;gap:8px">Speed <select id="practiceSpeed" style="width:auto"><option value="1">Real time</option><option value="2" selected>2x</option><option value="4">4x</option></select></label><button class="btn go sm" id="practiceGo">Play</button><button class="btn ghost sm" id="practiceStop">Stop</button></div></div>
+  <div class="row" style="justify-content:space-between"><div id="liveLog"></div><div class="thinking" id="aiState"></div></div>
 </section>
 
 <!-- ================= LIBRARY ================= -->
@@ -225,6 +231,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
   </div>
 
   <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+    <h2>Instructions for the assistant</h2>
+    <p class="hint">How you sell and what good suggestions look like. Claude reads this before every suggestion, along with your company profile, battle cards and the call prep.</p>
+    <textarea id="sInstr" style="min-height:300px;font-size:15px"></textarea>
+    <div class="row"><button class="btn ghost sm" id="instrReset">Reset to the template</button></div>
+  </div>
+
+  <div class="panel" style="display:flex;flex-direction:column;gap:12px">
     <h2>Qualification framework</h2>
     <p class="hint">The tiles across the top of the Live screen. MEDDICC by default; rename, add or remove to match how you sell.</p>
     <label class="f" style="max-width:340px">Framework name<input type="text" id="fwName"></label>
@@ -237,8 +250,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
     <p class="hint">Saved on this device only.</p>
     <div class="grid2">
       <label class="f">Deepgram (live transcription)<input type="password" id="kDeepgram" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-      <label class="f">Anthropic (Claude, used from a later version)<input type="password" id="kAnthropic" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label class="f">Anthropic (Claude suggestions)<input type="password" id="kAnthropic" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
     </div>
+    <div class="row"><button class="btn ghost sm" id="testClaude">Test Claude connection</button><span class="hint" id="testClaudeOut"></span></div>
+    <p class="hint">Testing only: the key is used straight from this browser. Set a monthly spend limit in the Anthropic console.</p>
   </div>
 
   <div class="panel" style="display:flex;flex-direction:column;gap:12px">
@@ -320,6 +335,28 @@ var MEDDICC = [
   { k: 'C', label: 'Competition', hint: 'Alternatives, including doing nothing' }
 ];
 var CALL_TYPES = ['Discovery', 'Demo', 'Follow-up', 'Negotiation'];
+var DEFAULT_INSTR = [
+  'HOW I SELL',
+  'Every deal rests on three whys. Help me uncover all three:',
+  '- Why change: why are they looking to change, or to put a solution in place at all? What is wrong with how things work today?',
+  '- Why now: what event or deadline forces a decision now? Strong examples: a regulatory deadline they legally must meet; their current provider being switched off while they need to onboard customers in two weeks. If no clear why now has come up by the middle of the call, prompt me to find one.',
+  '- Why us: from what they have said, why are we a good fit? Link their words to our strengths.',
+  '',
+  'QUESTION TYPES',
+  'Label every suggested question with one type:',
+  '- Background: facts about their situation. Use sparingly; reps ask too many of these.',
+  '- Motivation: why this matters to them and the business.',
+  '- Impact: the consequences and cost of the problem, and what happens if nothing changes.',
+  '- Need: what a solution must do for them.',
+  '- Value: what solving it is worth to them.',
+  'Prefer Motivation, Impact and Value questions over Background ones.',
+  '',
+  'OBJECTIONS',
+  'When they push back (for example "you\'re too expensive" or "we already have a provider"), do not suggest arguing. Suggest one question that uncovers the motivation or value behind the objection.',
+  '',
+  'STYLE',
+  'Write lines I could say out loud naturally, in British English. One question at a time, short and open.'
+].join('\n');
 
 function sampleData() {
   return {
@@ -359,6 +396,7 @@ function load() {
   if (raw) { try { db = JSON.parse(raw); } catch (e) { db = null; } }
   if (!db) db = sampleData();
   db.settings = db.settings || { chat: 'normal', size: '1' };
+  if (typeof db.instructions !== 'string') db.instructions = DEFAULT_INSTR;
   db.calls = db.calls || [];
   if (!db.framework || !db.framework.items) db.framework = { name: 'MEDDICC', items: MEDDICC.slice() };
 }
@@ -485,6 +523,7 @@ function renderSettings() {
   fwDraft = db.framework.items.map(function (x) { return { k: x.k, label: x.label, hint: x.hint }; });
   renderFw();
   $('kDeepgram').value = lsGet(DG_KEY) || ''; $('kAnthropic').value = lsGet(AN_KEY) || '';
+  $('sInstr').value = db.instructions || '';
   $('sChat').value = db.settings.chat || 'normal'; $('sSize').value = db.settings.size || '1';
   $('importBox').style.display = 'none';
 }
@@ -505,6 +544,7 @@ $('saveSettings').onclick = function () {
     segments: $('sSegments').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
     whyChange: $('sWhyChange').value.trim(), whyNow: $('sWhyNow').value.trim(), whyUs: $('sWhyUs').value.trim() };
   db.framework = { name: $('fwName').value.trim() || 'Qualification', items: fwDraft.filter(function (x) { return x.label.trim(); }) };
+  db.instructions = $('sInstr').value;
   db.settings.chat = $('sChat').value; db.settings.size = $('sSize').value;
   document.documentElement.style.setProperty('--fs', db.settings.size);
   var dk = $('kDeepgram').value.trim(), ak = $('kAnthropic').value.trim();
@@ -512,7 +552,7 @@ $('saveSettings').onclick = function () {
   save(); toast('Settings saved');
 };
 $('exportBtn').onclick = function () {
-  var data = JSON.stringify({ app: 'call-copilot', v: 1, profile: db.profile, framework: db.framework, cards: db.cards });
+  var data = JSON.stringify({ app: 'call-copilot', v: 1, profile: db.profile, framework: db.framework, cards: db.cards, instructions: db.instructions });
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(data).then(function () { toast('Copied. Paste it somewhere safe.'); }, function () { showExport(data); });
   else showExport(data);
 };
@@ -523,7 +563,7 @@ $('importBtn').onclick = function () {
   try {
     var d = JSON.parse(box.value);
     if (d.app !== 'call-copilot' || !Array.isArray(d.cards)) throw new Error('not an export');
-    db.profile = d.profile || db.profile; db.framework = d.framework || db.framework; db.cards = d.cards;
+    db.profile = d.profile || db.profile; db.framework = d.framework || db.framework; db.cards = d.cards; if (typeof d.instructions === 'string') db.instructions = d.instructions;
     save(); renderSettings(); toast('Imported ' + d.cards.length + ' cards');
   } catch (e) { toast('That text is not a valid export'); }
 };
@@ -552,6 +592,7 @@ function renderHistory() {
 $('histList').onclick = function (e) {
   var b = e.target.closest('.call-item'); if (!b) return; var c = db.calls[+b.getAttribute('data-i')];
   $('histDetail').innerHTML = '<div class="panel" style="display:flex;flex-direction:column;gap:10px"><h2>' + esc(c.company || 'Untitled call') + '</h2>' +
+    (c.summary ? '<p style="margin:0;font-size:16px">' + esc(c.summary) + '</p>' : '') +
     '<p class="hint">Cards shown: ' + esc((c.cards || []).join(', ') || 'none') + '</p>' +
     '<div style="font-size:16px;line-height:1.5">' + (c.lines || []).map(function (l) { return '<p style="margin:0 0 6px"><span class="hint" style="display:inline">' + esc(l.t) + '</span> ' + esc(l.x) + '</p>'; }).join('') + '</div>' +
     '<div class="row"><button class="btn ghost sm" id="histCopy">Copy transcript</button><button class="btn danger sm" id="histDel">Delete call</button></div></div>';
@@ -562,7 +603,7 @@ $('histList').onclick = function (e) {
 };
 
 /* ---------------- LIVE: header, qualification ---------------- */
-var qualState = {}, whyState = {};
+var qualState = {}, whyState = {}, qualEvidence = {}, whySummary = {};
 function renderLiveHeader() {
   var c = db.current;
   $('liveWho').innerHTML = c && c.company ? esc(c.company) + ' <small>' + esc([c.type, c.segment, c.goal].filter(Boolean).join(' · ')) + '</small>'
@@ -572,11 +613,11 @@ function renderLiveHeader() {
 function renderQual() {
   $('qual').innerHTML = db.framework.items.map(function (x, i) {
     var s = qualState[i] || 0;
-    return '<button class="q s' + s + '" data-i="' + i + '" title="' + esc(x.hint) + '"><b>' + esc(x.k) + '</b>' + esc(x.label) + '</button>';
+    return '<button class="q s' + s + '" data-i="' + i + '" title="' + esc(qualEvidence[i] || x.hint) + '"><b>' + esc(x.k) + '</b>' + esc(x.label) + '</button>';
   }).join('');
   var W = [['change', 'Why change'], ['now', 'Why now'], ['us', 'Why us']];
   $('why').innerHTML = W.map(function (w) { var s = whyState[w[0]] || 0;
-    return '<button class="q s' + s + '" data-w="' + w[0] + '"><b>' + w[1] + '</b>' + (s ? (s === 2 ? 'Clearly heard' : 'Hinted at') : 'Not yet heard') + '</button>'; }).join('');
+    return '<button class="q s' + s + '" data-w="' + w[0] + '"><b>' + w[1] + '</b>' + esc(whySummary[w[0]] || (s ? (s === 2 ? 'Clearly heard' : 'Hinted at') : 'Not yet heard')) + '</button>'; }).join('');
 }
 $('qual').onclick = function (e) { var b = e.target.closest('[data-i]'); if (!b) return; var i = b.getAttribute('data-i'); qualState[i] = ((qualState[i] || 0) + 1) % 3; renderQual(); };
 $('why').onclick = function (e) { var b = e.target.closest('[data-w]'); if (!b) return; var w = b.getAttribute('data-w'); whyState[w] = ((whyState[w] || 0) + 1) % 3; renderQual(); };
@@ -612,13 +653,13 @@ function showCard(c, heard) {
   var el = document.createElement('div');
   el.className = 'card'; el.style.setProperty('--cc', 'var(--c-' + c.cat + ')');
   el.innerHTML = '<div class="acts"><button data-a="pin">Pin</button><button data-a="x">✕</button></div>' +
-    '<div class="ty">' + esc(catName(c.cat)) + '</div><div class="hl">' + esc(c.head || c.title) + '</div>' +
+    '<div class="ty">' + esc(c.ai ? c.typeLabel : catName(c.cat)) + '</div><div class="hl">' + esc(c.head || c.title) + '</div>' +
     (c.line ? '<div class="ln">' + esc(c.line) + '</div>' : '') +
     '<div class="more" style="display:none">' + ((c.points && c.points.length) ? '<ul>' + c.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
     (c.proof ? '<div class="ln" style="margin-top:10px;font-size:calc(17px*var(--fs))">Proof: ' + esc(c.proof) + '</div>' : '') +
     (c.q ? '<div class="ln" style="margin-top:8px;font-size:calc(17px*var(--fs))">Ask: ' + esc(c.q) + '</div>' : '') +
     (c.land ? '<div class="ln" style="margin-top:8px;font-size:calc(17px*var(--fs));color:var(--bad)">Avoid: ' + esc(c.land) + '</div>' : '') + '</div>' +
-    '<div class="src">Heard "' + esc(heard) + '" · battle card: ' + esc(c.title) + ' · tap for more</div>';
+    '<div class="src">' + (c.ai ? 'Claude' + (c.why ? ' · ' + esc(c.why) : '') : 'Heard "' + esc(heard) + '" · battle card: ' + esc(c.title) + ' · tap for more') + '</div>';
   el.onclick = function (e) {
     var a = e.target.getAttribute && e.target.getAttribute('data-a');
     if (a === 'x') { el.remove(); if (!$('feed').querySelector('.card')) $('feedEmpty').style.display = ''; return; }
@@ -638,12 +679,214 @@ $('simSend').onclick = function () {
   var t = $('simText').value.trim(); if (!t) return;
   t = t.replace(/[\u2018\u2019]/g, "'");
   addFinal(t); $('simText').value = '';
-  if (!db.cards.length) { log('You have no battle cards yet, so nothing can pop up. Add one in Battle cards.'); return; }
+  if (!db.cards.length && !aiKey()) { log('You have no battle cards yet, so nothing can pop up. Add one in Battle cards.'); return; }
   var hit = matchCards(t, true);
   if (hit) log('Matched battle card: ' + hit.title);
-  else log('No card matched. Your cards listen for: ' + db.cards.map(function (c) { return c.triggers.join(', '); }).filter(Boolean).join(' / '));
+  else if (!aiKey()) log('No card matched. Your cards listen for: ' + db.cards.map(function (c) { return c.triggers.join(', '); }).filter(Boolean).join(' / '));
+  aiPause(true);
 };
 $('simText').onkeydown = function (e) { if (e.key === 'Enter') $('simSend').onclick(); };
+
+/* ---------------- LIVE: Claude suggestions ---------------- */
+var MODEL = 'claude-haiku-5-5';
+var ai = { inFlight: false, lastReq: 0, lastSentLine: 0, lastCard: 0, summary: '', shown: [], timer: null, calls: 0, cacheRead: 0 };
+var AI_GAP = { quiet: 60000, normal: 25000, busy: 8000 };
+var AI_TYPES = {
+  ask: ['Ask this', 'ask'], objection: ['Objection', 'objection'], proof: ['Proof point', 'proof'], signal: ['Buying signal', 'signal'],
+  risk: ['Risk', 'risk'], whynow: ['Why now', 'whynow'], next: ['Next step', 'next']
+};
+function aiKey() { return lsGet(AN_KEY) || ''; }
+function resetCall() {
+  finals.innerHTML = ''; interim.textContent = ''; lines = []; shownThisCall = []; lastShown = {}; lastAnyCard = 0; qualState = {}; whyState = {}; qualEvidence = {};
+  whySummary = {}; ai.summary = ''; ai.shown = []; ai.lastSentLine = 0; ai.lastCard = 0; ai.calls = 0; ai.cacheRead = 0; renderQual();
+  Array.prototype.forEach.call($('feed').querySelectorAll('.card'), function (c) { c.remove(); }); $('feedEmpty').style.display = '';
+}
+function aiStartTimer() { aiStopTimer(); ai.timer = setInterval(function () { if (Date.now() - ai.lastReq > 12000) aiPause(); }, 3000); }
+function aiStopTimer() { if (ai.timer) { clearInterval(ai.timer); ai.timer = null; } }
+
+function staticPrompt() {
+  var p = db.profile || {};
+  var fw = db.framework.items.map(function (x, i) { return i + ': ' + x.label + ' (' + x.hint + ')'; }).join('\n');
+  var cards = db.cards.map(function (c) {
+    return '- [' + catName(c.cat) + '] ' + c.title + (c.segs && c.segs.length ? ' (segments: ' + c.segs.join(', ') + ')' : '') +
+      (c.line ? '\n  Say/ask: ' + c.line : '') + (c.points && c.points.length ? '\n  Points: ' + c.points.join('; ') : '') +
+      (c.proof ? '\n  Proof: ' + c.proof : '') + (c.q ? '\n  Killer question: ' + c.q : '') + (c.land ? '\n  Avoid: ' + c.land : '');
+  }).join('\n');
+  return [
+    'You are a live sales-call copilot. You sit beside a salesperson during a call and, every few seconds, read the latest transcript and decide whether one short suggestion card would genuinely help them in the next 30 seconds.',
+    '',
+    'The transcript comes from one microphone and has no speaker labels. Work out from context who is the salesperson and who is the prospect.',
+    '',
+    'Rules for cards:',
+    '- Most of the time, show nothing (show=false). Only show a card when it clearly helps right now: an objection, a buying signal, a risk, a missed why, a strong question to ask next, a proof point that fits what was just said, or a next step near the end.',
+    '- Never repeat or rephrase a card that was already shown. Never state the obvious.',
+    '- headline: 8 words or fewer. line: one sentence the salesperson could say or ask out loud.',
+    '- If the card suggests a question, set question_type to its type; otherwise "None".',
+    '- Only use facts about the seller\'s company that appear below. Never invent statistics or customer names.',
+    '- Instant battle cards already pop up when their trigger phrases are heard, so do not duplicate them; build on them instead.',
+    '',
+    'Also, on every turn:',
+    '- Update the qualification status for any framework item with new evidence (0 = not heard, 1 = hinted, 2 = clearly established), with a few words of evidence. Only include items whose status should go up.',
+    '- Update the three whys the same way, each with a one-line summary.',
+    '- Return a running summary of the whole call so far (max 60 words).',
+    '',
+    '<seller_instructions>', db.instructions || '', '</seller_instructions>',
+    '',
+    '<seller_company>',
+    'Company: ' + (p.company || ''), 'Offer: ' + (p.offer || ''), 'Segments: ' + (p.segments || []).join(', '),
+    'Why change (typical): ' + (p.whyChange || ''), 'Why now (typical): ' + (p.whyNow || ''), 'Why us: ' + (p.whyUs || ''),
+    '</seller_company>',
+    '',
+    '<qualification_framework name="' + (db.framework.name || '') + '">', fw, '</qualification_framework>',
+    '',
+    '<battle_cards>', cards || '(none yet)', '</battle_cards>'
+  ].join('\n');
+}
+function prepPrompt() {
+  var c = db.current || {};
+  return ['<call_prep>', 'Prospect company: ' + (c.company || 'unknown'), 'Attendees: ' + (c.attendees || 'unknown'), 'Segment: ' + (c.segment || 'unknown'),
+    'Call type: ' + (c.type || 'Discovery'), 'Background notes: ' + (c.notes || 'none'), 'Known competitors / current provider: ' + (c.competitors || 'none'),
+    'Seller\'s goal for this call: ' + (c.goal || 'not stated'), '</call_prep>'].join('\n');
+}
+var SCHEMA = {
+  type: 'object', additionalProperties: false, required: ['show', 'card', 'qualification', 'whys', 'summary'],
+  properties: {
+    show: { type: 'boolean' },
+    card: { type: 'object', additionalProperties: false, required: ['type', 'question_type', 'headline', 'line', 'reason'],
+      properties: {
+        type: { type: 'string', enum: ['ask', 'objection', 'proof', 'signal', 'risk', 'whynow', 'next'] },
+        question_type: { type: 'string', enum: ['Background', 'Motivation', 'Impact', 'Need', 'Value', 'None'] },
+        headline: { type: 'string' }, line: { type: 'string' }, reason: { type: 'string' } } },
+    qualification: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['index', 'status', 'evidence'],
+      properties: { index: { type: 'integer' }, status: { type: 'integer' }, evidence: { type: 'string' } } } },
+    whys: { type: 'object', additionalProperties: false, required: ['change', 'now', 'us'], properties: {
+      change: { type: 'object', additionalProperties: false, required: ['status', 'summary'], properties: { status: { type: 'integer' }, summary: { type: 'string' } } },
+      now: { type: 'object', additionalProperties: false, required: ['status', 'summary'], properties: { status: { type: 'integer' }, summary: { type: 'string' } } },
+      us: { type: 'object', additionalProperties: false, required: ['status', 'summary'], properties: { status: { type: 'integer' }, summary: { type: 'string' } } } } },
+    summary: { type: 'string' }
+  }
+};
+function recentTranscript() {
+  var out = [], chars = 0;
+  for (var i = lines.length - 1; i >= 0 && chars < 2200; i--) { out.unshift('[' + lines[i].t + '] ' + lines[i].x); chars += lines[i].x.length; }
+  return out.join('\n');
+}
+function aiPause(force) {
+  if (!aiKey() || ai.inFlight) return;
+  if (lines.length === ai.lastSentLine) return;      // nothing new said
+  if (!force && Date.now() - ai.lastReq < 3000) return;
+  aiRequest();
+}
+function aiRequest() {
+  var key = aiKey(); if (!key) return;
+  ai.inFlight = true; ai.lastReq = Date.now(); ai.lastSentLine = lines.length;
+  var gapLeft = Math.max(0, AI_GAP[db.settings.chat || 'normal'] - (Date.now() - ai.lastCard));
+  var userMsg = [
+    'Call time: ' + stamp() + '. Chattiness setting: ' + (db.settings.chat || 'normal') + (gapLeft > 0 ? ' (a card was shown very recently, so only show one now if it is important).' : '.'),
+    'Summary so far: ' + (ai.summary || '(call just started)'),
+    'Cards already shown (do not repeat): ' + (ai.shown.slice(-12).join(' | ') || 'none'),
+    'Current qualification: ' + db.framework.items.map(function (x, i) { return x.label + '=' + (qualState[i] || 0); }).join(', ') +
+      '; why change=' + (whyState.change || 0) + ', why now=' + (whyState.now || 0) + ', why us=' + (whyState.us || 0),
+    '', 'Latest transcript:', recentTranscript()
+  ].join('\n');
+  var body = {
+    model: MODEL, max_tokens: 1500,
+    output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
+    system: [
+      { type: 'text', text: staticPrompt(), cache_control: { type: 'ephemeral' } },
+      { type: 'text', text: prepPrompt(), cache_control: { type: 'ephemeral' } }
+    ],
+    messages: [{ role: 'user', content: userMsg }]
+  };
+  $('aiState').textContent = 'Claude is reading…';
+  fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify(body)
+  }).then(function (r) {
+    return r.json().then(function (j) { if (!r.ok) throw { status: r.status, j: j }; return j; });
+  }).then(function (res) {
+    ai.calls++; if (res.usage) ai.cacheRead += res.usage.cache_read_input_tokens || 0;
+    var secs = ((Date.now() - ai.lastReq) / 1000).toFixed(1);
+    $('aiState').textContent = 'Claude: ' + ai.calls + ' checks, last took ' + secs + 's';
+    if (res.stop_reason === 'refusal') return;
+    var txt = (res.content || []).filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join('');
+    var out; try { out = JSON.parse(txt); } catch (e) { return; }
+    applyAI(out);
+  }).catch(function (err) {
+    var st = err && err.status;
+    $('aiState').textContent = st === 401 ? 'Claude: the Anthropic key was rejected. Check it in Settings.' :
+      st === 429 ? 'Claude: rate limited, will retry shortly.' : st === 529 ? 'Claude: busy, will retry.' :
+      'Claude error' + (st ? ' (' + st + ')' : '') + ': ' + ((err && err.j && err.j.error && err.j.error.message) || (err && err.message) || 'network problem');
+  }).then(function () { ai.inFlight = false; });
+}
+function similar(a, b) {
+  var wa = a.toLowerCase().match(/[a-z0-9]+/g) || [], wb = b.toLowerCase().match(/[a-z0-9]+/g) || [];
+  if (!wa.length || !wb.length) return false;
+  var set = {}, hit = 0; wa.forEach(function (w) { set[w] = 1; }); wb.forEach(function (w) { if (set[w]) hit++; });
+  return hit / Math.min(wa.length, wb.length) >= 0.6;
+}
+function applyAI(out) {
+  if (out.summary) ai.summary = out.summary;
+  (out.qualification || []).forEach(function (q) {
+    if (q.index >= 0 && q.index < db.framework.items.length && q.status > (qualState[q.index] || 0)) { qualState[q.index] = q.status; qualEvidence[q.index] = q.evidence; }
+  });
+  ['change', 'now', 'us'].forEach(function (k) {
+    var w = out.whys && out.whys[k];
+    if (w && w.status > (whyState[k] || 0)) { whyState[k] = w.status; whySummary[k] = w.summary; }
+  });
+  renderQual();
+  if (!out.show || !out.card || !out.card.headline) return;
+  var c = out.card, chat = db.settings.chat || 'normal';
+  if (Date.now() - ai.lastCard < AI_GAP[chat] * 0.5) return;
+  for (var i = 0; i < ai.shown.length; i++) if (similar(ai.shown[i], c.headline)) return;
+  ai.shown.push(c.headline); ai.lastCard = Date.now();
+  var t = AI_TYPES[c.type] || AI_TYPES.ask;
+  var label = t[0] + (c.question_type && c.question_type !== 'None' ? ' · ' + c.question_type + ' question' : '');
+  showCard({ ai: true, cat: t[1], typeLabel: label, title: c.headline, head: c.headline, line: c.line, why: c.reason, points: [] }, '');
+}
+$('testClaude').onclick = function () {
+  var k = $('kAnthropic').value.trim(); if (!k) { $('testClaudeOut').textContent = 'Paste a key first.'; return; }
+  $('testClaudeOut').textContent = 'Testing…';
+  fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': k, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({ model: MODEL, max_tokens: 50, output_config: { effort: 'low' }, messages: [{ role: 'user', content: 'Reply with just: OK' }] })
+  }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
+    .then(function () { $('testClaudeOut').textContent = 'Connected. Tap Save settings.'; })
+    .catch(function (e) { $('testClaudeOut').textContent = 'Failed: ' + ((e && e.error && e.error.message) || 'network problem'); });
+};
+$('instrReset').onclick = function () { $('sInstr').value = DEFAULT_INSTR; toast('Template restored. Tap Save settings to keep it.'); };
+
+/* ---------------- LIVE: practice mode ---------------- */
+var practice = { timer: null, queue: [] };
+$('practiceBtn').onclick = function () { $('practice').classList.toggle('open'); };
+$('practiceStop').onclick = function () { stopPractice(); log('Practice stopped.'); };
+function stopPractice() { if (practice.timer) { clearTimeout(practice.timer); practice.timer = null; } practice.queue = []; aiStopTimer(); $('practiceGo').disabled = false; }
+$('practiceGo').onclick = function () {
+  if (running) { log('Stop listening before starting a practice run.'); return; }
+  var raw = $('practiceText').value.trim(); if (!raw) { log('Paste a transcript first.'); return; }
+  var parts = [];
+  raw.split(/\n+/).forEach(function (ln) {
+    ln = ln.trim(); if (!ln) return;
+    (ln.match(/[^.!?]+[.!?]*/g) || [ln]).forEach(function (s) { s = s.trim(); if (s) parts.push(s); });
+  });
+  stopPractice(); resetCall(); startedAt = Date.now(); practice.queue = parts; $('practiceGo').disabled = true;
+  $('practice').classList.remove('open');
+  tick = tick || setInterval(function () { if (startedAt) $('timer').textContent = stamp(); }, 1000);
+  log('Practice run: ' + parts.length + ' lines' + (aiKey() ? '' : ' (add your Anthropic key in Settings to see Claude cards)'));
+  var speed = +$('practiceSpeed').value || 2;
+  (function next() {
+    var s = practice.queue.shift();
+    if (!s) { practice.timer = null; $('practiceGo').disabled = false; aiPause(true); log('Practice run finished and saved to History.'); if (tick) { clearInterval(tick); tick = null; }
+      db.calls.unshift({ at: startedAt, company: (db.current && db.current.company ? db.current.company + ' ' : '') + '(practice)', duration: stamp(), lines: lines.slice(), cards: shownThisCall.slice(), prep: db.current, summary: ai.summary });
+      db.calls = db.calls.slice(0, 50); save(); return; }
+    addFinal(s); matchCards(s);
+    var words = s.split(/\s+/).length;
+    // a pause after each sentence, like a live call
+    setTimeout(function () { aiPause(); }, 700 / speed);
+    practice.timer = setTimeout(next, Math.max(900, (words / 2.6) * 1000) / speed + 600 / speed);
+  })();
+};
 
 /* ---------------- LIVE: listener (from v0.2) ---------------- */
 var TARGET_RATE = 16000;
@@ -681,8 +924,7 @@ function start() {
   if (!key) { log('Add your Deepgram key in Settings first.'); show('settings'); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { log('This page needs https:// for the mic to work.'); return; }
   running = true; setBtn(true); log('Starting mic…');
-  finals.innerHTML = ''; interim.textContent = ''; lines = []; shownThisCall = []; lastShown = {}; lastAnyCard = 0; qualState = {}; whyState = {}; renderQual();
-  Array.prototype.forEach.call($('feed').querySelectorAll('.card'), function (c) { c.remove(); }); $('feedEmpty').style.display = '';
+  resetCall();
   var AC = window.AudioContext || window.webkitAudioContext; ctx = new AC();
   if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
   lockScreenOn();
@@ -693,22 +935,23 @@ function start() {
 }
 function connect(key) {
   log('Connecting…');
-  var params = ['model=nova-3', 'language=en', 'smart_format=true', 'punctuate=true', 'interim_results=true', 'endpointing=300',
+  var params = ['model=nova-3', 'language=en', 'smart_format=true', 'punctuate=true', 'interim_results=true', 'endpointing=300', 'utterance_end_ms=1000', 'vad_events=true',
     'encoding=linear16', 'sample_rate=' + TARGET_RATE, 'channels=1'].join('&');
   try { ws = new WebSocket('wss://api.deepgram.com/v1/listen?' + params, ['token', key]); }
   catch (e) { log(String(e)); cleanup(); return; }
   ws.binaryType = 'arraybuffer';
   ws.onopen = function () {
-    startedAt = Date.now(); log('Listening');
+    startedAt = Date.now(); log('Listening'); aiStartTimer();
     tick = setInterval(function () { $('timer').textContent = stamp(); }, 1000);
     startAudio();
     keepAlive = setInterval(function () { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'KeepAlive' })); }, 8000);
   };
   ws.onmessage = function (ev) {
     var d; try { d = JSON.parse(ev.data); } catch (e) { return; }
+    if (d.type === 'UtteranceEnd') { aiPause(); return; }
     if (d.type !== 'Results' || !d.channel) return;
     var alt = d.channel.alternatives && d.channel.alternatives[0], text = alt ? alt.transcript : '';
-    if (d.is_final) { if (text) { addFinal(text); matchCards(text); } interim.textContent = ''; }
+    if (d.is_final) { if (text) { addFinal(text); matchCards(text); } interim.textContent = ''; if (d.speech_final) aiPause(); }
     else { interim.textContent = text; if (text) matchCards(text); }
     box.scrollTop = box.scrollHeight;
   };
@@ -729,10 +972,10 @@ function startAudio() {
   source.connect(processor); processor.connect(ctx.destination);
 }
 function stop() {
-  running = false;
+  running = false; aiStopTimer();
   if (ws && ws.readyState === 1) { try { ws.send(JSON.stringify({ type: 'CloseStream' })); } catch (e) {} }
   if (lines.length) {
-    db.calls.unshift({ at: startedAt || Date.now(), company: db.current && db.current.company, duration: stamp(), lines: lines.slice(), cards: shownThisCall.slice(), prep: db.current });
+    db.calls.unshift({ at: startedAt || Date.now(), company: db.current && db.current.company, duration: stamp(), lines: lines.slice(), cards: shownThisCall.slice(), prep: db.current, summary: ai.summary, quals: qualState, whys: whyState });
     db.calls = db.calls.slice(0, 50); save(); log('Call saved to History.');
   } else log('Stopped.');
   cleanup();
