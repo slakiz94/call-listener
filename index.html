@@ -4,324 +4,743 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Call Listener</title>
+<meta name="apple-mobile-web-app-title" content="Call Copilot">
+<meta name="theme-color" content="#0c0e12">
+<title>Call Copilot</title>
 <style>
-  :root {
-    --bg: #0f1115;
-    --panel: #181b22;
-    --line: #2a2f3a;
-    --text: #e8eaef;
-    --muted: #8a91a0;
-    --accent: #4ade80;
-    --warn: #fbbf24;
-    --bad: #f87171;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { display: flex; flex-direction: column; padding: 16px; padding-top: max(16px, env(safe-area-inset-top)); gap: 12px; }
+:root{
+  --bg:#0c0e12; --panel:#15181e; --panel2:#1c2029; --line:#2a2f3a; --text:#eef0f4; --muted:#8b93a3;
+  --accent:#5b8cff; --good:#34d399; --warn:#fbbf24; --bad:#f87171;
+  --c-product:#5b8cff; --c-competitor:#f87171; --c-persona:#c084fc; --c-objection:#fb923c;
+  --c-usecase:#34d399; --c-term:#22d3ee; --c-ask:#facc15;
+  --fs:1;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ver{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
 
-  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  h1 { font-size: 20px; margin: 0; font-weight: 600; flex: 1; }
-  .ver { font-size: 12px; color: var(--muted); font-weight: 400; }
-  .status { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--muted); }
-  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); }
-  .dot.live { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-  .dot.connecting { background: var(--warn); }
-  .dot.error { background: var(--bad); }
+/* layout */
+#app{flex:1;overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.view{display:none;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 24px 28px}
+.view.active{display:flex;flex-direction:column;gap:16px}
+#live.view{overflow:hidden;padding:14px 18px}
+nav{display:flex;justify-content:space-around;border-top:1px solid var(--line);background:#0f1217;
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:160px;background:none;border:0;color:var(--muted);padding:8px 4px;border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px}
+nav button svg{width:24px;height:24px}
+nav button.on{color:var(--text);background:var(--panel2)}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-left:4px;vertical-align:middle;visibility:hidden}
+.live-dot.on{visibility:visible}
 
-  button { font: inherit; font-size: 17px; border: 0; border-radius: 12px; padding: 14px 22px;
-    cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .primary { background: var(--accent); color: #0b1a10; font-weight: 600; min-width: 150px; }
-  .primary.stop { background: var(--bad); color: #fff; }
-  .ghost { background: var(--panel); color: var(--text); border: 1px solid var(--line); }
+h1{font-size:28px;margin:0;font-weight:650;letter-spacing:-.01em}
+h2{font-size:18px;margin:0 0 4px;font-weight:600}
+.sub{color:var(--muted);font-size:15px;margin:2px 0 0}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+input[type=text],input[type=password],input[type=search],select,textarea{
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;color:var(--text);width:100%}
+textarea{min-height:84px;resize:vertical;line-height:1.45}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.hint{font-size:13px;color:var(--muted);margin:0}
 
-  .meter { height: 8px; background: var(--panel); border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
-  .meter > div { height: 100%; width: 0%; background: var(--accent); transition: width 80ms linear; }
+.btn{border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:600;min-height:44px}
+.btn.pri{background:var(--accent);color:#fff}
+.btn.go{background:var(--good);color:#06251a}
+.btn.stop{background:var(--bad);color:#fff}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line);font-weight:500}
+.btn.danger{background:none;color:var(--bad);border:1px solid #5a2a2a;font-weight:500}
+.btn.sm{padding:8px 12px;min-height:36px;font-size:14px}
 
-  #transcript { flex: 1; overflow-y: auto; background: var(--panel); border: 1px solid var(--line);
-    border-radius: 14px; padding: 18px; font-size: 20px; line-height: 1.5; -webkit-overflow-scrolling: touch; }
-  #transcript p { margin: 0 0 10px; }
-  #transcript .time { color: var(--muted); font-size: 13px; margin-right: 8px; font-variant-numeric: tabular-nums; }
-  #interim { color: var(--muted); font-style: italic; }
-  .empty { color: var(--muted); font-size: 17px; }
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--muted)}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--panel2);color:var(--muted)}
 
-  .settings { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: none; gap: 10px; flex-direction: column; }
-  .settings.open { display: flex; }
-  .settings label { font-size: 14px; color: var(--muted); }
-  .settings input { font: inherit; font-size: 17px; padding: 12px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--text); width: 100%; }
-  .row { display: flex; gap: 10px; flex-wrap: wrap; }
-  .note { font-size: 13px; color: var(--muted); margin: 0; }
-  #log { font-size: 13px; color: var(--muted); min-height: 1em; }
+/* library */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.bc{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cc,var(--accent));border-radius:14px;
+  padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.bc .t{font-size:18px;font-weight:600}
+.bc .trig{font-size:13px;color:var(--muted)}
+.bc .cat{color:var(--cc);align-self:flex-start}
+.empty{color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+
+/* sheet (editor) */
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:20;align-items:flex-end;justify-content:center}
+.sheet-bg.open{display:flex}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:20px 20px 0 0;width:min(820px,100%);
+  max-height:92vh;overflow-y:auto;padding:22px 24px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+@media(min-width:900px){.sheet-bg{align-items:center}.sheet{border-radius:20px}}
+
+/* live */
+.live-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.live-top .who{flex:1;font-size:18px;font-weight:600}
+.live-top .who small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.timer{font-variant-numeric:tabular-nums;font-size:22px;font-weight:600;color:var(--muted)}
+.meter{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden}
+.meter>div{height:100%;width:0;background:var(--good);transition:width 80ms linear}
+.qual{display:flex;gap:6px;flex-wrap:wrap}
+.q{flex:1 1 90px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 8px;text-align:center;
+  font-size:13px;color:var(--muted);line-height:1.2}
+.q b{display:block;font-size:16px;color:var(--text);opacity:.5}
+.q.s1{border-color:#6b5a1d;background:#2a2512}.q.s1 b{opacity:1;color:var(--warn)}
+.q.s2{border-color:#1d5a40;background:#0f2a1f}.q.s2 b{opacity:1;color:var(--good)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.why .q{flex:none;text-align:left;font-size:14px}
+.why .q b{font-size:14px;opacity:1;color:var(--text)}
+.live-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;min-height:0}
+.live-main.notx{grid-template-columns:minmax(0,1fr)}
+.live-main.notx #txWrap{display:none}
+#txWrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;overflow-y:auto;
+  font-size:calc(16px*var(--fs));line-height:1.5;-webkit-overflow-scrolling:touch}
+#txWrap p{margin:0 0 8px}
+#txWrap .tm{color:var(--muted);font-size:12px;margin-right:6px;font-variant-numeric:tabular-nums}
+#interim{color:var(--muted);font-style:italic}
+#feed{display:flex;flex-direction:column;gap:12px;overflow-y:auto;min-height:0}
+.card{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--cc);border-radius:16px;padding:18px 20px;
+  animation:slide .28s ease-out;position:relative}
+.card.old{opacity:.55}
+.card.pinned{border-color:var(--cc)}
+.card .ty{font-size:13px;font-weight:700;color:var(--cc);text-transform:none;letter-spacing:.01em}
+.card .hl{font-size:calc(30px*var(--fs));font-weight:650;line-height:1.15;margin:4px 0 8px}
+.card .ln{font-size:calc(20px*var(--fs));line-height:1.4;color:#d6d9e0}
+.card ul{margin:10px 0 0;padding-left:20px;font-size:calc(18px*var(--fs));line-height:1.45;color:#c9cdd6}
+.card .src{font-size:12px;color:var(--muted);margin-top:10px}
+.card .acts{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.card .acts button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:13px;padding:6px 10px}
+.feed-empty{color:var(--muted);font-size:18px;text-align:center;margin:auto;max-width:420px;line-height:1.5}
+@keyframes slide{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+@media(max-width:760px){.live-main{grid-template-columns:minmax(0,1fr)}#txWrap{max-height:30vh}}
+.sim{display:flex;gap:8px}
+.sim input{flex:1}
+#liveLog{font-size:13px;color:var(--muted);min-height:1em}
+
+/* history */
+.call-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;width:100%}
+.call-item .t{font-size:17px;font-weight:600}
+.call-item .m{font-size:13px;color:var(--muted);margin-top:3px}
+.consent{background:#1d2333;border:1px solid #2f3a57;color:#c7d2fe;border-radius:12px;padding:12px 14px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--bg);
+  padding:10px 16px;border-radius:10px;font-size:15px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
+.toast.on{opacity:1}
+.fw-row{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,2fr) 40px;gap:8px;align-items:center}
+.x{background:none;border:0;color:var(--muted);font-size:20px;min-height:40px}
 </style>
 </head>
 <body>
+<div id="app">
 
-<header>
-  <h1>Call Listener <span class="ver">v0.2</span></h1>
-  <div class="status"><span class="dot" id="dot"></span><span id="statusText">Idle</span></div>
-</header>
+<!-- ================= PREP ================= -->
+<section class="view" id="prep">
+  <div class="head">
+    <div><h1>Prepare a call <span class="ver">v0.3</span></h1><p class="sub">Give the assistant context before you start. Everything stays on this device.</p></div>
+    <div class="row"><button class="btn ghost" id="prepClear">New blank call</button></div>
+  </div>
+  <div class="grid2">
+    <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+      <h2>Who you're meeting</h2>
+      <label class="f">Company<input type="text" id="pCompany" placeholder="e.g. Northwind Bank"></label>
+      <label class="f">Attendees and roles<textarea id="pAttendees" placeholder="One per line, e.g.&#10;Sarah Lee, Chief Compliance Officer&#10;Tom Price, Head of Onboarding"></textarea></label>
+      <label class="f">Segment<select id="pSegment"></select></label>
+      <div class="f" style="display:flex;flex-direction:column;gap:6px"><span class="hint" style="font-size:14px">Call type</span>
+        <div class="chips" id="pType"></div></div>
+    </div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+      <h2>What you know</h2>
+      <label class="f">Inbound notes / background<textarea id="pNotes" placeholder="Form fill, previous emails, what they downloaded, news about them…"></textarea></label>
+      <label class="f">Known competitors or current provider<input type="text" id="pComp" placeholder="e.g. Globex"></label>
+      <label class="f">Goal for this call<input type="text" id="pGoal" placeholder="e.g. Confirm pain, find the economic buyer, book a demo"></label>
+    </div>
+  </div>
+  <div class="consent">Reminder: tell everyone on the call that you're using a note-taking assistant.</div>
+  <div class="row"><button class="btn go" id="prepStart" style="min-width:220px">Save and go to Live</button>
+    <span class="hint">"Prepare me" (AI hypotheses and opening questions) arrives when Claude is connected.</span></div>
+</section>
 
-<div class="settings" id="settings">
-  <label for="dgKey">Deepgram API key</label>
-  <input id="dgKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your key here">
-  <p class="note">Saved on this iPad only. It never goes anywhere except Deepgram.</p>
-  <div class="row">
-    <button class="primary" id="saveKey">Save key</button>
-    <button class="ghost" id="closeSettings">Close</button>
+<!-- ================= LIVE ================= -->
+<section class="view" id="live">
+  <div class="live-top">
+    <div class="who" id="liveWho">No call prepared <small>Tap Prep to add context, or just start</small></div>
+    <span class="timer" id="timer">0:00</span>
+    <button class="btn ghost sm" id="txToggle">Hide transcript</button>
+    <button class="btn go" id="toggle" style="min-width:170px">Start listening</button>
+  </div>
+  <div class="meter"><div id="level"></div></div>
+  <div class="qual" id="qual"></div>
+  <div class="why" id="why"></div>
+  <div class="live-main" id="liveMain">
+    <div id="txWrap"><div id="finals"></div><p id="interim"></p></div>
+    <div id="feed"><div class="feed-empty" id="feedEmpty">Cards appear here when something worth acting on is said.<br><br>Try it without audio: type a phrase below, such as "we're too expensive" or "we use spreadsheets".</div></div>
+  </div>
+  <div class="sim"><input type="text" id="simText" placeholder="Test: type what a prospect might say, then tap Send"><button class="btn ghost sm" id="simSend">Send</button></div>
+  <div id="liveLog"></div>
+</section>
+
+<!-- ================= LIBRARY ================= -->
+<section class="view" id="library">
+  <div class="head">
+    <div><h1>Battle cards</h1><p class="sub">What the assistant knows. A card pops up when one of its trigger phrases is heard.</p></div>
+    <button class="btn pri" id="newCard">+ New card</button>
+  </div>
+  <div class="row"><input type="search" id="libSearch" placeholder="Search cards" style="max-width:340px"></div>
+  <div class="chips" id="libCats"></div>
+  <div class="cards" id="libList"></div>
+</section>
+
+<!-- ================= HISTORY ================= -->
+<section class="view" id="history">
+  <div class="head"><div><h1>Past calls</h1><p class="sub">Transcripts and the cards that showed. AI summaries and follow-up emails come later.</p></div></div>
+  <div id="histList" style="display:flex;flex-direction:column;gap:10px"></div>
+  <div id="histDetail"></div>
+</section>
+
+<!-- ================= SETTINGS ================= -->
+<section class="view" id="settings">
+  <div class="head"><div><h1>Settings</h1><p class="sub">Set this up once for your company. Nothing here is built into the app.</p></div></div>
+
+  <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+    <h2>Company profile</h2>
+    <div class="grid2">
+      <label class="f">Your company<input type="text" id="sCompany"></label>
+      <label class="f">What you sell (one line)<input type="text" id="sOffer"></label>
+    </div>
+    <label class="f">Segments you sell into (comma separated)<input type="text" id="sSegments"></label>
+    <div class="grid2">
+      <label class="f">Why change: the problem with the status quo<textarea id="sWhyChange"></textarea></label>
+      <label class="f">Why now: triggers and urgency<textarea id="sWhyNow"></textarea></label>
+    </div>
+    <label class="f">Why us: what makes you different<textarea id="sWhyUs"></textarea></label>
+  </div>
+
+  <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+    <h2>Qualification framework</h2>
+    <p class="hint">The tiles across the top of the Live screen. MEDDICC by default; rename, add or remove to match how you sell.</p>
+    <label class="f" style="max-width:340px">Framework name<input type="text" id="fwName"></label>
+    <div id="fwRows" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div class="row"><button class="btn ghost sm" id="fwAdd">+ Add item</button><button class="btn ghost sm" id="fwReset">Reset to MEDDICC</button></div>
+  </div>
+
+  <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+    <h2>API keys</h2>
+    <p class="hint">Saved on this device only.</p>
+    <div class="grid2">
+      <label class="f">Deepgram (live transcription)<input type="password" id="kDeepgram" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label class="f">Anthropic (Claude, used from a later version)<input type="password" id="kAnthropic" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    </div>
+  </div>
+
+  <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+    <h2>In-call display</h2>
+    <div class="grid2">
+      <label class="f">How chatty
+        <select id="sChat"><option value="quiet">Quiet: only the most important cards</option><option value="normal">Normal</option><option value="busy">Busy: show everything</option></select></label>
+      <label class="f">Text size
+        <select id="sSize"><option value="0.9">Smaller</option><option value="1">Standard</option><option value="1.15">Larger</option><option value="1.3">Largest</option></select></label>
+    </div>
+  </div>
+
+  <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+    <h2>Backup and move between devices</h2>
+    <p class="hint">Export copies your profile, framework and battle cards as text. On your other device, paste it into Import. Keys are not included.</p>
+    <div class="row"><button class="btn ghost" id="exportBtn">Copy export</button><button class="btn ghost" id="importBtn">Import…</button></div>
+    <textarea id="importBox" placeholder="Paste an export here, then tap Import again" style="display:none;min-height:120px"></textarea>
+    <div class="row" style="margin-top:6px"><button class="btn danger" id="wipeSample">Remove sample content</button><button class="btn danger" id="wipeAll">Erase everything</button></div>
+  </div>
+  <div class="row"><button class="btn pri" id="saveSettings" style="min-width:200px">Save settings</button></div>
+</section>
+</div>
+
+<nav id="nav"></nav>
+
+<!-- card editor -->
+<div class="sheet-bg" id="sheetBg">
+  <div class="sheet" id="sheet">
+    <div class="head"><h1 id="edTitle" style="font-size:24px">New battle card</h1><button class="x" id="edClose" aria-label="Close">✕</button></div>
+    <div class="grid2">
+      <label class="f">Title<input type="text" id="eTitle" placeholder="e.g. Ongoing monitoring"></label>
+      <label class="f">Category<select id="eCat"></select></label>
+    </div>
+    <label class="f">Trigger phrases (comma separated)<input type="text" id="eTrig" placeholder="e.g. ongoing monitoring, perpetual kyc, re-screening"></label>
+    <p class="hint">The card pops up when any of these is heard. Use a few short variations of how people actually say it.</p>
+    <label class="f">Headline on the card<input type="text" id="eHead" placeholder="Short, 8 words or fewer"></label>
+    <label class="f">What to say or ask (one line)<input type="text" id="eLine" placeholder="The single most useful thing to say at that moment"></label>
+    <label class="f">Key points (one per line, up to three)<textarea id="ePoints"></textarea></label>
+    <label class="f">Proof points and stats<textarea id="eProof" placeholder="Customer results, numbers, case studies"></textarea></label>
+    <div class="grid2">
+      <label class="f">Killer question<input type="text" id="eQ"></label>
+      <label class="f">Landmines (what not to say)<input type="text" id="eLand"></label>
+    </div>
+    <div class="f" style="display:flex;flex-direction:column;gap:6px"><span class="hint" style="font-size:14px">Segments (none selected = all)</span><div class="chips" id="eSegs"></div></div>
+    <div class="row" style="justify-content:space-between">
+      <button class="btn danger" id="edDelete">Delete card</button>
+      <div class="row"><button class="btn ghost" id="edCancel">Cancel</button><button class="btn pri" id="edSave">Save card</button></div>
+    </div>
   </div>
 </div>
-
-<div class="row">
-  <button class="primary" id="toggle">Start listening</button>
-  <button class="ghost" id="clear">Clear</button>
-  <button class="ghost" id="copy">Copy text</button>
-  <button class="ghost" id="openSettings">Settings</button>
-</div>
-
-<div class="meter" title="Mic level"><div id="level"></div></div>
-<div id="log"></div>
-
-<div id="transcript">
-  <div class="empty" id="empty">Tap "Start listening" and allow the microphone. What it hears will appear here.</div>
-  <div id="finals"></div>
-  <p id="interim"></p>
-</div>
+<div class="toast" id="toast"></div>
 
 <script>
 (function () {
-  var TARGET_RATE = 16000;
-  var KEY_STORE = 'callListener.deepgramKey';
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function uid() { return Math.random().toString(36).slice(2, 10); }
+function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2200); }
 
-  var $ = function (id) { return document.getElementById(id); };
-  var dot = $('dot'), statusText = $('statusText'), toggleBtn = $('toggle');
-  var finals = $('finals'), interim = $('interim'), empty = $('empty');
-  var levelBar = $('level'), logEl = $('log'), box = $('transcript');
+/* ---------------- storage ---------------- */
+var STORE = 'callCopilot.v1', DG_KEY = 'callListener.deepgramKey', AN_KEY = 'callCopilot.anthropicKey';
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
 
-  var ws = null, ctx = null, stream = null, source = null, processor = null, keepAlive = null;
-  var running = false, startedAt = 0, wakeLock = null;
+var CATS = [
+  { id: 'product', name: 'Product' }, { id: 'competitor', name: 'Competitor' }, { id: 'persona', name: 'Persona' },
+  { id: 'objection', name: 'Objection' }, { id: 'usecase', name: 'Use case' }, { id: 'term', name: 'Term' }
+];
+function catName(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].name; return id; }
+var MEDDICC = [
+  { k: 'M', label: 'Metrics', hint: 'Quantified impact or goal' },
+  { k: 'E', label: 'Economic buyer', hint: 'Who controls the budget' },
+  { k: 'D', label: 'Decision criteria', hint: 'How they will judge options' },
+  { k: 'D', label: 'Decision process', hint: 'Steps and people to a decision' },
+  { k: 'P', label: 'Paper process', hint: 'Procurement, legal, security' },
+  { k: 'I', label: 'Identify pain', hint: 'The business pain and its cost' },
+  { k: 'C', label: 'Champion', hint: 'Who sells for you internally' },
+  { k: 'C', label: 'Competition', hint: 'Alternatives, including doing nothing' }
+];
+var CALL_TYPES = ['Discovery', 'Demo', 'Follow-up', 'Negotiation'];
 
-  // ---- key storage (wrapped: storage can be blocked in private browsing) ----
-  function getKey() { try { return localStorage.getItem(KEY_STORE) || ''; } catch (e) { return ''; } }
-  function setKey(k) { try { localStorage.setItem(KEY_STORE, k); return true; } catch (e) { return false; } }
-
-  function setStatus(state, text) {
-    dot.className = 'dot' + (state ? ' ' + state : '');
-    statusText.textContent = text;
-  }
-  function log(msg) { logEl.textContent = msg || ''; }
-
-  function openSettings() { $('settings').classList.add('open'); $('dgKey').value = getKey(); }
-  function closeSettings() { $('settings').classList.remove('open'); }
-
-  $('openSettings').onclick = openSettings;
-  $('closeSettings').onclick = closeSettings;
-  $('saveKey').onclick = function () {
-    var k = $('dgKey').value.trim();
-    if (!k) { log('Paste a key first.'); return; }
-    if (!setKey(k)) { log('Could not save the key (private browsing?). It will work until you close the page.'); window.__dgKey = k; }
-    else log('Key saved.');
-    closeSettings();
+function sampleData() {
+  return {
+    profile: {
+      company: 'Acme Software (sample)', offer: 'Workflow automation for operations teams',
+      segments: ['Financial services', 'Retail'],
+      whyChange: 'Manual, spreadsheet-driven processes cause delays, errors and audit risk.',
+      whyNow: 'New regulation, growth targets, or a renewal of the current tool.',
+      whyUs: 'Fastest time to value; configurable without developers; strong audit trail.'
+    },
+    framework: { name: 'MEDDICC', items: MEDDICC.slice() },
+    cards: [
+      { id: uid(), sample: true, cat: 'objection', title: 'Price objection', triggers: ['too expensive', 'pricing', 'budget', 'cost too much', 'cheaper'],
+        head: 'Price pushback: anchor on the cost of doing nothing', line: 'Ask: "What does the current process cost you each month in time and errors?"',
+        points: ['Do not discount yet', 'Tie price to their own numbers', 'Offer a phased start if budget is fixed'], proof: 'Sample: customers typically recover the cost in under 6 months.', q: 'If price were not an issue, would this be the right solution?', land: 'Do not mention discounts first', segs: [] },
+      { id: uid(), sample: true, cat: 'usecase', title: 'Manual processes', triggers: ['spreadsheet', 'spreadsheets', 'excel', 'manual', 'by hand'],
+        head: 'Manual work mentioned: size the pain', line: 'Ask: "How many people touch that spreadsheet each week?"',
+        points: ['Quantify hours per week', 'Ask about errors and rework', 'Who is accountable when it goes wrong?'], proof: 'Sample: a retail customer removed 40 hours of manual work a week.', q: 'What happens when that person is on holiday?', land: '', segs: [] },
+      { id: uid(), sample: true, cat: 'competitor', title: 'Globex (sample competitor)', triggers: ['globex'],
+        head: 'Globex in play: find out what they like', line: 'Ask: "What made Globex stand out for you so far?"',
+        points: ['Globex needs developers to configure', 'Longer implementation (typically months)', 'Weaker audit trail'], proof: '', q: 'How long did they say implementation would take?', land: 'Never criticise the competitor directly', segs: [] },
+      { id: uid(), sample: true, cat: 'persona', title: 'Head of Compliance', triggers: ['compliance', 'regulator', 'audit'],
+        head: 'Compliance angle: speak to audit risk', line: 'Ask: "When the regulator last reviewed this process, what did they flag?"',
+        points: ['Cares about evidence and audit trails', 'Fears regulatory findings', 'Measured on risk, not speed'], proof: '', q: 'What would a clean audit next year be worth to you?', land: '', segs: ['Financial services'] },
+      { id: uid(), sample: true, cat: 'product', title: 'Integrations', triggers: ['integrate', 'integration', 'api', 'connect to'],
+        head: 'Integration question: confirm their stack', line: 'Ask: "Which systems would this need to talk to on day one?"',
+        points: ['Pre-built connectors for common CRMs', 'Open API', 'Typical setup in days'], proof: '', q: '', land: '', segs: [] }
+    ],
+    calls: [], current: null,
+    settings: { chat: 'normal', size: '1' }
   };
+}
 
-  $('clear').onclick = function () { finals.innerHTML = ''; interim.textContent = ''; empty.style.display = ''; };
-  $('copy').onclick = function () {
-    var text = Array.prototype.map.call(finals.querySelectorAll('p'), function (p) { return p.textContent; }).join('\n');
-    if (!text) { log('Nothing to copy yet.'); return; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { log('Copied.'); }, function () { log('Copy failed.'); });
-    } else { log('Copy not supported on this browser.'); }
-  };
+var db = null;
+function load() {
+  var raw = lsGet(STORE);
+  if (raw) { try { db = JSON.parse(raw); } catch (e) { db = null; } }
+  if (!db) db = sampleData();
+  db.settings = db.settings || { chat: 'normal', size: '1' };
+  db.calls = db.calls || [];
+  if (!db.framework || !db.framework.items) db.framework = { name: 'MEDDICC', items: MEDDICC.slice() };
+}
+function save() { if (!lsSet(STORE, JSON.stringify(db))) toast('Could not save (private browsing?)'); }
+load();
 
-  toggleBtn.onclick = function () { running ? stop() : start(); };
+/* ---------------- navigation ---------------- */
+var ICONS = {
+  prep: '<path d="M9 4h6M8 4h-.5A2.5 2.5 0 0 0 5 6.5v12A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-12A2.5 2.5 0 0 0 16.5 4H16M9 4a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2M9 12h6M9 16h4"/>',
+  live: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  library: '<rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/>',
+  history: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
+};
+var VIEWS = [['prep', 'Prep'], ['live', 'Live'], ['library', 'Battle cards'], ['history', 'History'], ['settings', 'Settings']];
+$('nav').innerHTML = VIEWS.map(function (v) {
+  return '<button data-v="' + v[0] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[v[0]] + '</svg><span>' + v[1] + (v[0] === 'live' ? '<i class="live-dot" id="navDot"></i>' : '') + '</span></button>';
+}).join('');
+function show(v) {
+  VIEWS.forEach(function (x) { $(x[0]).classList.toggle('active', x[0] === v); });
+  Array.prototype.forEach.call($('nav').children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === v); });
+  if (v === 'library') renderLibrary();
+  if (v === 'history') renderHistory();
+  if (v === 'settings') renderSettings();
+  if (v === 'prep') renderPrep();
+  if (v === 'live') renderLiveHeader();
+  lsSet('callCopilot.view', v);
+}
+$('nav').onclick = function (e) { var b = e.target.closest('button'); if (b) show(b.getAttribute('data-v')); };
+document.documentElement.style.setProperty('--fs', db.settings.size || '1');
 
-  function stamp() {
-    var s = Math.floor((Date.now() - startedAt) / 1000);
-    var m = Math.floor(s / 60); s = s % 60;
-    return m + ':' + (s < 10 ? '0' : '') + s;
-  }
+/* ---------------- PREP ---------------- */
+var prepType = 'Discovery';
+function renderPrep() {
+  var c = db.current || {};
+  $('pCompany').value = c.company || ''; $('pAttendees').value = c.attendees || '';
+  $('pNotes').value = c.notes || ''; $('pComp').value = c.competitors || ''; $('pGoal').value = c.goal || '';
+  $('pSegment').innerHTML = '<option value="">Any / not sure</option>' + (db.profile.segments || []).map(function (s) {
+    return '<option' + (c.segment === s ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('');
+  prepType = c.type || 'Discovery';
+  $('pType').innerHTML = CALL_TYPES.map(function (t) { return '<button class="chip' + (t === prepType ? ' on' : '') + '" data-t="' + t + '">' + t + '</button>'; }).join('');
+}
+$('pType').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; prepType = b.getAttribute('data-t');
+  Array.prototype.forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); }); };
+function readPrep() {
+  return { company: $('pCompany').value.trim(), attendees: $('pAttendees').value.trim(), segment: $('pSegment').value,
+    type: prepType, notes: $('pNotes').value.trim(), competitors: $('pComp').value.trim(), goal: $('pGoal').value.trim() };
+}
+$('prepStart').onclick = function () { db.current = readPrep(); save(); show('live'); };
+$('prepClear').onclick = function () { db.current = null; save(); renderPrep(); toast('Cleared'); };
 
-  function addFinal(text) {
-    empty.style.display = 'none';
-    var p = document.createElement('p');
-    var t = document.createElement('span');
-    t.className = 'time'; t.textContent = stamp();
-    p.appendChild(t);
-    p.appendChild(document.createTextNode(text));
-    finals.appendChild(p);
-  }
-
-  function scrollDown() { box.scrollTop = box.scrollHeight; }
-
-  // ---- downsample Float32 mic audio to 16-bit PCM at 16 kHz ----
-  function toPCM16(input, inRate) {
-    var ratio = inRate / TARGET_RATE;
-    var outLen = Math.floor(input.length / ratio);
-    var out = new Int16Array(outLen);
-    var pos = 0;
-    for (var i = 0; i < outLen; i++) {
-      var next = Math.floor((i + 1) * ratio), sum = 0, count = 0;
-      for (var j = pos; j < next && j < input.length; j++) { sum += input[j]; count++; }
-      var v = count ? sum / count : 0;
-      v = Math.max(-1, Math.min(1, v));
-      out[i] = v < 0 ? v * 0x8000 : v * 0x7FFF;
-      pos = next;
-    }
-    return out.buffer;
-  }
-
-  // ---- keep the screen awake while listening (iPadOS 16.4+ in Safari, 18.4+ from Home Screen) ----
-  function lockScreenOn() {
-    if (!('wakeLock' in navigator)) return;
-    navigator.wakeLock.request('screen').then(function (l) { wakeLock = l; }, function () {});
-  }
-  function releaseScreen() { if (wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; } }
-  document.addEventListener('visibilitychange', function () {
-    if (!running) return;
-    if (document.visibilityState === 'visible') {
-      lockScreenOn();
-      if (ctx && ctx.state !== 'running' && ctx.resume) ctx.resume();
-    } else {
-      log('Keep this page on screen: iPad pauses the mic when you switch apps or lock the screen.');
-    }
+/* ---------------- LIBRARY ---------------- */
+var libCat = 'all';
+function renderLibrary() {
+  $('libCats').innerHTML = [{ id: 'all', name: 'All' }].concat(CATS).map(function (c) {
+    var n = c.id === 'all' ? db.cards.length : db.cards.filter(function (x) { return x.cat === c.id; }).length;
+    return '<button class="chip' + (libCat === c.id ? ' on' : '') + '" data-c="' + c.id + '">' + c.name + ' ' + n + '</button>'; }).join('');
+  var q = $('libSearch').value.trim().toLowerCase();
+  var list = db.cards.filter(function (c) {
+    if (libCat !== 'all' && c.cat !== libCat) return false;
+    if (!q) return true;
+    return (c.title + ' ' + c.triggers.join(' ') + ' ' + c.head + ' ' + c.line).toLowerCase().indexOf(q) >= 0;
   });
+  $('libList').innerHTML = list.length ? list.map(function (c) {
+    return '<button class="bc" data-id="' + c.id + '" style="--cc:var(--c-' + c.cat + ')"><span class="tag cat">' + esc(catName(c.cat)) + (c.sample ? ' · sample' : '') + '</span>' +
+      '<span class="t">' + esc(c.title) + '</span><span class="trig">Listens for: ' + esc(c.triggers.join(', ') || 'nothing yet') + '</span></button>';
+  }).join('') : '<div class="empty">No cards here yet. Tap "+ New card" to write your first.</div>';
+}
+$('libCats').onclick = function (e) { var b = e.target.closest('button'); if (b) { libCat = b.getAttribute('data-c'); renderLibrary(); } };
+$('libSearch').oninput = renderLibrary;
+$('libList').onclick = function (e) { var b = e.target.closest('.bc'); if (b) openEditor(b.getAttribute('data-id')); };
+$('newCard').onclick = function () { openEditor(null); };
 
-  function start() {
-    var key = getKey() || window.__dgKey;
-    if (!key) { log('Add your Deepgram key in Settings first.'); openSettings(); return; }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setStatus('error', 'No mic access');
-      log('This page needs to be opened over https:// for the mic to work.');
-      return;
-    }
+var editing = null, edSegs = [];
+$('eCat').innerHTML = CATS.map(function (c) { return '<option value="' + c.id + '">' + c.name + '</option>'; }).join('');
+function openEditor(id) {
+  var c = null; for (var i = 0; i < db.cards.length; i++) if (db.cards[i].id === id) c = db.cards[i];
+  editing = c ? c.id : null;
+  c = c || { cat: libCat !== 'all' ? libCat : 'product', title: '', triggers: [], head: '', line: '', points: [], proof: '', q: '', land: '', segs: [] };
+  $('edTitle').textContent = editing ? 'Edit battle card' : 'New battle card';
+  $('eTitle').value = c.title; $('eCat').value = c.cat; $('eTrig').value = c.triggers.join(', ');
+  $('eHead').value = c.head; $('eLine').value = c.line; $('ePoints').value = (c.points || []).join('\n');
+  $('eProof').value = c.proof || ''; $('eQ').value = c.q || ''; $('eLand').value = c.land || '';
+  edSegs = (c.segs || []).slice(); renderEdSegs();
+  $('edDelete').style.visibility = editing ? 'visible' : 'hidden';
+  $('sheetBg').classList.add('open');
+}
+function renderEdSegs() {
+  $('eSegs').innerHTML = (db.profile.segments || []).map(function (s) {
+    return '<button class="chip' + (edSegs.indexOf(s) >= 0 ? ' on' : '') + '" data-s="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') || '<span class="hint">Add segments in Settings.</span>';
+}
+$('eSegs').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; var s = b.getAttribute('data-s');
+  var i = edSegs.indexOf(s); if (i >= 0) edSegs.splice(i, 1); else edSegs.push(s); renderEdSegs(); };
+function closeEditor() { $('sheetBg').classList.remove('open'); }
+$('edClose').onclick = closeEditor; $('edCancel').onclick = closeEditor;
+$('sheetBg').onclick = function (e) { if (e.target === this) closeEditor(); };
+$('edSave').onclick = function () {
+  var title = $('eTitle').value.trim(); if (!title) { toast('Give the card a title'); return; }
+  var card = { id: editing || uid(), cat: $('eCat').value, title: title,
+    triggers: $('eTrig').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+    head: $('eHead').value.trim() || title, line: $('eLine').value.trim(),
+    points: $('ePoints').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 3),
+    proof: $('eProof').value.trim(), q: $('eQ').value.trim(), land: $('eLand').value.trim(), segs: edSegs.slice() };
+  var replaced = false;
+  db.cards = db.cards.map(function (c) { if (c.id === card.id) { replaced = true; return card; } return c; });
+  if (!replaced) db.cards.unshift(card);
+  save(); closeEditor(); renderLibrary(); toast('Card saved');
+};
+$('edDelete').onclick = function () {
+  if (!editing) return;
+  if ($('edDelete').getAttribute('data-arm') !== '1') { $('edDelete').setAttribute('data-arm', '1'); $('edDelete').textContent = 'Tap again to delete';
+    setTimeout(function () { $('edDelete').removeAttribute('data-arm'); $('edDelete').textContent = 'Delete card'; }, 3000); return; }
+  db.cards = db.cards.filter(function (c) { return c.id !== editing; }); save(); closeEditor(); renderLibrary(); toast('Card deleted');
+  $('edDelete').removeAttribute('data-arm'); $('edDelete').textContent = 'Delete card';
+};
 
-    running = true;
-    toggleBtn.textContent = 'Stop';
-    toggleBtn.classList.add('stop');
-    setStatus('connecting', 'Starting mic…');
-    log('');
+/* ---------------- SETTINGS ---------------- */
+var fwDraft = [];
+function renderSettings() {
+  var p = db.profile;
+  $('sCompany').value = p.company || ''; $('sOffer').value = p.offer || ''; $('sSegments').value = (p.segments || []).join(', ');
+  $('sWhyChange').value = p.whyChange || ''; $('sWhyNow').value = p.whyNow || ''; $('sWhyUs').value = p.whyUs || '';
+  $('fwName').value = db.framework.name || '';
+  fwDraft = db.framework.items.map(function (x) { return { k: x.k, label: x.label, hint: x.hint }; });
+  renderFw();
+  $('kDeepgram').value = lsGet(DG_KEY) || ''; $('kAnthropic').value = lsGet(AN_KEY) || '';
+  $('sChat').value = db.settings.chat || 'normal'; $('sSize').value = db.settings.size || '1';
+  $('importBox').style.display = 'none';
+}
+function renderFw() {
+  $('fwRows').innerHTML = fwDraft.map(function (x, i) {
+    return '<div class="fw-row"><input type="text" data-i="' + i + '" data-f="k" value="' + esc(x.k) + '" maxlength="3" aria-label="Letter">' +
+      '<input type="text" data-i="' + i + '" data-f="label" value="' + esc(x.label) + '" aria-label="Name">' +
+      '<input type="text" data-i="' + i + '" data-f="hint" value="' + esc(x.hint) + '" aria-label="What it means">' +
+      '<button class="x" data-del="' + i + '" aria-label="Remove">✕</button></div>';
+  }).join('');
+}
+$('fwRows').oninput = function (e) { var t = e.target; if (t.getAttribute('data-i') == null) return; fwDraft[+t.getAttribute('data-i')][t.getAttribute('data-f')] = t.value; };
+$('fwRows').onclick = function (e) { var b = e.target.closest('[data-del]'); if (b) { fwDraft.splice(+b.getAttribute('data-del'), 1); renderFw(); } };
+$('fwAdd').onclick = function () { fwDraft.push({ k: '?', label: '', hint: '' }); renderFw(); };
+$('fwReset').onclick = function () { fwDraft = MEDDICC.map(function (x) { return { k: x.k, label: x.label, hint: x.hint }; }); $('fwName').value = 'MEDDICC'; renderFw(); };
+$('saveSettings').onclick = function () {
+  db.profile = { company: $('sCompany').value.trim(), offer: $('sOffer').value.trim(),
+    segments: $('sSegments').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+    whyChange: $('sWhyChange').value.trim(), whyNow: $('sWhyNow').value.trim(), whyUs: $('sWhyUs').value.trim() };
+  db.framework = { name: $('fwName').value.trim() || 'Qualification', items: fwDraft.filter(function (x) { return x.label.trim(); }) };
+  db.settings.chat = $('sChat').value; db.settings.size = $('sSize').value;
+  document.documentElement.style.setProperty('--fs', db.settings.size);
+  var dk = $('kDeepgram').value.trim(), ak = $('kAnthropic').value.trim();
+  lsSet(DG_KEY, dk); lsSet(AN_KEY, ak);
+  save(); toast('Settings saved');
+};
+$('exportBtn').onclick = function () {
+  var data = JSON.stringify({ app: 'call-copilot', v: 1, profile: db.profile, framework: db.framework, cards: db.cards });
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(data).then(function () { toast('Copied. Paste it somewhere safe.'); }, function () { showExport(data); });
+  else showExport(data);
+};
+function showExport(data) { $('importBox').style.display = ''; $('importBox').value = data; $('importBox').select(); toast('Select all and copy the text'); }
+$('importBtn').onclick = function () {
+  var box = $('importBox');
+  if (box.style.display === 'none' || !box.value.trim()) { box.style.display = ''; box.value = ''; box.focus(); return; }
+  try {
+    var d = JSON.parse(box.value);
+    if (d.app !== 'call-copilot' || !Array.isArray(d.cards)) throw new Error('not an export');
+    db.profile = d.profile || db.profile; db.framework = d.framework || db.framework; db.cards = d.cards;
+    save(); renderSettings(); toast('Imported ' + d.cards.length + ' cards');
+  } catch (e) { toast('That text is not a valid export'); }
+};
+function armed(btn, label, fn) {
+  if (btn.getAttribute('data-arm') !== '1') { btn.setAttribute('data-arm', '1'); var old = btn.textContent; btn.textContent = label;
+    setTimeout(function () { btn.removeAttribute('data-arm'); btn.textContent = old; }, 3000); return; }
+  btn.removeAttribute('data-arm'); fn();
+}
+$('wipeSample').onclick = function () { var b = this; armed(b, 'Tap again to remove samples', function () {
+  db.cards = db.cards.filter(function (c) { return !c.sample; });
+  if (/\(sample\)/.test(db.profile.company)) db.profile = { company: '', offer: '', segments: [], whyChange: '', whyNow: '', whyUs: '' };
+  save(); renderSettings(); b.textContent = 'Remove sample content'; toast('Sample content removed'); }); };
+$('wipeAll').onclick = function () { var b = this; armed(b, 'Tap again to erase everything', function () {
+  db = sampleData(); db.cards = []; db.profile = { company: '', offer: '', segments: [], whyChange: '', whyNow: '', whyUs: '' };
+  save(); renderSettings(); b.textContent = 'Erase everything'; toast('Everything erased (keys kept)'); }); };
 
-    // AudioContext must be created inside the tap on iOS
-    var AC = window.AudioContext || window.webkitAudioContext;
-    ctx = new AC();
-    if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
-    lockScreenOn();
+/* ---------------- HISTORY ---------------- */
+function fmtDate(t) { var d = new Date(t); return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }); }
+function renderHistory() {
+  $('histDetail').innerHTML = '';
+  $('histList').innerHTML = db.calls.length ? db.calls.map(function (c, i) {
+    return '<button class="call-item" data-i="' + i + '"><div class="t">' + esc(c.company || 'Untitled call') + '</div><div class="m">' +
+      esc(fmtDate(c.at)) + ' · ' + esc(c.duration || '0:00') + ' · ' + (c.cards || []).length + ' cards · ' + (c.lines || []).length + ' lines</div></button>';
+  }).join('') : '<div class="empty">No calls yet. They appear here when you stop listening.</div>';
+}
+$('histList').onclick = function (e) {
+  var b = e.target.closest('.call-item'); if (!b) return; var c = db.calls[+b.getAttribute('data-i')];
+  $('histDetail').innerHTML = '<div class="panel" style="display:flex;flex-direction:column;gap:10px"><h2>' + esc(c.company || 'Untitled call') + '</h2>' +
+    '<p class="hint">Cards shown: ' + esc((c.cards || []).join(', ') || 'none') + '</p>' +
+    '<div style="font-size:16px;line-height:1.5">' + (c.lines || []).map(function (l) { return '<p style="margin:0 0 6px"><span class="hint" style="display:inline">' + esc(l.t) + '</span> ' + esc(l.x) + '</p>'; }).join('') + '</div>' +
+    '<div class="row"><button class="btn ghost sm" id="histCopy">Copy transcript</button><button class="btn danger sm" id="histDel">Delete call</button></div></div>';
+  $('histCopy').onclick = function () { var txt = (c.lines || []).map(function (l) { return l.t + ' ' + l.x; }).join('\n');
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast('Copied'); }); };
+  $('histDel').onclick = function () { var btn = this; armed(btn, 'Tap again to delete', function () { db.calls.splice(db.calls.indexOf(c), 1); save(); renderHistory(); }); };
+  $('histDetail').scrollIntoView({ behavior: 'smooth' });
+};
 
-    navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true }
-    }).then(function (s) {
-      if (!running) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
-      stream = s;
-      if (ctx && ctx.state !== 'running' && ctx.resume) ctx.resume();
-      connect(key);
-    }).catch(function (err) {
-      setStatus('error', 'Mic blocked');
-      log('Microphone permission was refused: ' + (err && err.message ? err.message : err));
-      cleanup();
-    });
-  }
+/* ---------------- LIVE: header, qualification ---------------- */
+var qualState = {}, whyState = {};
+function renderLiveHeader() {
+  var c = db.current;
+  $('liveWho').innerHTML = c && c.company ? esc(c.company) + ' <small>' + esc([c.type, c.segment, c.goal].filter(Boolean).join(' · ')) + '</small>'
+    : 'Quick call <small>No prep yet: tap Prep to add context</small>';
+  renderQual();
+}
+function renderQual() {
+  $('qual').innerHTML = db.framework.items.map(function (x, i) {
+    var s = qualState[i] || 0;
+    return '<button class="q s' + s + '" data-i="' + i + '" title="' + esc(x.hint) + '"><b>' + esc(x.k) + '</b>' + esc(x.label) + '</button>';
+  }).join('');
+  var W = [['change', 'Why change'], ['now', 'Why now'], ['us', 'Why us']];
+  $('why').innerHTML = W.map(function (w) { var s = whyState[w[0]] || 0;
+    return '<button class="q s' + s + '" data-w="' + w[0] + '"><b>' + w[1] + '</b>' + (s ? (s === 2 ? 'Clearly heard' : 'Hinted at') : 'Not yet heard') + '</button>'; }).join('');
+}
+$('qual').onclick = function (e) { var b = e.target.closest('[data-i]'); if (!b) return; var i = b.getAttribute('data-i'); qualState[i] = ((qualState[i] || 0) + 1) % 3; renderQual(); };
+$('why').onclick = function (e) { var b = e.target.closest('[data-w]'); if (!b) return; var w = b.getAttribute('data-w'); whyState[w] = ((whyState[w] || 0) + 1) % 3; renderQual(); };
+$('txToggle').onclick = function () { var m = $('liveMain'); m.classList.toggle('notx'); this.textContent = m.classList.contains('notx') ? 'Show transcript' : 'Hide transcript'; };
 
-  function connect(key) {
-    setStatus('connecting', 'Connecting to Deepgram…');
-    var params = [
-      'model=nova-3', 'language=en', 'smart_format=true', 'punctuate=true',
-      'interim_results=true', 'endpointing=300',
-      'encoding=linear16', 'sample_rate=' + TARGET_RATE, 'channels=1'
-    ].join('&');
-
-    try {
-      // Browsers can't set headers on websockets, so the key goes in the subprotocol
-      ws = new WebSocket('wss://api.deepgram.com/v1/listen?' + params, ['token', key]);
-    } catch (e) {
-      setStatus('error', 'Connection failed'); log(String(e)); cleanup(); return;
-    }
-    ws.binaryType = 'arraybuffer';
-
-    ws.onopen = function () {
-      startedAt = Date.now();
-      setStatus('live', 'Listening');
-      startAudio();
-      keepAlive = setInterval(function () {
-        if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'KeepAlive' }));
-      }, 8000);
-    };
-
-    ws.onmessage = function (ev) {
-      var data;
-      try { data = JSON.parse(ev.data); } catch (e) { return; }
-      if (data.type !== 'Results' || !data.channel) return;
-      var alt = data.channel.alternatives && data.channel.alternatives[0];
-      var text = alt ? alt.transcript : '';
-      if (data.is_final) {
-        if (text) addFinal(text);
-        interim.textContent = '';
-      } else {
-        interim.textContent = text;
-        if (text) empty.style.display = 'none';
+/* ---------------- LIVE: instant battle cards ---------------- */
+var lastShown = {}, shownThisCall = [], recentText = '';
+var COOLDOWN = { quiet: 300000, normal: 150000, busy: 60000 };
+var MIN_GAP = { quiet: 45000, normal: 20000, busy: 0 };
+var lastAnyCard = 0;
+function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function matchCards(text) {
+  var low = ' ' + text.toLowerCase() + ' ';
+  var seg = db.current && db.current.segment;
+  var now = Date.now(), chat = db.settings.chat || 'normal';
+  if (now - lastAnyCard < MIN_GAP[chat]) return;
+  for (var i = 0; i < db.cards.length; i++) {
+    var c = db.cards[i];
+    if (seg && c.segs && c.segs.length && c.segs.indexOf(seg) < 0) continue;
+    if (lastShown[c.id] && now - lastShown[c.id] < COOLDOWN[chat]) continue;
+    for (var j = 0; j < c.triggers.length; j++) {
+      var t = c.triggers[j].toLowerCase().trim(); if (!t) continue;
+      if (new RegExp('(^|[^a-z0-9])' + escRe(t) + '($|[^a-z0-9])').test(low)) {
+        lastShown[c.id] = now; lastAnyCard = now; showCard(c, t); return;
       }
-      scrollDown();
-    };
-
-    ws.onerror = function () {
-      setStatus('error', 'Deepgram error');
-      log('Could not reach Deepgram. Check the key in Settings and your internet.');
-    };
-
-    ws.onclose = function (ev) {
-      if (running) {
-        setStatus('error', 'Disconnected');
-        if (ev.code === 1008 || ev.code === 4001 || ev.code === 1006) {
-          log('Deepgram closed the connection (code ' + ev.code + '). Usually a wrong or expired key.');
-        } else {
-          log('Connection closed (code ' + ev.code + ').');
-        }
-        cleanup();
-      }
-    };
-  }
-
-  function startAudio() {
-    source = ctx.createMediaStreamSource(stream);
-    // ScriptProcessor is old but works on older iPads where AudioWorklet may not
-    processor = ctx.createScriptProcessor(4096, 1, 1);
-    processor.onaudioprocess = function (e) {
-      var input = e.inputBuffer.getChannelData(0);
-      var peak = 0;
-      for (var i = 0; i < input.length; i += 16) { var a = Math.abs(input[i]); if (a > peak) peak = a; }
-      levelBar.style.width = Math.min(100, Math.round(peak * 140)) + '%';
-      if (ws && ws.readyState === 1) ws.send(toPCM16(input, ctx.sampleRate));
-    };
-    source.connect(processor);
-    processor.connect(ctx.destination); // needed on iOS to keep processing; output is silent
-  }
-
-  function stop() {
-    running = false;
-    if (ws && ws.readyState === 1) {
-      try { ws.send(JSON.stringify({ type: 'CloseStream' })); } catch (e) {}
     }
-    setStatus('', 'Stopped');
-    cleanup();
   }
-
-  function cleanup() {
-    running = false;
-    releaseScreen();
-    toggleBtn.textContent = 'Start listening';
-    toggleBtn.classList.remove('stop');
-    levelBar.style.width = '0%';
-    if (keepAlive) { clearInterval(keepAlive); keepAlive = null; }
-    if (processor) { try { processor.disconnect(); } catch (e) {} processor.onaudioprocess = null; processor = null; }
-    if (source) { try { source.disconnect(); } catch (e) {} source = null; }
-    if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
-    if (ctx) { try { ctx.close(); } catch (e) {} ctx = null; }
-    var w = ws; ws = null;
-    if (w) setTimeout(function () { try { w.close(); } catch (e) {} }, 500);
+}
+function showCard(c, heard) {
+  $('feedEmpty').style.display = 'none';
+  if (shownThisCall.indexOf(c.title) < 0) shownThisCall.push(c.title);
+  var el = document.createElement('div');
+  el.className = 'card'; el.style.setProperty('--cc', 'var(--c-' + c.cat + ')');
+  el.innerHTML = '<div class="acts"><button data-a="pin">Pin</button><button data-a="x">✕</button></div>' +
+    '<div class="ty">' + esc(catName(c.cat)) + '</div><div class="hl">' + esc(c.head || c.title) + '</div>' +
+    (c.line ? '<div class="ln">' + esc(c.line) + '</div>' : '') +
+    '<div class="more" style="display:none">' + ((c.points && c.points.length) ? '<ul>' + c.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
+    (c.proof ? '<div class="ln" style="margin-top:10px;font-size:calc(17px*var(--fs))">Proof: ' + esc(c.proof) + '</div>' : '') +
+    (c.q ? '<div class="ln" style="margin-top:8px;font-size:calc(17px*var(--fs))">Ask: ' + esc(c.q) + '</div>' : '') +
+    (c.land ? '<div class="ln" style="margin-top:8px;font-size:calc(17px*var(--fs));color:var(--bad)">Avoid: ' + esc(c.land) + '</div>' : '') + '</div>' +
+    '<div class="src">Heard "' + esc(heard) + '" · battle card: ' + esc(c.title) + ' · tap for more</div>';
+  el.onclick = function (e) {
+    var a = e.target.getAttribute && e.target.getAttribute('data-a');
+    if (a === 'x') { el.remove(); if (!$('feed').querySelector('.card')) $('feedEmpty').style.display = ''; return; }
+    if (a === 'pin') { el.classList.toggle('pinned'); e.target.textContent = el.classList.contains('pinned') ? 'Unpin' : 'Pin'; return; }
+    var m = el.querySelector('.more'); m.style.display = m.style.display === 'none' ? '' : 'none';
+  };
+  var feed = $('feed');
+  feed.insertBefore(el, feed.firstChild);
+  var cards = feed.querySelectorAll('.card'), unpinned = 0;
+  for (var i = 0; i < cards.length; i++) {
+    cards[i].classList.toggle('old', i > 0);
+    if (!cards[i].classList.contains('pinned')) { unpinned++; if (unpinned > 4) cards[i].remove(); }
   }
+  feed.scrollTop = 0;
+}
+$('simSend').onclick = function () { var t = $('simText').value.trim(); if (!t) return; addFinal(t); matchCards(t); $('simText').value = ''; };
+$('simText').onkeydown = function (e) { if (e.key === 'Enter') $('simSend').onclick(); };
 
-  if (!getKey()) log('First time? Tap Settings and paste your Deepgram key.');
+/* ---------------- LIVE: listener (from v0.2) ---------------- */
+var TARGET_RATE = 16000;
+var ws = null, ctx = null, stream = null, source = null, processor = null, keepAlive = null, wakeLock = null, tick = null;
+var running = false, startedAt = 0, lines = [];
+var finals = $('finals'), interim = $('interim'), levelBar = $('level'), toggleBtn = $('toggle'), box = $('txWrap');
+function log(m) { $('liveLog').textContent = m || ''; }
+function stamp() { if (!startedAt) return '0:00'; var s = Math.floor((Date.now() - startedAt) / 1000), m = Math.floor(s / 60); s %= 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+function addFinal(text) {
+  var p = document.createElement('p'), t = document.createElement('span');
+  t.className = 'tm'; t.textContent = stamp(); p.appendChild(t); p.appendChild(document.createTextNode(text)); finals.appendChild(p);
+  lines.push({ t: stamp(), x: text }); box.scrollTop = box.scrollHeight;
+}
+function toPCM16(input, inRate) {
+  var ratio = inRate / TARGET_RATE, outLen = Math.floor(input.length / ratio), out = new Int16Array(outLen), pos = 0;
+  for (var i = 0; i < outLen; i++) {
+    var next = Math.floor((i + 1) * ratio), sum = 0, count = 0;
+    for (var j = pos; j < next && j < input.length; j++) { sum += input[j]; count++; }
+    var v = count ? sum / count : 0; v = Math.max(-1, Math.min(1, v));
+    out[i] = v < 0 ? v * 0x8000 : v * 0x7FFF; pos = next;
+  }
+  return out.buffer;
+}
+function lockScreenOn() { if ('wakeLock' in navigator) navigator.wakeLock.request('screen').then(function (l) { wakeLock = l; }, function () {}); }
+function releaseScreen() { if (wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; } }
+document.addEventListener('visibilitychange', function () {
+  if (!running) return;
+  if (document.visibilityState === 'visible') { lockScreenOn(); if (ctx && ctx.state !== 'running' && ctx.resume) ctx.resume(); }
+  else log('Keep this page on screen: the iPad pauses the mic when you switch apps or lock the screen.');
+});
+toggleBtn.onclick = function () { running ? stop() : start(); };
+function setBtn(on) { toggleBtn.textContent = on ? 'Stop' : 'Start listening'; toggleBtn.className = 'btn ' + (on ? 'stop' : 'go'); $('navDot').classList.toggle('on', on); }
+function start() {
+  var key = lsGet(DG_KEY);
+  if (!key) { log('Add your Deepgram key in Settings first.'); show('settings'); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { log('This page needs https:// for the mic to work.'); return; }
+  running = true; setBtn(true); log('Starting mic…');
+  finals.innerHTML = ''; interim.textContent = ''; lines = []; shownThisCall = []; lastShown = {}; lastAnyCard = 0; qualState = {}; whyState = {}; renderQual();
+  Array.prototype.forEach.call($('feed').querySelectorAll('.card'), function (c) { c.remove(); }); $('feedEmpty').style.display = '';
+  var AC = window.AudioContext || window.webkitAudioContext; ctx = new AC();
+  if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+  lockScreenOn();
+  navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } }).then(function (s) {
+    if (!running) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+    stream = s; if (ctx && ctx.state !== 'running' && ctx.resume) ctx.resume(); connect(key);
+  }).catch(function (err) { log('Microphone permission was refused: ' + (err && err.message ? err.message : err)); cleanup(); });
+}
+function connect(key) {
+  log('Connecting…');
+  var params = ['model=nova-3', 'language=en', 'smart_format=true', 'punctuate=true', 'interim_results=true', 'endpointing=300',
+    'encoding=linear16', 'sample_rate=' + TARGET_RATE, 'channels=1'].join('&');
+  try { ws = new WebSocket('wss://api.deepgram.com/v1/listen?' + params, ['token', key]); }
+  catch (e) { log(String(e)); cleanup(); return; }
+  ws.binaryType = 'arraybuffer';
+  ws.onopen = function () {
+    startedAt = Date.now(); log('Listening');
+    tick = setInterval(function () { $('timer').textContent = stamp(); }, 1000);
+    startAudio();
+    keepAlive = setInterval(function () { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'KeepAlive' })); }, 8000);
+  };
+  ws.onmessage = function (ev) {
+    var d; try { d = JSON.parse(ev.data); } catch (e) { return; }
+    if (d.type !== 'Results' || !d.channel) return;
+    var alt = d.channel.alternatives && d.channel.alternatives[0], text = alt ? alt.transcript : '';
+    if (d.is_final) { if (text) { addFinal(text); matchCards(text); } interim.textContent = ''; }
+    else { interim.textContent = text; if (text) matchCards(text); }
+    box.scrollTop = box.scrollHeight;
+  };
+  ws.onerror = function () { log('Could not reach Deepgram. Check the key in Settings and your internet.'); };
+  ws.onclose = function (ev) {
+    if (running) { log(ev.code === 1008 || ev.code === 4001 || ev.code === 1006 ? 'Deepgram closed the connection (code ' + ev.code + '). Usually a wrong or expired key.' : 'Connection closed (code ' + ev.code + ').'); cleanup(); }
+  };
+}
+function startAudio() {
+  source = ctx.createMediaStreamSource(stream);
+  processor = ctx.createScriptProcessor(4096, 1, 1);
+  processor.onaudioprocess = function (e) {
+    var input = e.inputBuffer.getChannelData(0), peak = 0;
+    for (var i = 0; i < input.length; i += 16) { var a = Math.abs(input[i]); if (a > peak) peak = a; }
+    levelBar.style.width = Math.min(100, Math.round(peak * 140)) + '%';
+    if (ws && ws.readyState === 1) ws.send(toPCM16(input, ctx.sampleRate));
+  };
+  source.connect(processor); processor.connect(ctx.destination);
+}
+function stop() {
+  running = false;
+  if (ws && ws.readyState === 1) { try { ws.send(JSON.stringify({ type: 'CloseStream' })); } catch (e) {} }
+  if (lines.length) {
+    db.calls.unshift({ at: startedAt || Date.now(), company: db.current && db.current.company, duration: stamp(), lines: lines.slice(), cards: shownThisCall.slice(), prep: db.current });
+    db.calls = db.calls.slice(0, 50); save(); log('Call saved to History.');
+  } else log('Stopped.');
+  cleanup();
+}
+function cleanup() {
+  running = false; setBtn(false); releaseScreen(); levelBar.style.width = '0%';
+  if (tick) { clearInterval(tick); tick = null; }
+  if (keepAlive) { clearInterval(keepAlive); keepAlive = null; }
+  if (processor) { try { processor.disconnect(); } catch (e) {} processor.onaudioprocess = null; processor = null; }
+  if (source) { try { source.disconnect(); } catch (e) {} source = null; }
+  if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+  if (ctx) { try { ctx.close(); } catch (e) {} ctx = null; }
+  var w = ws; ws = null; if (w) setTimeout(function () { try { w.close(); } catch (e) {} }, 800);
+  startedAt = 0;
+}
+
+show(lsGet('callCopilot.view') || 'prep');
 })();
 </script>
 </body>
