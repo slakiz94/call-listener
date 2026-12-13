@@ -2,7 +2,7 @@
  "app": "call-copilot",
  "v": 1,
  "pack": "gbg",
- "packVersion": 1,
+ "packVersion": 2,
  "profile": {
   "company": "GBG (GB Group plc)",
   "offer": "Identity verification, KYC/AML, KYB and fraud prevention. GBG Go verifies people (data, documents, biometrics, screening, device and fraud checks in one platform and API); GBG Detected verifies businesses (registry data, UBOs, screening, monitoring); GBG Investigate links people, businesses and property for UK investigators; address verification captures addresses in about 249 countries.",
@@ -679,7 +679,7 @@
     "more expensive than"
    ],
    "head": "Too expensive: compared with what?",
-   "line": "Ask: \"Compared with what: what you pay per check today, or what the problem is costing you?\"",
+   "line": "Ask: \"What are you comparing us against, your cost per check today or what the problem is costing you?\"",
    "points": [
     "Don't defend or discount yet: find out what they are comparing against",
     "Price the problem: manual review hours, fraud losses, customers who drop out",
