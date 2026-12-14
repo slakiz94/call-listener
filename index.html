@@ -293,6 +293,27 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 .card.brief.wide .b-left{flex:1}
 .card.brief.wide .b-cols{flex:1.7}
 @media(max-width:620px){.b-cols{grid-template-columns:minmax(0,1fr)}}
+/* v2 cards: key facts and "mention" lines lead; questions are optional and quiet */
+.k-head{font-family:var(--disp);font-size:calc(27px*var(--fs)*var(--cfs));font-weight:700;letter-spacing:-.03em;line-height:1.12;color:#fff;flex:none;text-wrap:pretty}
+.k-cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:calc(14px*var(--cfs));flex:none}
+.k-cols.one{grid-template-columns:minmax(0,1fr)}
+.k-facts .lbl{color:var(--cc)}
+.k-facts ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(8px*var(--cfs))}
+.k-facts li{position:relative;padding-left:1.05em;font-size:calc(18px*var(--fs)*var(--cfs));line-height:1.32;color:var(--text);font-weight:500}
+.k-facts li::before{content:"";position:absolute;left:0;top:.5em;width:.42em;height:.42em;border-radius:2px;background:var(--cc)}
+.k-facts .num{color:var(--cc);font-weight:750;font-variant-numeric:tabular-nums}
+.k-say{display:flex;flex-direction:column;gap:calc(8px*var(--cfs))}
+.k-say .lbl{color:var(--text2)}
+.k-say p{margin:0;background:var(--s2);border-left:3px solid var(--cc);border-radius:4px 12px 12px 4px;padding:calc(9px*var(--cfs)) calc(13px*var(--cfs));font-size:calc(16px*var(--fs)*var(--cfs));line-height:1.4;color:#fff}
+.k-ask .lbl{color:var(--dim)}
+.k-ask div{color:var(--text2);margin-bottom:3px}
+.k-ask i{font-style:normal;font-size:.78em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-right:6px}
+.c-proof ul{margin:0;padding-left:1em}.c-proof li::marker{color:var(--good)}.c-proof .num{color:var(--good);font-weight:700}
+@media(max-width:620px){.k-cols{grid-template-columns:minmax(0,1fr)}}
+/* transcript speaker labels */
+.spk{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 7px;border-radius:6px;margin-right:7px;background:var(--s3);color:var(--text2);vertical-align:1px;cursor:pointer}
+.spk.me{background:color-mix(in srgb,var(--volt) 22%,transparent);color:var(--volt)}
+.spk.them{background:rgba(157,140,255,.16);color:var(--violet)}
 #people{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none}
 #people .pl{font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-right:4px}
 .pb{--pc:var(--muted);display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 13px 6px 9px;font-size:13px;font-weight:600;color:var(--text);
@@ -426,7 +447,7 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.12.1</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
+    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.13 draft</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button><button class="btn voice" id="vStart"><span class="mini-orb"></span>Talk it through</button></div>
   </div>
   <div class="panel starter" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -532,6 +553,12 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
   </div>
 
   <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+    <div class="ph"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h6"/></svg></span><h2>Company knowledge</h2></div>
+    <p class="hint">What the assistant should know about your company that the battle cards don't say: the product map, what you do NOT do, proof points, key dates. It uses this to understand the conversation, never to pitch.</p>
+    <textarea id="sKnow" style="min-height:240px;font-size:15px"></textarea>
+  </div>
+
+  <div class="panel" style="display:flex;flex-direction:column;gap:12px">
     <div class="ph"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h2>Qualification framework</h2></div>
     <p class="hint">The tiles across the top of the Live screen. MEDDICC by default; rename, add or remove to match how you sell.</p>
     <label class="f" style="max-width:340px">Framework name<input type="text" id="fwName"></label>
@@ -557,6 +584,11 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
         <select id="sChat"><option value="quiet">Quiet: only the most important cards</option><option value="normal">Normal</option><option value="busy">Busy: show everything</option></select></label>
       <label class="f">Text size
         <select id="sSize"><option value="0.9">Smaller</option><option value="1">Standard</option><option value="1.15">Larger</option><option value="1.3">Largest</option></select></label>
+    </div>
+    <div class="grid2">
+      <label class="f">Your first name (so the transcript can tell your voice from theirs)<input type="text" id="sMyName" placeholder="e.g. Tom"></label>
+      <label class="f">Battle cards pop on
+        <select id="sBuyerOnly"><option value="1">The buyer's words (recommended)</option><option value="0">Anyone's words</option></select></label>
     </div>
   </div>
 
@@ -600,23 +632,26 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
       <label class="f">Probably not interested in (one per line)<textarea id="eNotInto"></textarea></label>
     </div>
     <label class="f">Pitch it at (level of detail)<input type="text" id="eLevel" placeholder="e.g. Very high level: outcomes, peers and one or two numbers"></label>
-    <div class="sec">Talk track (for other cards)</div>
-    <label class="f">What to say or ask (one line)<input type="text" id="eLine" placeholder="The single most useful thing to say at that moment"></label>
-    <label class="f">Key points (one per line, up to three)<textarea id="ePoints"></textarea></label>
-    <label class="f">Proof points and stats<textarea id="eProof" placeholder="Customer results, numbers, case studies"></textarea></label>
+    <div class="sec">Card content (for other cards)</div>
+    <label class="f">Key facts (one per line, 3 to 5; lead with the number)<textarea id="eFacts" placeholder="e.g. 8,500+ ID document types from 195 countries"></textarea></label>
+    <label class="f">Mention lines (one per line, 2 or 3 things you could say out loud)<textarea id="eSay" placeholder="e.g. Most of our banks start with data-only checks, so documents only appear for the few who fail."></textarea></label>
+    <label class="f">Proof (one per line: customer and result)<textarea id="eProof" placeholder="e.g. Revolut: KYC time cut 97%"></textarea></label>
+    <label class="f">Optional questions (one per line, start with the type, e.g. "Impact: ...")<textarea id="eAsks" placeholder="Impact: What happens today when a good fake gets through?"></textarea></label>
     <div class="grid2">
-      <label class="f">Killer question<input type="text" id="eQ"></label>
+      <label class="f">Careful (what not to say)<input type="text" id="eLand"></label>
       <label class="f">Which why does this card serve?<select id="eWhy"><option value="">Not set</option><option value="change">Why change</option><option value="now">Why now</option><option value="us">Why us</option></select></label>
     </div>
-    <p class="hint" style="margin-top:4px">Follow-up questions: one of each, to climb the ladder. No Background questions here.</p>
+    <label class="f">If they say they want to AVOID this, show this card instead (exact title, optional)<input type="text" id="eAlt" placeholder="e.g. Low-friction, data-first onboarding"></label>
+    <details class="f"><summary class="hint" style="cursor:pointer">Older question-led fields (kept for old cards)</summary>
+    <label class="f">What to say or ask (one line)<input type="text" id="eLine"></label>
+    <label class="f">Key points (one per line, up to three)<textarea id="ePoints"></textarea></label>
+    <label class="f">Killer question<input type="text" id="eQ"></label>
     <div class="grid2">
       <label class="f">Motivation question<input type="text" id="eFuM"></label>
       <label class="f">Impact question<input type="text" id="eFuI"></label>
     </div>
-    <div class="grid2">
-      <label class="f">Value question<input type="text" id="eFuV"></label>
-      <label class="f">Landmines (what not to say)<input type="text" id="eLand"></label>
-    </div>
+    <label class="f">Value question<input type="text" id="eFuV"></label>
+    </details>
     <div class="f" style="display:flex;flex-direction:column;gap:6px"><span class="hint" style="font-size:14px">Segments (none selected = all)</span><div class="chips" id="eSegs"></div></div>
     <div class="row" style="justify-content:space-between">
       <button class="btn danger" id="edDelete">Delete card</button>
@@ -688,7 +723,7 @@ var OLD_INSTR_V04 = [
   'STYLE',
   'Write lines I could say out loud naturally, in British English. One question at a time, short and open.'
 ].join('\n');
-var DEFAULT_INSTR = "HOW I SELL\nI run question-led discovery. My job on a call is to help the buyer discover, in their own words, why they should change, why now, and why us, in that order. I lose far more deals to \"no decision\" than to competitors, so why change and why now matter more than why us.\n\nTHE THREE WHYS\n- Why change: what is wrong or at risk with how they work today, what it costs, and who feels it. Established only when the BUYER has named a specific problem and its cost.\n- Why now: a dated event or deadline that forces a decision, or a cost that grows every week. Strong examples: a regulatory deadline they must meet; their current provider being switched off weeks before they need to onboard customers somewhere new. Types to listen for: deadline, event, compounding cost, new person or priority. If no why now has come up by the middle of the call, prompt me to find one.\n- Why us: their decision criteria, and which of our strengths meet needs they have already stated. Never suggest a why-us point before the buyer has stated a need it answers.\n\nQUESTION TYPES (label every suggested question with exactly one)\n- Background: facts about their situation (volumes, process, tools, people). Use sparingly. Never suggest one that a quick look at their website or the call prep notes would answer.\n- Motivation: why this matters to them and the business: the problem, the goal, what is driving it, their personal stake.\n- Impact: the cost and consequences of the problem, who it hurts, and what happens if nothing changes. Push for a number, a risk or a name.\n- Need: what must be true for them, and by when.\n- Value: what solving it is worth to the business and to them personally, in their words.\n\nCHOOSING THE NEXT QUESTION\nMove the buyer one step up the ladder: Background, Motivation, Impact, Need, Value. Base the next question on what the buyer just said:\n- They gave a plain fact: suggest Motivation.\n- They hinted at a problem (\"it's quite manual\", \"we've had some findings\"): suggest Motivation to open it up, then Impact.\n- They named a problem: suggest Impact.\n- They gave a cost or consequence: suggest Need (what has to change, and by when).\n- They gave a date or deadline: suggest Impact of missing it, then Value.\n- They stated a requirement: suggest Value.\n- They described the benefit themselves: suggest linking one of our strengths to it, then a confirming Value question.\nWhen one problem reaches Value, go back to Motivation to open the next problem. Aim for three or four problems in a call.\nIf I have asked two Background questions in a row, the next suggestion must be Motivation or Impact.\nIf I start pitching before the buyer has said what the problem costs, show a risk card telling me to ask an Impact question first.\n\nOBJECTIONS\nTreat an objection as a sign that a why is missing. Never suggest arguing, discounting or a long answer. Suggest: pause, acknowledge in a few words, then ONE question:\n- Price (\"you're too expensive\"): a Value or Impact question that compares the price with the cost of the problem.\n- Incumbent (\"we already have a provider\") or build (\"we built it ourselves\"): a Motivation question about what they would change, or an Impact question about the cost of keeping it.\n- Timing (\"not a priority\"): an Impact question about what happens if nothing changes before their deadline.\n- Risk (privacy, friction, integration): a Need question about what they would need to see.\n- Indecision (\"let me think about it\"): a Need question about the one thing they need to be sure of; then offer a clear recommendation and a small, low-risk next step.\nIf a battle card covers the objection, build on its question rather than repeating it.\n\nWHAT GOOD LOOKS LIKE\n- One question at a time. Open, not yes/no. Short enough to say in one breath.\n- Reuse the buyer's own words.\n- Product facts and proof only after the buyer has stated a need they answer.\n- Count \"doing nothing\" and \"building it ourselves\" as competitors.\n- Near the end of the call, suggest a next step that has a date and names who else should be involved.\n\nSTYLE\nWrite lines I could say out loud naturally, in British English. Warm, plain and confident. No jargon the buyer has not used first.";
+var DEFAULT_INSTR = "HOW I SELL\nI run question-led discovery. My job on a call is to help the buyer discover, in their own words, why they should change, why now, and why us, in that order. I lose far more deals to \"no decision\" than to competitors, so why change and why now matter more than why us.\n\nTHE THREE WHYS\n- Why change: what is wrong or at risk with how they work today, what it costs, and who feels it. Established only when the BUYER has named a specific problem and its cost.\n- Why now: a dated event or deadline that forces a decision, or a cost that grows every week. Strong examples: a regulatory deadline they must meet; their current provider being switched off weeks before they need to onboard customers somewhere new. Types to listen for: deadline, event, compounding cost, new person or priority. If no why now has come up by the middle of the call, prompt me to find one.\n- Why us: their decision criteria, and which of our strengths meet needs they have already stated. Never suggest a why-us point before the buyer has stated a need it answers.\n\nQUESTION TYPES (label every suggested question with exactly one)\n- Background: facts about their situation (volumes, process, tools, people). Use sparingly. Never suggest one that a quick look at their website or the call prep notes would answer.\n- Motivation: why this matters to them and the business: the problem, the goal, what is driving it, their personal stake.\n- Impact: the cost and consequences of the problem, who it hurts, and what happens if nothing changes. Push for a number, a risk or a name.\n- Need: what must be true for them, and by when.\n- Value: what solving it is worth to the business and to them personally, in their words.\n\nCHOOSING THE NEXT QUESTION\nMove the buyer one step up the ladder: Background, Motivation, Impact, Need, Value. Base the next question on what the buyer just said:\n- They gave a plain fact: suggest Motivation.\n- They hinted at a problem (\"it's quite manual\", \"we've had some findings\"): suggest Motivation to open it up, then Impact.\n- They named a problem: suggest Impact.\n- They gave a cost or consequence: suggest Need (what has to change, and by when).\n- They gave a date or deadline: suggest Impact of missing it, then Value.\n- They stated a requirement: suggest Value.\n- They described the benefit themselves: suggest linking one of our strengths to it, then a confirming Value question.\nWhen one problem reaches Value, go back to Motivation to open the next problem. Aim for three or four problems in a call.\nIf I have asked two Background questions in a row, the next suggestion must be Motivation or Impact.\nIf I start pitching before the buyer has said what the problem costs, show a risk card telling me to ask an Impact question first.\n\nOBJECTIONS\nTreat an objection as a sign that a why is missing. Never suggest arguing, discounting or a long answer. Suggest: pause, acknowledge in a few words, then ONE question:\n- Price (\"you're too expensive\"): a Value or Impact question that compares the price with the cost of the problem.\n- Incumbent (\"we already have a provider\") or build (\"we built it ourselves\"): a Motivation question about what they would change, or an Impact question about the cost of keeping it.\n- Timing (\"not a priority\"): an Impact question about what happens if nothing changes before their deadline.\n- Risk (privacy, friction, integration): a Need question about what they would need to see.\n- Indecision (\"let me think about it\"): a Need question about the one thing they need to be sure of; then offer a clear recommendation and a small, low-risk next step.\nBattle cards give me the facts to reframe with; your job is the one question that fits what this buyer actually said.\n\nWHAT GOOD LOOKS LIKE\n- One question at a time. Open, not yes/no. Short enough to say in one breath.\n- Reuse the buyer's own words.\n- Product facts and proof only after the buyer has stated a need they answer.\n- Respect the buyer's stance: if they want to avoid something, explore why and what it would cost, never pitch it.\n- Count \"doing nothing\" and \"building it ourselves\" as competitors.\n- Near the end of the call, suggest a next step that has a date and names who else should be involved.\n\nSTYLE\nWrite lines I could say out loud naturally, in British English. Warm, plain and confident. No jargon the buyer has not used first.";
 
 function sampleData() {
   return {
@@ -913,6 +948,8 @@ function openEditor(id) {
   $('eHead').value = c.head; $('eLine').value = c.line; $('eCovers').value = c.covers || ''; $('eInto').value = (c.into || []).join('\n'); $('eNotInto').value = (c.notinto || []).join('\n'); $('eLevel').value = c.level || ''; $('ePoints').value = (c.points || []).join('\n');
   $('eProof').value = c.proof || ''; $('eQ').value = c.q || ''; $('eLand').value = c.land || '';
   var fu = c.fu || {}; $('eFuM').value = fu.m || ''; $('eFuI').value = fu.i || ''; $('eFuV').value = fu.v || ''; $('eWhy').value = c.why || '';
+  $('eFacts').value = (c.facts || []).join('\n'); $('eSay').value = (c.say || []).join('\n'); $('eAlt').value = c.alt || '';
+  $('eAsks').value = (c.asks || []).map(function (a) { return (a.t ? a.t + ': ' : '') + a.q; }).join('\n');
   edSegs = (c.segs || []).slice(); renderEdSegs();
   $('edDelete').style.visibility = editing ? 'visible' : 'hidden';
   $('sheetBg').classList.add('open');
@@ -926,6 +963,7 @@ $('eSegs').onclick = function (e) { var b = e.target.closest('button'); if (!b) 
 function closeEditor() { $('sheetBg').classList.remove('open'); }
 $('edClose').onclick = closeEditor; $('edCancel').onclick = closeEditor;
 $('sheetBg').onclick = function (e) { if (e.target === this) closeEditor(); };
+function lines(v) { return String(v || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); }
 $('edSave').onclick = function () {
   var title = $('eTitle').value.trim(); if (!title) { toast('Give the card a title'); return; }
   var card = { id: editing || uid(), cat: $('eCat').value, title: title,
@@ -935,7 +973,9 @@ $('edSave').onclick = function () {
     points: $('ePoints').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 3),
     proof: $('eProof').value.trim(), q: $('eQ').value.trim(), land: $('eLand').value.trim(), segs: edSegs.slice(),
     fu: { m: $('eFuM').value.trim(), i: $('eFuI').value.trim(), v: $('eFuV').value.trim() }, why: $('eWhy').value,
-    covers: $('eCovers').value.trim(), into: $('eInto').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean), notinto: $('eNotInto').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean), level: $('eLevel').value.trim() };
+    covers: $('eCovers').value.trim(), into: $('eInto').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean), notinto: $('eNotInto').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean), level: $('eLevel').value.trim(),
+    facts: lines($('eFacts').value), say: lines($('eSay').value), alt: $('eAlt').value.trim(),
+    asks: lines($('eAsks').value).map(function (l) { var m = l.match(/^(Background|Motivation|Impact|Need|Value)\s*[:\-–]\s*(.+)$/i); return m ? { t: m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase(), q: m[2] } : { t: '', q: l }; }) };
   var replaced = false;
   db.cards = db.cards.map(function (c) { if (c.id === card.id) { replaced = true; return card; } return c; });
   if (!replaced) db.cards.unshift(card);
@@ -961,7 +1001,8 @@ function renderSettings() {
   fwDraft = db.framework.items.map(function (x) { return { k: x.k, label: x.label, hint: x.hint }; });
   renderFw();
   $('kDeepgram').value = lsGet(DG_KEY) || ''; $('kAnthropic').value = lsGet(AN_KEY) || '';
-  $('sInstr').value = db.instructions || '';
+  $('sInstr').value = db.instructions || ''; $('sKnow').value = db.knowledge || '';
+  $('sMyName').value = db.settings.myName || ''; $('sBuyerOnly').value = db.settings.buyerOnly === false ? '0' : '1';
   $('sChat').value = db.settings.chat || 'normal'; $('sSize').value = db.settings.size || '1';
   $('importBox').style.display = 'none';
 }
@@ -984,6 +1025,8 @@ $('saveSettings').onclick = function () {
   db.framework = { name: $('fwName').value.trim() || 'Qualification', items: fwDraft.filter(function (x) { return x.label.trim(); }) };
   if ($('sInstr').value !== db.instructions) db.customised = true;
   db.instructions = $('sInstr').value;
+  if ($('sKnow').value !== (db.knowledge || '')) db.customised = true;
+  db.knowledge = $('sKnow').value; db.settings.myName = $('sMyName').value.trim(); db.settings.buyerOnly = $('sBuyerOnly').value !== '0';
   db.keyterms = $('sKeyterms').value.split(/[,\n]/).map(function (s) { return s.trim(); }).filter(Boolean);
   db.settings.chat = $('sChat').value; db.settings.size = $('sSize').value;
   document.documentElement.style.setProperty('--fs', db.settings.size);
@@ -992,7 +1035,7 @@ $('saveSettings').onclick = function () {
   save(); if (!running && !ai.inFlight) aiIdle(); toast('Settings saved');
 };
 $('exportBtn').onclick = function () {
-  var data = JSON.stringify({ app: 'call-copilot', v: 1, profile: db.profile, framework: db.framework, cards: db.cards, instructions: db.instructions, keyterms: db.keyterms || [] });
+  var data = JSON.stringify({ app: 'call-copilot', v: 1, profile: db.profile, framework: db.framework, cards: db.cards, instructions: db.instructions, keyterms: db.keyterms || [], knowledge: db.knowledge || '' });
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(data).then(function () { toast('Copied. Paste it somewhere safe.'); }, function () { showExport(data); });
   else showExport(data);
 };
@@ -1004,9 +1047,11 @@ function cleanCard(c, i) {
   var fu = c.fu && typeof c.fu === 'object' ? c.fu : {};
   var known = CATS.some(function (k) { return k.id === c.cat; });
   return { id: str(c.id) || ('c' + Date.now().toString(36) + i), cat: known ? c.cat : 'usecase', title: str(c.title), triggers: arr(c.triggers), sounds: arr(c.sounds),
-    head: str(c.head), line: str(c.line), points: arr(c.points).slice(0, 3), proof: str(c.proof), q: str(c.q), land: str(c.land), segs: arr(c.segs),
+    head: str(c.head), line: str(c.line), points: arr(c.points).slice(0, 3), proof: Array.isArray(c.proof) ? arr(c.proof).join('\n') : str(c.proof), q: str(c.q), land: str(c.land), segs: arr(c.segs),
     fu: { m: str(fu.m), i: str(fu.i), v: str(fu.v) }, why: ['change', 'now', 'us'].indexOf(c.why) >= 0 ? c.why : '',
-    covers: str(c.covers), into: arr(c.into).slice(0, 6), notinto: arr(c.notinto).slice(0, 5), level: str(c.level) };
+    covers: str(c.covers), into: arr(c.into).slice(0, 6), notinto: arr(c.notinto).slice(0, 5), level: str(c.level),
+    facts: arr(c.facts).slice(0, 6), say: arr(c.say).slice(0, 4), alt: str(c.alt),
+    asks: (Array.isArray(c.asks) ? c.asks : []).map(function (a) { return a && typeof a === 'object' ? { t: str(a.t), q: str(a.q) } : { t: '', q: str(a) }; }).filter(function (a) { return a.q.trim(); }).slice(0, 3) };
 }
 function importData(text, msg) {
   var d;
@@ -1019,6 +1064,7 @@ function importData(text, msg) {
   if (d.framework && Array.isArray(d.framework.items) && d.framework.items.length) db.framework = { name: d.framework.name || 'Framework', items: d.framework.items };
   db.cards = cards;
   if (typeof d.instructions === 'string' && d.instructions.trim()) db.instructions = d.instructions;
+  if (typeof d.knowledge === 'string') db.knowledge = d.knowledge;
   if (Array.isArray(d.keyterms)) db.keyterms = d.keyterms.map(String).map(function (x) { return x.trim(); }).filter(Boolean);
   db.pack = typeof d.pack === 'string' ? d.pack : ''; db.packVersion = +d.packVersion || 0; db.customised = false;
   if (db.current) db.current.segment = '';
@@ -1082,7 +1128,7 @@ $('histList').onclick = function (e) {
   $('histDetail').innerHTML = '<div class="panel hist-detail"><div class="ph"><h2>' + esc(c.company || 'Untitled call') + '</h2><span class="hint" style="margin-left:auto">' + esc(fmtDate(c.at)) + ' · ' + esc(c.duration || '0:00') + '</span></div>' +
     (c.summary ? '<p class="sum">' + esc(c.summary) + '</p>' : '') +
     ((c.cards || []).length ? '<div class="chips">' + c.cards.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
-    '<div class="tx">' + (c.lines || []).map(function (l) { return '<p><span class="tm">' + esc(l.t) + '</span>' + esc(l.x) + '</p>'; }).join('') + '</div>' +
+    '<div class="tx">' + (c.lines || []).map(function (l) { return '<p><span class="tm">' + esc(l.t) + '</span>' + (l.who ? '<span class="spk">' + esc(l.who) + '</span>' : '') + esc(l.x) + '</p>'; }).join('') + '</div>' +
     '<div class="row"><button class="btn ghost sm" id="histCopy">Copy transcript</button><button class="btn danger sm" id="histDel">Delete call</button></div></div>';
   $('histCopy').onclick = function () { var txt = (c.lines || []).map(function (l) { return l.t + ' ' + l.x; }).join('\n');
     if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast('Copied'); }); };
@@ -1129,22 +1175,44 @@ function cardInScope(c) {
   var seg = db.current && db.current.segment;
   return !(seg && c.segs && c.segs.length && c.segs.indexOf(seg) < 0);
 }
-function matchCards(text, test) {
+/* Stance guard: "we want to AVOID a documents and biometrics journey" must not pop the pitch for documents.
+   If avoidance language sits next to the trigger, show the card's "instead" card (alt), or nothing. */
+var AVOID_BEFORE = /\b(avoid|avoiding|without|rather not|instead of|rather than|get rid of|move away from|away from|steer clear of|don't want|do not want|dont want|wouldn't want|not keen on|don't like|no more|cut out|ditch|skip the|not interested in)\b/;
+var AVOID_AFTER = /^[^.?!;]{0,40}\b(avoid|rather not|not keen|don't want|do not want|isn't for us|not for us|no thanks|is a no|we'd skip|put people off|puts people off|too much friction)\b/;
+function avoided(low, idx, len, trig) {
+  if (AVOID_BEFORE.test(trig) || /\b(no|without|avoid)\b/.test(trig)) return false;   // the trigger already expresses the stance
+  var before = low.slice(Math.max(0, idx - 80), idx).split(/[.?!;]/).pop().trim().split(/\s+/).slice(-7).join(' ');
+  return AVOID_BEFORE.test(before) || AVOID_AFTER.test(low.slice(idx + len));
+}
+var FAST_CATS = ['objection', 'competitor', 'trigger'];   // these may pop mid-sentence; the rest wait for the full sentence
+function matchCards(text, test, o) {
+  o = o || {};
   var low = ' ' + text.toLowerCase().replace(/[‘’]/g, "'") + ' ';
   var now = Date.now(), chat = db.settings.chat || 'normal';
   var gapBlocked = !test && now - lastAnyCard < MIN_GAP[chat] / timeScale;
+  var ln = o.line != null ? lines[o.line] : null, lab = ln ? lineLabel(ln) : null, sellerSpoke = lab && lab.side === 'seller';
   for (var i = 0; i < db.cards.length; i++) {
     var c = db.cards[i];
-    if (!cardInScope(c) || isBrief(c) || (c.cat === 'vertical' && db.current && db.current.segment) || (gapBlocked && ['objection', 'competitor', 'trigger'].indexOf(c.cat) < 0)) continue;
+    if (!cardInScope(c) || isBrief(c) || (c.cat === 'vertical' && db.current && db.current.segment) || (gapBlocked && FAST_CATS.indexOf(c.cat) < 0)) continue;
+    if (o.final === false && FAST_CATS.indexOf(c.cat) < 0) continue;
+    if (sellerSpoke && db.settings.buyerOnly !== false && FAST_CATS.indexOf(c.cat) < 0) continue;   // the seller naming a product isn't news
     if (!test && lastShown[c.id] && now - lastShown[c.id] < COOLDOWN[chat] / timeScale) continue;
     var trs = c.sounds && c.sounds.length ? c.triggers.concat(c.sounds) : c.triggers;
     for (var j = 0; j < trs.length; j++) {
       var t = String(trs[j]).toLowerCase().trim(); if (!t || t === '*') continue;
-      if (trigRe(t).test(low)) { popCard(c, 'heard "' + t.replace(/\*$/, '') + '"' + (j >= c.triggers.length ? ' (sounds like)' : '')); return c; }
+      var m = trigRe(t).exec(low); if (!m) continue;
+      var heard = t.replace(/\*$/, '');
+      if (avoided(low, m.index, m[0].length, t)) {
+        var alt = c.alt ? findCard(c.alt) : null;
+        if (alt && !(lastShown[alt.id] && now - lastShown[alt.id] < COOLDOWN[chat] / timeScale) && cardInScope(alt)) { popCard(alt, 'heard "' + heard + '" (they want to avoid it)'); return alt; }
+        break;   // stance is against this card: try the next card
+      }
+      popCard(c, 'heard "' + heard + '"' + (j >= c.triggers.length ? ' (sounds like)' : '')); return c;
     }
   }
   return null;
 }
+function plainLines() { return lines.map(function (l) { var lab = lineLabel(l); return { t: l.t, x: l.x, who: lab ? lab.t : '' }; }); }
 function popCard(c, how) {
   var now = Date.now();
   lastShown[c.id] = now; lastAnyCard = now;
@@ -1177,12 +1245,39 @@ function briefHTML(c, how, tags) {
       (c.notinto && c.notinto.length ? '<div class="b-out"><span class="lbl">Probably not interested in</span>' + li(c.notinto) + '</div>' : '') +
     '</div></div>';
 }
+/* v2 cards lead with facts and "mention" lines. Labels depend on the card category. */
+var V2_LBL = {
+  product: ['Key facts', 'Mention'], pain: ['What we know', 'Mention'], trigger: ['Key dates and facts', 'Mention'],
+  objection: ['Reframe with', 'Say first'], competitor: ['Know them', 'Where we win'], vertical: ['Landscape', 'Mention'],
+  term: ['Why it matters', 'Mention'], usecase: ['Key facts', 'Mention'], risk: ['Key facts', 'Mention']
+};
+function isV2(c) { return !!((c.facts && c.facts.length) || (c.say && c.say.length)); }
+function hiNum(s) {   // make numbers pop in the eyeline: 97%, £300k, 8,500+, 40m+, 70 min
+  var re = /(£|\$|€)?\d+([.,]\d+)*(\s?(%|(minutes|min|hours|days|weeks|countries|bn|k|m|x)\b))?\+?/g, out = '', last = 0, m; s = String(s || '');
+  while ((m = re.exec(s))) { out += esc(s.slice(last, m.index)) + '<span class="num">' + esc(m[0]) + '</span>'; last = m.index + m[0].length; }
+  return out + esc(s.slice(last));
+}
+function proofList(c) { return String(c.proof || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean); }
+function v2HTML(c, tags) {
+  var L = V2_LBL[c.cat] || V2_LBL.product, facts = c.facts || [], say = c.say || [], proofs = proofList(c), asks = c.asks || [];
+  var left = facts.length ? '<div class="k-facts"><span class="lbl">' + L[0] + '</span><ul>' + facts.map(function (f) { return '<li>' + hiNum(f) + '</li>'; }).join('') + '</ul></div>' : '';
+  var right = say.length ? '<div class="k-say"><span class="lbl">' + L[1] + '</span>' + say.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join('') + '</div>' : '';
+  var foot = [];
+  if (proofs.length) foot.push('<div class="c-proof"><span class="lbl">Proof</span>' + (proofs.length > 1 ? '<ul>' + proofs.map(function (p) { return '<li>' + hiNum(p) + '</li>'; }).join('') + '</ul>' : hiNum(proofs[0])) + '</div>');
+  if (asks.length) foot.push('<div class="k-ask"><span class="lbl">If it fits, ask</span>' + asks.map(function (a) { return '<div>' + (a.t ? '<i>' + esc(a.t) + '</i>' : '') + esc(cleanQ(a.q)) + '</div>'; }).join('') + '</div>');
+  if (c.land) foot.push('<div class="c-avoid"><span class="lbl">Careful</span>' + esc(c.land) + '</div>');
+  return '<div class="c-top"><div class="ctags">' + tags + '</div><div class="acts"><button data-a="x" aria-label="Close card">✕</button></div></div>' +
+    '<div class="k-head">' + esc(c.head || c.title) + '</div>' +
+    '<div class="c-main"><div class="c-body k-cols' + (left && right ? '' : ' one') + '">' + left + right + '</div>' +
+    (foot.length ? '<div class="c-foot3" style="--cols:' + foot.length + '">' + foot.join('') + '</div>' : '') + '</div>';
+}
 function cardHTML(c, how) {
   var fu = c.fu || {}, main = cleanQ(c.line), heard = /^heard "/.test(how || '') ? how.replace(/^heard /, '') : '';
   var tags = '<span class="ctag cat">' + esc(catName(c.cat)) + '</span>' +
     (c.why && WHY_NAME[c.why] && !/why/i.test(catName(c.cat)) ? '<span class="ctag">' + WHY_NAME[c.why] + '</span>' : '') +
     (heard ? '<span class="ctag src">Heard ' + esc(heard) + '</span>' : (how ? '<span class="ctag ai">Copilot pick</span>' : ''));
   if (isBrief(c)) return briefHTML(c, how, tags);
+  if (isV2(c)) return v2HTML(c, tags);
   var fus = [];
   [['m', 'Motivation'], ['i', 'Impact'], ['v', 'Value']].forEach(function (f) { if (fu[f[0]]) fus.push('<div class="c-q r3"><span class="lbl">' + f[1] + '</span>' + esc(cleanQ(fu[f[0]])) + '</div>'); });
   var left = (main ? '<div class="c-ask"><span class="lbl">Ask this</span>' + esc(main) + '</div>' : '') +
@@ -1251,9 +1346,10 @@ function showCard(c, how) {
 $('simSend').onclick = function () {
   var t = $('simText').value.trim(); if (!t) return;
   t = t.replace(/[‘’]/g, "'");
-  addFinal(t); $('simText').value = '';
+  var pm = t.match(/^([A-Z][\w .'-]{0,30}):\s+(.+)$/); if (pm) { addFinal(pm[2], pm[1]); t = pm[2]; } else addFinal(t);
+  $('simText').value = '';
   if (!db.cards.length && !aiKey()) { log('You have no battle cards yet, so nothing can pop up. Add one in Battle cards, or import a set in Settings.'); return; }
-  var hit = matchCards(t, true);
+  var hit = matchCards(t, true, { final: true, line: lines.length - 1 });
   if (hit) log('Matched battle card: ' + hit.title);
   else { log(aiKey() ? 'No trigger phrase matched; the copilot is reading it.' : 'No trigger phrase matched. Add your Anthropic key in Settings for copilot questions.'); aiPause(true); }
 };
@@ -1326,6 +1422,7 @@ $('pBg').onclick = function (e) {
   if (act === 'qual') { var qi = +a.getAttribute('data-i'); qualState[qi] = +a.getAttribute('data-s'); renderQual(); openQual(qi); return; }
   if (act === 'why') { var wk = a.getAttribute('data-w'); whyState[wk] = +a.getAttribute('data-s'); renderQual(); openWhy(wk); return; }
   if (act === 'pb') { requestPlayback(); return; }
+  if (act === 'who') { setWho(+a.getAttribute('data-line'), a.getAttribute('data-n'), a.getAttribute('data-side')); this.classList.remove('open'); return; }
   db.current = db.current || {}; db.current.extra = db.current.extra || [];
   if (a.getAttribute('data-add')) { db.current.extra.push({ id: a.getAttribute('data-add'), name: ($('apName').value || '').trim() }); }
   else if (a.getAttribute('data-a') === 'rm') { var id = a.getAttribute('data-id'); var i = -1; db.current.extra.forEach(function (x, k) { if (x.id === id) i = k; }); if (i >= 0) db.current.extra.splice(i, 1); }
@@ -1422,6 +1519,7 @@ function requestPlayback() {
     '"opening": one short spoken lead-in such as "Let me play back what I\'ve heard to make sure I\'ve got it right." "close": end with a check such as "Is that a fair assessment? Anything I\'ve missed?"',
     peoplePrompt(),
     'Summary so far: ' + (ai.summary || 'none'),
+    'What the buyer has told us: ' + (ai.notes.length ? ai.notes.join(' | ') : 'none'),
     'Evidence so far: ' + (ev || 'none') + '; why change: ' + (whySummary.change || '-') + '; why now: ' + (whySummary.now || '-'),
     '', 'Transcript (latest part if long):', recentTranscript(null, 14000)
   ].filter(Boolean).join('\n');
@@ -1443,13 +1541,13 @@ $('pbBtn').onclick = requestPlayback;
 
 /* ---------------- LIVE: copilot (Claude) ---------------- */
 var MODEL = 'claude-haiku-5-5';
-var ai = { inFlight: false, lastReq: 0, lastSentLine: 0, lastQ: 0, summary: '', asked: [], timer: null, calls: 0, pendingCard: null, justPopped: null };
+var ai = { inFlight: false, lastReq: 0, lastSentLine: 0, lastQ: 0, summary: '', notes: [], asked: [], timer: null, calls: 0, pendingCard: null, justPopped: null };
 var Q_HOLD = { quiet: 30000, normal: 12000, busy: 5000 };
 function aiKey() { return lsGet(AN_KEY) || ''; }
 function resetCall() {
-  finals.innerHTML = ''; interim.textContent = ''; lines = []; shownThisCall = []; popped = []; lastShown = {}; lastAnyCard = 0;
+  finals.innerHTML = ''; interim.textContent = ''; lines = []; spkMap = {}; spkSeen = {}; shownThisCall = []; popped = []; lastShown = {}; lastAnyCard = 0;
   qualState = {}; whyState = {}; qualEvidence = {}; whySummary = {}; flowState = {}; bminv = []; lastPlayback = null; renderFlow();
-  ai.summary = ''; ai.asked = []; ai.lastSentLine = 0; ai.lastQ = 0; ai.calls = 0; ai.pendingCard = null; ai.justPopped = null; renderQual();
+  ai.summary = ''; ai.notes = []; ai.asked = []; ai.lastSentLine = 0; ai.lastQ = 0; ai.calls = 0; ai.pendingCard = null; ai.justPopped = null; renderQual();
   Array.prototype.forEach.call($('feed').querySelectorAll('.card'), function (c) { c.remove(); }); recentCards = []; renderRecent();
   setQuestion(null); $('aiPrev').textContent = ''; aiIdle();
 }
@@ -1472,43 +1570,67 @@ function setQuestion(q) {
   }, prevText ? 420 : 0);
 }
 
+function cardForPrompt(c) {
+  if (isBrief(c)) return '- "' + c.title + '" [Person]' + (c.covers ? ': covers ' + c.covers : '') + (c.into && c.into.length ? ' | Likely interested in: ' + c.into.join('; ') : '') +
+    (c.notinto && c.notinto.length ? ' | Probably not interested in: ' + c.notinto.join('; ') : '') + (c.level ? ' | Pitch level: ' + c.level : '');
+  var facts = (c.facts && c.facts.length) ? c.facts : (c.points || []);
+  return '- "' + c.title + '" [' + catName(c.cat) + ']' + (c.head ? ': ' + c.head : '') + (facts.length ? ' | Facts: ' + facts.join('; ') : '') +
+    (c.say && c.say.length ? ' | Lines: ' + c.say.join(' / ') : '') + (c.proof ? ' | Proof: ' + String(c.proof).replace(/\n/g, '; ') : '') +
+    (c.land ? ' | Careful: ' + c.land : '') + (c.alt ? ' | If they want to avoid it, see "' + c.alt + '"' : '');
+}
 function staticPrompt() {
-  var p = db.profile || {};
+  var p = db.profile || {}, me = db.settings.myName || 'the seller';
   var fw = db.framework.items.map(function (x, i) { return i + ': ' + x.label + ' (' + x.hint + ')'; }).join('\n');
-  var cards = db.cards.filter(cardInScope).map(function (c) {
-    var fu = c.fu || {};
-    return '- "' + c.title + '" [' + catName(c.cat) + (c.why ? ', why ' + c.why : '') + ']' +
-      (c.line ? '\n  Say/ask: ' + c.line : '') + (c.points && c.points.length ? '\n  Points: ' + c.points.join('; ') : '') +
-      (c.proof ? '\n  Proof: ' + c.proof : '') + (c.q ? '\n  Killer question: ' + c.q : '') +
-      (fu.m || fu.i || fu.v ? '\n  Follow-ups: Motivation: ' + (fu.m || '-') + ' | Impact: ' + (fu.i || '-') + ' | Value: ' + (fu.v || '-') : '') +
-      (c.land ? '\n  Avoid: ' + c.land : '') +
-      (c.covers ? '\n  Covers: ' + c.covers : '') + (c.into && c.into.length ? '\n  Likely interested in: ' + c.into.join('; ') : '') +
-      (c.notinto && c.notinto.length ? '\n  Probably not interested in: ' + c.notinto.join('; ') : '') + (c.level ? '\n  Pitch level: ' + c.level : '');
-  }).join('\n');
+  var inScope = db.cards.filter(cardInScope);
+  var cards = inScope.filter(function (c) { return !isBrief(c); }).map(cardForPrompt).join('\n');
+  var people = inScope.filter(isBrief).map(cardForPrompt).join('\n');
   return [
-    'You are a live sales-call copilot sitting beside a salesperson. Every few seconds you read the latest transcript and do two jobs.',
+    'You are a live sales-call copilot sitting beside a salesperson (the seller, ' + me + '). Every few seconds you read the latest transcript. Work through the jobs below in order.',
     '',
-    'JOB 1: THE NEXT BEST QUESTION',
-    'Suggest the single best question for the salesperson to ask next, following the seller\'s method below. It must be one sentence they can say out loud, built on the buyer\'s own words. Label its question type and which why it serves.',
-    'If your last suggestion is still the right one, or nothing important has happened, set question.show to false. Never repeat or rephrase a question already suggested. Write the question only, exactly as the salesperson would say it: never start with a label or a lead-in phrase followed by a colon (not "Impact:", not "Compared with what:"), no quotes, no explanation.',
-    'If the salesperson is pitching too early, or a red flag appears, you may instead give a short nudge (max 12 words) with type "None".',
+    'JOB 1: WHO SAID WHAT',
+    'The transcript comes from one microphone, so it has no reliable speaker labels. A line may carry a voice tag (S1, S2...) from automatic speaker detection; tags can be wrong, and one voice can play two roles (for example the seller role-playing a buyer called John in practice). Decide each line from content: who asks and who answers; a name addressed in a question ("John, how do you handle that?") usually means the next answer is from John; introductions ("I\'m Sarah, the MLRO"); who talks about the seller\'s company and who talks about their own. ' + me + ' is the seller. For every line after the "--- new ---" marker, return speakers: its line id, the speaker\'s first name if known (otherwise "Seller" or "Buyer"), and side (seller or buyer).',
     '',
-    'JOB 2: THE RIGHT BATTLE CARD',
-    'When one battle card clearly fits what the buyer has just said and it is not in the recently shown list, put its exact title in battle_card. Otherwise return "". Battle cards also pop automatically on trigger phrases.',
-    'Live transcription often mishears names and jargon (for example "on fido" for Onfido, "six selling" for SIQ selling). Match battle cards by what the speaker meant, not the exact spelling, but only when you are confident.',
-    'When a battle card has just popped, or you pick one, make your question build on it: adapt its follow-up questions to this buyer.',
-    'Persona cards (the people on the call) deliberately contain no questions and never pop up: they brief the salesperson on what that role covers, what they are likely and not likely to care about, and the level to pitch at. Never put a persona card title in battle_card. The people on the call are listed in each message; for them, YOU write the question for that person: aim it at what they are likely interested in, avoid what they are not, and pitch it at their level (for example a CEO or founder gets outcomes, peers and money, not process detail), combined with the prospect company context and what has been said. Ask it at a natural moment; if the moment is not right yet, set question.show to false.',
+    'JOB 2: UNDERSTAND THE BUYER',
+    '- notes: NEW facts the buyer has just given (numbers, systems, current providers, people, dates, pains, goals) AND their stance: what they want, what they want to avoid, what they dislike or have had a bad experience with. Write each in a few words in the buyer\'s terms, e.g. "Wants to avoid a documents and biometrics journey (friction)". Only notes not already in the list you are given. Empty if nothing new.',
+    '- moment: buyer_answered (the buyer just finished saying something substantive), objection, buyer_question (the buyer asked the seller something), seller_talking (the seller is pitching, explaining or mid-question), small_talk, or wrap_up.',
+    '- quote: the buyer\'s exact words (copied from the transcript, up to 20 words) that your question would respond to. Empty if there are none.',
+    '',
+    'JOB 3: THE NEXT BEST QUESTION (the Copilot box). Silence is the default.',
+    'A wrong or generic question is worse than no question: the seller is mid-conversation and will stop trusting you. Set question.show to true ONLY if all of these are true:',
+    '1. moment is buyer_answered or objection, and quote holds the buyer\'s own words.',
+    '2. The question responds directly to that quote: it reuses the buyer\'s words or picks up their stance, and moves them one step up the seller\'s question ladder (see seller_instructions).',
+    '3. It has not been asked or answered already (check the notes, the summary and the questions already suggested).',
+    '4. The seller would read it and think "yes, exactly that".',
+    'Otherwise set show to false. On a typical call you show a question after perhaps one in three buyer answers.',
+    'STANCE: when the buyer says they want to avoid something, are against it, or had a bad experience with it, never pitch it and never ask about its features. Explore the stance instead: why they want to avoid it (Motivation), what it would cost if they had to do it anyway (Impact), what they would need instead (Need), or what getting it right would be worth (Value).',
+    'BATTLE CARDS pop on keywords. A card on screen does NOT mean the buyer wants that thing, and it is NOT an instruction to ask about it. Never turn a card\'s facts or lines into a question. Use the cards and the company knowledge only to understand what the buyer means and to make your question sharper.',
+    'Never: pitch inside a question; ask "would you like", "have you considered" or "how would X help"; ask a generic question that could be asked on any call; react to a word the buyer used in passing; stack two questions.',
+    '',
+    'PATTERNS (examples of the reasoning, not scripts to reuse)',
+    'Buyer: "Honestly, we\'d rather not add yet another supplier to manage."',
+    '  Bad: "How many suppliers do you use for identity checks today?" (Background; ignores the stance)',
+    '  Bad: "Would one platform for everything help with that?" (a pitch dressed as a question)',
+    '  Good (Motivation): "What has made adding another supplier such a headache in the past?"',
+    'Buyer: "The video call step is killing us; half our applicants never book it."',
+    '  Bad: "What does your video call process look like today?" (Background; they just told you)',
+    '  Good (Impact): "When half never book it, what does that cost you in lost customers each month?"',
+    'Buyer: "We\'re not keen on asking members for a selfie, our older members just won\'t do it."',
+    '  Bad: "How do you know the person applying is the person on the document?" (pitches the thing they are against)',
+    '  Good (Impact): "If every member did have to take a selfie, how many do you think you\'d lose?"',
+    'Buyer: "Yeah, that makes sense." or the seller is still explaining: show false.',
+    '',
+    'BATTLE CARD PICK: put a card title in battle_card only when the buyer has just stated a need, problem or objection that the card clearly helps the seller answer, the buyer is not against that thing, and the card is not in the recently shown list. If the buyer wants to avoid something, pick the card it points to instead (see "If they want to avoid it"), or nothing. Never pick a [Person] card. Otherwise return "".',
+    'Live transcription mishears names and jargon (e.g. "on fido" for Onfido). Match by meaning, only when confident.',
     '',
     'ALSO, EVERY TURN',
-    '- Qualification: for framework items with new evidence, return the item index and status (1 = hinted, 2 = clearly established) with a few words of evidence. Only include items whose status should rise.',
+    '- Qualification: for framework items with new evidence, the item index and status (1 = hinted, 2 = clearly established) with a few words of evidence. Only items whose status should rise.',
     '- The three whys: status 0, 1 or 2 and a summary of max 10 words in the buyer\'s terms.',
-    '- A running summary of the whole call so far, max 60 words.',
-    '- Call flow: the seller runs the call in the steps listed under <call_flow>. When the transcript shows the SELLER has now clearly done a step that is not yet marked done, return its index with a few words of evidence quoting what was said. Only newly done steps; never return a step already marked done.',
-    '- Seller questions: list every question the SELLER asked in the lines after the "--- new since your last read ---" marker (or in the whole excerpt if there is no marker), in their words, typed by the seller\'s method: Background, Motivation, Impact, Need or Value, or Other for logistics and small talk. Never include questions the buyer asked.',
+    '- summary: a running summary of the whole call so far, max 60 words.',
+    '- Call flow: when the SELLER has now clearly done a step listed under <call_flow> that is not yet marked done, return its index with a few words of evidence quoting what was said. Only newly done steps.',
+    '- seller_questions: every question the SELLER asked after the "--- new ---" marker (or in the whole excerpt if there is no marker), in their words, typed Background, Motivation, Impact, Need or Value, or Other for logistics and small talk. Never include questions the buyer asked.',
     '',
     'GROUND RULES',
-    '- The transcript has no speaker labels and may contain recognition errors. Work out who is the seller and who is the buyer from context.',
-    '- Only use facts about the seller\'s company that appear below. Never invent statistics, customers or product features.',
+    '- Only use facts about the seller\'s company that appear below. Never invent statistics, customers or product features. If the company knowledge says the company does not do something, never suggest it.',
     '',
     '<seller_instructions>', db.instructions || '', '</seller_instructions>',
     '',
@@ -1517,11 +1639,15 @@ function staticPrompt() {
     'Why change (typical): ' + (p.whyChange || ''), 'Why now (typical): ' + (p.whyNow || ''), 'Why us: ' + (p.whyUs || ''),
     '</seller_company>',
     '',
+    '<company_knowledge>', db.knowledge || '(none)', '</company_knowledge>',
+    '',
     '<qualification_framework name="' + (db.framework.name || '') + '">', fw, '</qualification_framework>',
     '',
     '<call_flow>', flowItems().map(function (x, i) { return i + ': ' + x.label + ' (' + x.hint + ')'; }).join('\n'), '</call_flow>',
     '',
-    '<battle_cards>', cards || '(none yet)', '</battle_cards>'
+    '<battle_cards>', cards || '(none yet)', '</battle_cards>',
+    '',
+    '<people_briefings>', people || '(none)', '</people_briefings>'
   ].join('\n');
 }
 function prepPrompt() {
@@ -1532,8 +1658,14 @@ function prepPrompt() {
 }
 var WHY = { type: 'object', additionalProperties: false, required: ['status', 'summary'], properties: { status: { type: 'integer' }, summary: { type: 'string' } } };
 var SCHEMA = {
-  type: 'object', additionalProperties: false, required: ['question', 'battle_card', 'qualification', 'whys', 'summary', 'flow', 'seller_questions'],
+  type: 'object', additionalProperties: false,
+  required: ['speakers', 'notes', 'moment', 'quote', 'question', 'battle_card', 'qualification', 'whys', 'summary', 'flow', 'seller_questions'],
   properties: {
+    speakers: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['line', 'name', 'side'],
+      properties: { line: { type: 'integer' }, name: { type: 'string' }, side: { type: 'string', enum: ['seller', 'buyer', 'unclear'] } } } },
+    notes: { type: 'array', items: { type: 'string' } },
+    moment: { type: 'string', enum: ['buyer_answered', 'objection', 'buyer_question', 'seller_talking', 'small_talk', 'wrap_up'] },
+    quote: { type: 'string' },
     question: { type: 'object', additionalProperties: false, required: ['show', 'text', 'type', 'why'], properties: {
       show: { type: 'boolean' }, text: { type: 'string' },
       type: { type: 'string', enum: ['Background', 'Motivation', 'Impact', 'Need', 'Value', 'None'] },
@@ -1550,10 +1682,14 @@ var SCHEMA = {
   }
 };
 function recentTranscript(markFrom, maxChars) {
-  var out = [], chars = 0, lim = maxChars || 2400;
+  var out = [], chars = 0, lim = maxChars || 5000;
   for (var i = lines.length - 1; i >= 0 && chars < lim; i--) {
-    out.unshift('[' + lines[i].t + '] ' + lines[i].x); chars += lines[i].x.length;
-    if (markFrom != null && i === markFrom && i > 0) out.unshift('--- new since your last read ---');
+    var l = lines[i], lab = lineLabel(l), tag = '';
+    if (l.who) tag = l.who + (l.side ? ', ' + l.side : '');
+    else if (typeof l.spk === 'number' && spkCount() > 1) tag = 'S' + (l.spk + 1) + (spkMap[l.spk] ? ' = ' + spkMap[l.spk].name : '');
+    else if (lab) tag = lab.t;
+    out.unshift('L' + i + ' [' + l.t + ']' + (tag ? ' (' + tag + ')' : '') + ' ' + l.x); chars += l.x.length;
+    if (markFrom != null && i === markFrom && i > 0) out.unshift('--- new ---');
   }
   return out.join('\n');
 }
@@ -1574,12 +1710,13 @@ function aiRequest(afterCard, force) {
   var markFrom = ai.lastSentLine;
   ai.inFlight = true; ai.lastReq = Date.now(); ai.lastSentLine = lines.length;
   var just = ai.justPopped; ai.justPopped = null;
-  var justBrief = just && db.cards.some(function (x) { return x.title === just && isBrief(x); });
-  var userMsg = [
+    var userMsg = [
     'Call time: ' + stamp() + '. Chattiness: ' + (db.settings.chat || 'normal') + '.',
-    just ? (justBrief ? 'A persona briefing card has JUST popped: "' + just + '". If the moment is right, write a question tailored to that person (their interests, their level) and this company; otherwise set question.show to false.' : 'A battle card has JUST popped on screen: "' + just + '". Suggest the follow-up question that builds on it.') : '',
+    just ? 'A battle card has just popped on a keyword: "' + just + '". That is context only. It does not mean the buyer wants it; decide on your own whether any question is warranted.' : '',
+    'Seller: ' + (db.settings.myName || 'unknown name') + '.',
     peoplePrompt(),
     'Summary so far: ' + (ai.summary || '(call just started)'),
+    'What the buyer has told us so far: ' + (ai.notes.length ? ai.notes.join(' | ') : 'nothing yet'),
     'Questions already suggested (never repeat): ' + (ai.asked.slice(-10).join(' | ') || 'none'),
     'Battle cards recently shown: ' + (popped.slice(-8).map(function (p) { return p.title + ' (' + p.at + ')'; }).join(' | ') || 'none'),
     'Current qualification: ' + db.framework.items.map(function (x, i) { return x.label + '=' + (qualState[i] || 0); }).join(', ') +
@@ -1633,8 +1770,25 @@ function findCard(title) {
   for (i = 0; i < db.cards.length; i++) if (db.cards[i].title.toLowerCase().indexOf(t) === 0 || t.indexOf(db.cards[i].title.toLowerCase()) === 0) return db.cards[i];
   return null;
 }
+function grounded(quote) {   // the quote must really be in what was just said
+  if (!quote || !quote.trim()) return false;
+  var recent = lines.slice(-10).map(function (l) { return l.x; }).join(' ');
+  return similar(quote, recent) || recent.toLowerCase().indexOf(quote.toLowerCase().slice(0, 30)) >= 0;
+}
+function applySpeakers(list) {
+  var touched = Infinity;
+  (list || []).forEach(function (sp) {
+    var l = lines[sp.line]; if (!l || !sp.name) return;
+    l.who = sp.name; l.side = sp.side === 'unclear' ? '' : sp.side; touched = Math.min(touched, sp.line);
+    if (typeof l.spk === 'number' && spkCount() > 1 && l.side) spkMap[l.spk] = { name: sp.name, side: l.side };
+  });
+  if (touched < Infinity) relabelFrom(touched);
+}
 function applyAI(out, afterCard) {
   if (out.summary) ai.summary = out.summary;
+  applySpeakers(out.speakers);
+  (out.notes || []).forEach(function (n) { if (n && !ai.notes.some(function (x) { return similar(x, n); })) ai.notes.push(n); });
+  if (ai.notes.length > 40) ai.notes = ai.notes.slice(-40);
   (out.qualification || []).forEach(function (q) {
     var st = Math.max(0, Math.min(2, q.status | 0));
     if (q.index >= 0 && q.index < db.framework.items.length && st > (qualState[q.index] || 0)) { qualState[q.index] = st; qualEvidence[q.index] = q.evidence; }
@@ -1660,6 +1814,8 @@ function applyAI(out, afterCard) {
   }
   var q = out.question;
   if (!q || !q.show || !q.text || !q.text.trim()) return;
+  if (['buyer_answered', 'objection'].indexOf(out.moment) < 0 && q.type !== 'None') return;   // only after the buyer has said something real
+  if (q.type !== 'None' && !grounded(out.quote)) return;                                    // and only in answer to words that were actually said
   if (!afterCard && Date.now() - ai.lastQ < Q_HOLD[chat] / timeScale) return;
   for (var i = 0; i < ai.asked.length; i++) if (similar(ai.asked[i], q.text)) return;
   ai.asked.push(q.text); ai.lastQ = Date.now();
@@ -1688,7 +1844,8 @@ $('practiceGo').onclick = function () {
   var parts = [];
   raw.split(/\n+/).forEach(function (ln) {
     ln = ln.trim(); if (!ln) return;
-    (ln.match(/[^.!?]+[.!?]*/g) || [ln]).forEach(function (s) { s = s.trim(); if (s) parts.push(s); });
+    var pm = ln.match(/^([A-Z][\w .'-]{0,30}):\s+(.+)$/), who = pm ? pm[1] : null; if (pm) ln = pm[2];
+    (ln.match(/[^.!?]+[.!?]*/g) || [ln]).forEach(function (s) { s = s.trim(); if (s) parts.push({ x: s, spk: who }); });
   });
   stopPractice(); resetCall(); startedAt = Date.now(); practice.queue = parts; $('practiceGo').disabled = true;
   $('practice').classList.remove('open');
@@ -1698,10 +1855,10 @@ $('practiceGo').onclick = function () {
   (function next() {
     var s = practice.queue.shift();
     if (!s) { practice.timer = null; timeScale = 1; $('practiceGo').disabled = false; aiPause(true); log('Practice run finished and saved to History.'); if (tick) { clearInterval(tick); tick = null; }
-      db.calls.unshift({ at: startedAt, company: (db.current && db.current.company ? db.current.company + ' (practice)' : 'Practice run'), duration: stamp(), lines: lines.slice(), cards: shownThisCall.slice(), prep: db.current, summary: ai.summary, quals: qualState, whys: whyState, flow: flowState, questions: bminv.slice(), playback: lastPlayback });
+      db.calls.unshift({ at: startedAt, company: (db.current && db.current.company ? db.current.company + ' (practice)' : 'Practice run'), duration: stamp(), lines: plainLines(), cards: shownThisCall.slice(), prep: db.current, summary: ai.summary, notes: ai.notes.slice(), quals: qualState, whys: whyState, flow: flowState, questions: bminv.slice(), playback: lastPlayback });
       db.calls = db.calls.slice(0, 50); save(); return; }
-    addFinal(s); matchCards(s);
-    var words = s.split(/\s+/).length;
+    addFinal(s.x, s.spk); matchCards(s.x, false, { final: true, line: lines.length - 1 });
+    var words = s.x.split(/\s+/).length;
     // a pause after each sentence, like a live call
     setTimeout(function () { aiPause(); }, 700 / speed);
     practice.timer = setTimeout(next, Math.max(900, (words / 2.6) * 1000) / speed + 600 / speed);
@@ -1713,12 +1870,61 @@ var TARGET_RATE = 16000;
 var ws = null, ctx = null, stream = null, source = null, processor = null, keepAlive = null, wakeLock = null, tick = null;
 var running = false, startedAt = 0, lines = [];
 var finals = $('finals'), interim = $('interim'), levelBar = $('level'), toggleBtn = $('toggle'), box = $('txWrap');
+/* tap a speaker label to correct it; with real voice separation the fix also applies to that voice from then on */
+finals.onclick = function (e) {
+  var sp = e.target.closest && e.target.closest('.spk'); if (!sp) return;
+  var li = +sp.getAttribute('data-line'), opts = [];
+  if (db.settings.myName) opts.push([db.settings.myName, 'seller']);
+  peopleList().forEach(function (p) { if (p.name) opts.push([p.name, 'buyer']); });
+  opts.push(['Seller', 'seller'], ['Buyer', 'buyer']);
+  openSheet(sheetHead('Who said this?', 'Speaker') + '<p class="hint" style="font-size:15px">' + esc(lines[li] ? lines[li].x : '') + '</p><div class="chips">' +
+    opts.map(function (o) { return '<button class="chip" data-a="who" data-line="' + li + '" data-n="' + esc(o[0]) + '" data-side="' + o[1] + '">' + esc(o[0]) + '</button>'; }).join('') + '</div>');
+};
+function setWho(li, name, side) {
+  var l = lines[li]; if (!l) return;
+  l.who = name; l.side = side;
+  if (typeof l.spk === 'number' && spkCount() > 1) { spkMap[l.spk] = { name: name, side: side }; lines.forEach(function (x, k) { if (k > li && x.spk === l.spk) { x.who = name; x.side = side; } }); }
+  relabelFrom(li);
+}
 function log(m) { $('liveLog').textContent = m || ''; }
 function stamp() { if (!startedAt) return '0:00'; var s = Math.floor((Date.now() - startedAt) / 1000), m = Math.floor(s / 60); s %= 60; return m + ':' + (s < 10 ? '0' : '') + s; }
-function addFinal(text) {
+/* Speakers: Deepgram diarization gives a number per word (spk). The copilot names speakers from context
+   (introductions, who is addressed, who asks and who answers), which also covers one voice playing two roles. */
+var spkMap = {}, spkSeen = {};
+function spkCount() { return Object.keys(spkSeen).length; }
+function lineLabel(l) {
+  if (l.who) return { t: l.who, side: l.side || '' };
+  if (l.spk != null && spkMap[l.spk] && spkCount() > 1) return { t: spkMap[l.spk].name, side: spkMap[l.spk].side };
+  if (l.spk != null && typeof l.spk === 'number' && spkCount() > 1) return { t: 'Speaker ' + (l.spk + 1), side: '' };
+  if (typeof l.spk === 'string') return { t: l.spk, side: '' };
+  return null;
+}
+function renderLineLabel(i) {
+  var l = lines[i]; if (!l || !l.el) return;
+  var lab = lineLabel(l), prev = i > 0 ? lineLabel(lines[i - 1]) : null, sp = l.el.querySelector('.spk');
+  var same = lab && prev && prev.t === lab.t;
+  if (!lab || same) { if (sp) sp.remove(); return; }
+  if (!sp) { sp = document.createElement('span'); l.el.insertBefore(sp, l.el.childNodes[1] || null); }
+  sp.className = 'spk' + (lab.side === 'seller' ? ' me' : lab.side === 'buyer' ? ' them' : ''); sp.textContent = lab.t; sp.setAttribute('data-line', i);
+}
+function relabelFrom(i) { for (var k = Math.max(0, i); k < lines.length; k++) renderLineLabel(k); }
+function addFinal(text, spk) {
   var p = document.createElement('p'), t = document.createElement('span');
   t.className = 'tm'; t.textContent = stamp(); p.appendChild(t); p.appendChild(document.createTextNode(text)); finals.appendChild(p);
-  lines.push({ t: stamp(), x: text }); box.scrollTop = box.scrollHeight;
+  if (spk != null) spkSeen[spk] = 1;
+  lines.push({ t: stamp(), x: text, spk: spk == null ? null : spk, el: p });
+  if (spkCount() === 2 && typeof spk === 'number') relabelFrom(0); else renderLineLabel(lines.length - 1);
+  box.scrollTop = box.scrollHeight;
+}
+/* split a final Deepgram result into one line per speaker */
+function speakerSegments(alt) {
+  var w = (alt && alt.words) || [], out = [];
+  if (!w.length || w[0].speaker == null) return [{ x: alt ? alt.transcript : '', spk: null }];
+  w.forEach(function (x) {
+    var word = x.punctuated_word || x.word, last = out[out.length - 1];
+    if (last && last.spk === x.speaker) last.x += ' ' + word; else out.push({ x: word, spk: x.speaker });
+  });
+  return out;
 }
 function toPCM16(input, inRate) {
   var ratio = inRate / TARGET_RATE, outLen = Math.floor(input.length / ratio), out = new Int16Array(outLen), pos = 0;
@@ -1768,7 +1974,7 @@ function keytermParams() { return keytermList().map(function (t) { return 'keyte
 function connect(key) {
   log('Connecting…');
   var params = ['model=nova-3', 'language=en', 'smart_format=true', 'punctuate=true', 'interim_results=true', 'endpointing=300', 'utterance_end_ms=1000', 'vad_events=true',
-    'encoding=linear16', 'sample_rate=' + TARGET_RATE, 'channels=1'].concat(keytermParams()).join('&');
+    'encoding=linear16', 'sample_rate=' + TARGET_RATE, 'channels=1', 'diarize=true'].concat(keytermParams()).join('&');
   try { ws = new WebSocket('wss://api.deepgram.com/v1/listen?' + params, ['token', key]); }
   catch (e) { log(String(e)); cleanup(); return; }
   ws.binaryType = 'arraybuffer';
@@ -1783,8 +1989,11 @@ function connect(key) {
     if (d.type === 'UtteranceEnd') { aiPause(); return; }
     if (d.type !== 'Results' || !d.channel) return;
     var alt = d.channel.alternatives && d.channel.alternatives[0], text = alt ? alt.transcript : '';
-    if (d.is_final) { if (text) { addFinal(text); matchCards(text); } interim.textContent = ''; if (d.speech_final) aiPause(); }
-    else { interim.textContent = text; if (text) matchCards(text); }
+    if (d.is_final) {
+      if (text) speakerSegments(alt).forEach(function (sg) { if (sg.x.trim()) { addFinal(sg.x, sg.spk); matchCards(sg.x, false, { final: true, line: lines.length - 1 }); } });
+      interim.textContent = ''; if (d.speech_final) aiPause();
+    }
+    else { interim.textContent = text; if (text) matchCards(text, false, { final: false }); }
     box.scrollTop = box.scrollHeight;
   };
   ws.onerror = function () { log('Could not reach Deepgram. Check the key in Settings and your internet.'); };
@@ -1807,7 +2016,7 @@ function stop() {
   running = false; aiStopTimer();
   if (ws && ws.readyState === 1) { try { ws.send(JSON.stringify({ type: 'CloseStream' })); } catch (e) {} }
   if (lines.length) {
-    db.calls.unshift({ at: startedAt || Date.now(), company: db.current && db.current.company, duration: stamp(), lines: lines.slice(), cards: shownThisCall.slice(), prep: db.current, summary: ai.summary, quals: qualState, whys: whyState, flow: flowState, questions: bminv.slice(), playback: lastPlayback });
+    db.calls.unshift({ at: startedAt || Date.now(), company: db.current && db.current.company, duration: stamp(), lines: plainLines(), cards: shownThisCall.slice(), prep: db.current, summary: ai.summary, notes: ai.notes.slice(), quals: qualState, whys: whyState, flow: flowState, questions: bminv.slice(), playback: lastPlayback });
     db.calls = db.calls.slice(0, 50); save(); log('Call saved to History.');
   } else log('Stopped.');
   cleanup();
