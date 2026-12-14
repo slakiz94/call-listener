@@ -447,7 +447,7 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.13</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
+    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.13.1</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button><button class="btn voice" id="vStart"><span class="mini-orb"></span>Talk it through</button></div>
   </div>
   <div class="panel starter" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -680,9 +680,13 @@ function uid() { return Math.random().toString(36).slice(2, 10); }
 function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2200); }
 
 /* ---------------- storage ---------------- */
-var STORE = 'callCopilot.v1', DG_KEY = 'callListener.deepgramKey', AN_KEY = 'callCopilot.anthropicKey';
+var STORE = 'callCopilot.v1', DG_KEY = 'callListener.deepgramKey', AN_KEY = 'callCopilot.anthropicKey', KEY_BAK = 'callCopilot.keysBackup';
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+/* API keys: a backup copy is kept, and a missing key is restored from it */
+function keyBak() { try { return JSON.parse(lsGet(KEY_BAK) || '{}') || {}; } catch (e) { return {}; } }
+function setKey(k, v) { v = String(v || '').trim(); if (!v) return false; lsSet(k, v); var b = keyBak(); b[k] = v; lsSet(KEY_BAK, JSON.stringify(b)); return true; }
+(function () { var b = keyBak(); [DG_KEY, AN_KEY].forEach(function (k) { if (!lsGet(k) && b[k]) lsSet(k, b[k]); else if (lsGet(k) && !b[k]) { b[k] = lsGet(k); lsSet(KEY_BAK, JSON.stringify(b)); } }); })();
 
 var CATS = [
   { id: 'product', name: 'Product' }, { id: 'competitor', name: 'Competitor' }, { id: 'persona', name: 'Persona' },
@@ -1031,7 +1035,7 @@ $('saveSettings').onclick = function () {
   db.settings.chat = $('sChat').value; db.settings.size = $('sSize').value;
   document.documentElement.style.setProperty('--fs', db.settings.size);
   var dk = $('kDeepgram').value.trim(), ak = $('kAnthropic').value.trim();
-  lsSet(DG_KEY, dk); lsSet(AN_KEY, ak);
+  setKey(DG_KEY, dk); setKey(AN_KEY, ak);   // an empty box never wipes a saved key
   save(); if (!running && !ai.inFlight) aiIdle(); toast('Settings saved');
 };
 $('exportBtn').onclick = function () {
@@ -1422,6 +1426,7 @@ $('pBg').onclick = function (e) {
   if (act === 'qual') { var qi = +a.getAttribute('data-i'); qualState[qi] = +a.getAttribute('data-s'); renderQual(); openQual(qi); return; }
   if (act === 'why') { var wk = a.getAttribute('data-w'); whyState[wk] = +a.getAttribute('data-s'); renderQual(); openWhy(wk); return; }
   if (act === 'pb') { requestPlayback(); return; }
+  if (act === 'dgsave') { var v = ($('dgKeyIn').value || '').trim(); if (!v) { toast('Paste the key first'); return; } setKey(DG_KEY, v); this.classList.remove('open'); toast('Deepgram key saved'); start(); return; }
   if (act === 'who') { setWho(+a.getAttribute('data-line'), a.getAttribute('data-n'), a.getAttribute('data-side')); this.classList.remove('open'); return; }
   db.current = db.current || {}; db.current.extra = db.current.extra || [];
   if (a.getAttribute('data-add')) { db.current.extra.push({ id: a.getAttribute('data-add'), name: ($('apName').value || '').trim() }); }
@@ -1945,9 +1950,17 @@ document.addEventListener('visibilitychange', function () {
 });
 toggleBtn.onclick = function () { running ? stop() : start(); };
 function setBtn(on) { toggleBtn.textContent = on ? 'Stop' : 'Start listening'; toggleBtn.className = 'btn ' + (on ? 'stop' : 'go'); $('navDot').classList.toggle('on', on); }
+function askDeepgramKey() {
+  log('No Deepgram key on this device yet.');
+  openSheet(sheetHead('Before you start', 'Deepgram key needed') +
+    '<p class="hint" style="font-size:15px">This device has no Deepgram key saved, so the app can\'t transcribe. Paste your key here and listening starts straight away. It\'s saved on this device only.</p>' +
+    '<label class="f">Deepgram key<input type="password" id="dgKeyIn" autocomplete="off" autocapitalize="off" spellcheck="false"></label>' +
+    '<div class="row" style="margin-top:10px"><button class="btn pri" data-a="dgsave">Save and start listening</button></div>');
+  setTimeout(function () { var i = $('dgKeyIn'); if (i) i.focus(); }, 300);
+}
 function start() {
   var key = lsGet(DG_KEY);
-  if (!key) { log('Add your Deepgram key in Settings first.'); show('settings'); return; }
+  if (!key) { askDeepgramKey(); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { log('This page needs https:// for the mic to work.'); return; }
   running = true; setBtn(true); log('Starting mic…');
   resetCall();
