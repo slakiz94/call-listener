@@ -2,7 +2,7 @@
  "app": "call-copilot",
  "v": 1,
  "pack": "gbg",
- "packVersion": 9,
+ "packVersion": 10,
  "profile": {
   "company": "GBG (GB Group plc)",
   "offer": "Identity verification, KYC/AML, KYB and fraud prevention. GBG Go verifies people (data, documents, biometrics, screening, device and fraud checks in one platform and API); GBG Detected verifies businesses (registry data, UBOs, screening, monitoring); GBG Investigate links people, businesses and property for UK investigators; address verification captures addresses in about 249 countries.",
@@ -1740,11 +1740,18 @@
    "color2": "",
    "head": "Data-led identity checks (GBG Go)",
    "facts": [
-    "Verify name, address and date of birth against trusted data in seconds: no document, no selfie",
-    "UK: matched across multiple sources (credit, electoral roll and more) with a GBG score and under-18 flag",
-    "Identity data in 50+ countries, 4.4bn identities",
-    "Revolut cut onboarding time 97% with data-led checks",
-    "Step up to documents and selfie only for the people the data can't match"
+    "Verify from name, address and date of birth in seconds: no document, no selfie, nothing for the customer to do",
+    "UK: all three credit bureaus, each covering about 95% of adults, plus electoral roll, phone register, change of address and mortality data",
+    "1+1 or 2+2: name and address, and name and date of birth, each confirmed by one source, or by two independent sources for higher assurance",
+    "Multi Bureau: two UK bureaus in one call; a trial lifted pass rates from 82% to 87%",
+    "Revolut cut onboarding time 97%: data first, documents and selfie only to step up",
+    "Data verification in 50+ countries"
+   ],
+   "say": [
+    "Lowest friction: nobody leaves the journey to find a passport",
+    "Cheapest check per person, so you only pay for documents and biometrics where data can't confirm",
+    "Higher pass rates mean fewer manual reviews and fewer lost sign-ups",
+    "Mortality and change-of-address data catch identities of the deceased and stale addresses"
    ],
    "fl": "",
    "al": "Ask, then land it",
@@ -1833,8 +1840,8 @@
    "land": "Data alone won't match everyone (young, new to the country, thin credit file). Position data-first with a fallback, not data-only.",
    "not": [],
    "check": [
-    "Revolut -97% public case credits ID3global + Multi Bureau: confirm OK to say",
-    "Confirm 50+ countries / 4.4bn figure"
+    "~95% of adults per bureau: Tom's figure, not found publicly",
+    "1+1 / 2+2 match rates not found publicly: add when Tom shares them"
    ]
   },
   {
@@ -1923,9 +1930,7 @@
    "why": "us",
    "land": "Device data flags risk; it doesn't prove who someone is. Pair it with data or document checks. GBG Trust is the fraud network, not device intelligence.",
    "not": [],
-   "check": [
-    "Device intelligence in GBG Go comes from a partner: confirm the name before quoting it"
-   ]
+   "check": []
   },
   {
    "id": "clay-trust",
@@ -2466,5 +2471,5 @@
   "Data Verification"
  ],
  "knowledge": "GBG (GB Group plc): UK-listed identity, fraud and location company, HQ Chester, 30+ years, 20,000+ customers, ~1,100 staff. FY26 (to Mar 2026) revenue £285m. CEO Dev Dhiman.\n\nPRODUCT MAP (what fits which need)\n- Verifying PEOPLE (KYC, onboarding, age, right to work/rent, fraud at sign-up): GBG Go. One platform and API, modules chained in a no-code journey builder with step-up routing. Module families: data verification (eIDV: UK credit bureaus x3, electoral roll, mortality, change of address; Dual Match two-source checks in 15+ countries), documents (8,500+ ID types, 195 countries, 50+ forensic tests, NFC chip), biometrics (face match, liveness with injection-attack detection, reverification, Realeyes duplicate-face checks), digital IDs (63 in library, 18 live incl. BankID, itsme, MitID, Singpass, UAE Pass, UK eVisa, OneID), screening (PEPs, sanctions, adverse media, ongoing monitoring), fraud signals (GBG Trust consortium of 1,000+ brands, device intelligence, email and phone risk incl. SIM swap), bank account validation (UK, EU), financial vulnerability (CCJs, insolvency), address capture, manual review and case tools, analytics (drop-off and time per step) and GBG Foresight benchmarking. Certified on the UK DVS register (trust mark 020402). Tom's figure: 110+ modules (public pages say 80+).\n- Verifying BUSINESSES (KYB, merchants, corporate clients, UBOs): GBG Detected. 600m+ company records, 200+ ownership registries, 2,500+ watchlists, ownership trees, director and UBO checks, ongoing monitoring, Salesforce integration. Tom's pitch: weeks to hours. SOC 2 Type 2.\n- UK INVESTIGATIONS (fraud teams, councils, police, debt, ticket fraud): GBG Investigate. 1.5bn+ linked UK records (electoral roll, Companies House, Land Registry, deceased) linking people, businesses and property.\n- ADDRESSES (capture, verification, e-commerce, ticketing): GBG address verification (Loqate). Nearly 250 countries and territories, type-ahead capture, 3bn+ verifications a month. Huel cut failed deliveries 99%.\n\nWHAT GBG DOES NOT DO (never suggest it)\n- No transaction monitoring. No payment fraud scoring of transactions. No facial age estimation yet. Proof-of-address documents are collected, not verified. Do not claim SOC 2 for Go, or an iBeta liveness level.\n\nPROOF POINTS (Tom confirmed)\n- Revolut: KYC time cut 97% (about 70 minutes to 2) with GBG data checks.\n- Uber: KYC for 40m+ UK members. Weatherbys Bank (Detected): 65% faster business onboarding, £300k hiring cost saved.\n- Go/KYC customers: Revolut, Trading 212, CoinJar (80% first-time pass), Santander, Sky. Detected: Oxbury Bank, bet365, Comify.\n- Clubs: Manchester United (the anonymised Premier League club case: 83% of fans verified instantly), Liverpool, Chelsea, Brentford, West Ham; Chelsea and Brentford also use Investigate.\n- Address: Huel, SeatGeek, Rightmove (address only).\n\nHOW GBG USUALLY WINS\n- Data-first, risk-based journeys: most genuine customers pass on data alone; documents and selfies only for the few who fail or for higher-risk products. Fewer drop-offs, lower cost per check.\n- One platform for people and businesses, configured without new integrations, instead of several point vendors.\n- UK data depth (multi-bureau, electoral roll, mortality, consortium) plus global reach.\n\nCOMPETITORS (one line each; do not knock them)\nLexisNexis (ThreatMetrix device network, bought IDVerse 2025); Onfido, now Entrust Identity Verification; Jumio; Veriff (also powers Rightmove ID checks, names Uber); Sumsub; Trulioo (global data); IDnow (Corsair-owned); Yoti (reusable ID app, age estimation); SmartSearch (owns Credas since Jan 2026, property and legal); Thirdfort (property, legal); Moody's (data, Passfort); Encompass (KYB for banks); Kyckr (registry data); Fenergo (CLM, often a partner); LSEG World-Check (screening data); ComplyAdvantage (screening); Socure (US AI risk). Also \"doing nothing\" and \"building it ourselves\". Never mention Experian, Equifax or TransUnion as competitors.\n\nKEY DATES\nEU AMLR applies 10 July 2027 (AMLA supervises from 2028; football clubs and agents from 2029). APP fraud reimbursement live since 7 Oct 2024 (£85k cap). Companies House ID verification: existing directors' transition ended 17 Nov 2026. Failure to prevent fraud offence in force 1 Sept 2025. Right to work checks widened 1 Oct 2026. UK crypto authorisation window to 28 Feb 2027. Martyn's Law expected in force spring 2027.\n",
- "cardsEpoch": 4
+ "cardsEpoch": 5
 }
