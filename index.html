@@ -649,7 +649,7 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.19</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
+    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.20</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button><button class="btn voice" id="vStart"><span class="mini-orb"></span>Talk it through</button></div>
   </div>
   <div class="panel starter" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -1539,11 +1539,12 @@ function cardInScope(c) {
 }
 /* Stance guard: "we want to AVOID a documents and biometrics journey" must not pop the pitch for documents.
    If avoidance language sits next to the trigger, show the card's "instead" card (alt), or nothing. */
-var AVOID_BEFORE = /\b(avoid|avoiding|without|rather not|instead of|rather than|get rid of|move away from|away from|steer clear of|don't want|do not want|dont want|wouldn't want|not keen on|don't like|no more|cut out|ditch|skip the|not interested in)\b/;
+var AVOID_BEFORE = /\b(avoid|avoiding|without|rather not|prefer not|not happy to|instead of|rather than|get rid of|move away from|away from|steer clear of|don't want|do not want|dont want|wouldn't want|not keen on|don't like|no more|cut out|ditch|skip the|not interested in)\b/;
 var AVOID_AFTER = /^[^.?!;]{0,40}\b(avoid|rather not|not keen|don't want|do not want|isn't for us|not for us|no thanks|is a no|we'd skip|put people off|puts people off|too much friction)\b/;
 function avoided(low, idx, len, trig) {
   if (AVOID_BEFORE.test(trig) || /\b(no|without|avoid)\b/.test(trig)) return false;   // the trigger already expresses the stance
-  var before = low.slice(Math.max(0, idx - 80), idx).split(/[.?!;]/).pop().trim().split(/\s+/).slice(-10).join(' ');
+  // only the words in the same clause count: "we don't want docs and bio, ideally a digital ID check" is against docs, not digital ID
+  var before = low.slice(Math.max(0, idx - 80), idx).split(/[.?!;,]|\b(?:but|ideally|instead|prefer(?:ably)?(?! not)|we'd like|would like|so we|and use|switch to|move to|go with)\b/).pop().trim().split(/\s+/).slice(-10).join(' ');
   return AVOID_BEFORE.test(before) || AVOID_AFTER.test(low.slice(idx + len));
 }
 function heardWord(low, m) {   // the words actually said, e.g. "orchestration" for the trigger "orchestrat*"
