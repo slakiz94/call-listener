@@ -556,6 +556,14 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 /* an opened card: fills the focus area, big type, readable at arm's length */
 .fx-open{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;border-radius:26px;overflow:hidden;background:var(--bg)}
 .fx-open.on{display:flex;animation:openIn .45s var(--ease) both}
+.fo-grid{flex:1;min-height:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}
+.fo-grid>.fo{min-height:0;cursor:pointer}
+.fo.new{animation:openIn .4s var(--ease) both}
+.fo.again{animation:foAgain .9s var(--ease)}
+@keyframes foAgain{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--fc) 70%,transparent)}100%{box-shadow:0 0 0 18px transparent}}
+.fo-tm{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--fc);opacity:.75;transform-origin:left;animation:foTm linear forwards}
+@keyframes foTm{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.fo-pin{flex:none;font-size:calc(13px*var(--ofs));font-weight:650;color:var(--muted);white-space:nowrap}
 @keyframes openIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .fo{--ofs:1;position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(14px*var(--ofs));overflow:hidden;
   padding:calc(24px*var(--ofs)) calc(34px*var(--ofs)) calc(26px*var(--ofs));border-radius:26px;border:1.5px solid color-mix(in srgb,var(--fc) 60%,transparent);
@@ -598,6 +606,15 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 .fx-layers input::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
 .fx-layers input:checked{background:var(--volt)}
 .fx-layers input:checked::after{transform:translateX(18px);background:var(--volt-ink)}
+.fx-layers .fx-mode{display:flex;gap:4px;padding:4px;margin:2px 8px 8px;border-radius:14px;background:var(--s2)}
+.fx-layers .fx-mode button{flex:1;min-height:40px;border:0;border-radius:11px;background:transparent;color:var(--text2);font-size:14px;font-weight:650}
+.fx-layers .fx-mode button.on{background:var(--volt);color:var(--volt-ink)}
+.fx-layers .fx-hold{padding:6px 10px 12px;font-size:15px;font-weight:600}
+.fx-layers .fx-hold small{display:block;font-size:12.5px;color:var(--muted);font-weight:500;margin-top:2px}
+.fx-layers .fx-hold b{color:var(--volt)}
+.fx-layers input.rng,input.rng{-webkit-appearance:auto;appearance:auto;width:100%;height:28px;background:transparent;margin:8px 0 0;accent-color:var(--volt);padding:0;border:0;min-height:0}
+.fx-layers input.rng::after{display:none}
+.fx-layers hr{border:0;border-top:1px solid var(--line2);margin:4px 8px}
 @media(max-width:900px){.fx-q{font-size:calc(28px*var(--fs))}.fo-title{font-size:calc(36px*var(--fs)*var(--ofs))}}
 @media(max-width:620px){.fx-coach{padding:14px 18px}.fl{max-width:230px}.fl .fl-t{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
@@ -609,7 +626,7 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.16</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
+    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.17</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button><button class="btn voice" id="vStart"><span class="mini-orb"></span>Talk it through</button></div>
   </div>
   <div class="panel starter" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -771,6 +788,12 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
       <label class="f">Your role<input type="text" id="sMyRole" placeholder="e.g. Business Development Director"></label>
       <label class="f">Battle cards pop on
         <select id="sBuyerOnly"><option value="1">The buyer's words (recommended)</option><option value="0">Anyone's words</option></select></label>
+    </div>
+    <div class="grid2">
+      <label class="f">Focus view: battle cards
+        <select id="sFxOpen"><option value="tap">Tap to open</option><option value="auto">Open automatically when heard</option></select></label>
+      <label class="f">Keep opened cards on screen: <b id="sFxHoldV">20 seconds</b>
+        <input type="range" id="sFxHold" min="0" max="60" step="5" value="20" class="rng"></label>
     </div>
   </div>
 
@@ -1210,6 +1233,7 @@ function renderSettings() {
   $('kDeepgram').value = lsGet(DG_KEY) || ''; $('kAnthropic').value = lsGet(AN_KEY) || '';
   $('sInstr').value = db.instructions || ''; $('sKnow').value = db.knowledge || '';
   $('sMyName').value = db.settings.myName || ''; $('sMyRole').value = db.settings.myRole || ''; $('sBuyerOnly').value = db.settings.buyerOnly === false ? '0' : '1';
+  $('sFxOpen').value = fxOpenMode(); $('sFxHold').value = fxHold(); $('sFxHoldV').textContent = holdLabel(fxHold());
   $('sChat').value = db.settings.chat || 'normal'; $('sSize').value = db.settings.size || '1';
   $('importBox').style.display = 'none';
 }
@@ -1234,6 +1258,7 @@ $('saveSettings').onclick = function () {
   db.instructions = $('sInstr').value;
   if ($('sKnow').value !== (db.knowledge || '')) db.customised = true;
   db.knowledge = $('sKnow').value; db.settings.myName = $('sMyName').value.trim(); db.settings.myRole = $('sMyRole').value.trim(); db.settings.buyerOnly = $('sBuyerOnly').value !== '0';
+  db.settings.fxOpen = $('sFxOpen').value; db.settings.fxHold = +$('sFxHold').value;
   db.keyterms = $('sKeyterms').value.split(/[,\n]/).map(function (s) { return s.trim(); }).filter(Boolean);
   db.settings.chat = $('sChat').value; db.settings.size = $('sSize').value;
   document.documentElement.style.setProperty('--fs', db.settings.size);
@@ -1430,17 +1455,19 @@ function matchCards(text, test, o) {
   var gapBlocked = !test && !focus && now - lastAnyCard < MIN_GAP[chat] / timeScale;   // Classic shows one card at a time, so it waits between cards
   var ln = o.line != null ? lines[o.line] : null, lab = ln ? lineLabel(ln) : null, sellerSpoke = lab && lab.side === 'seller';
   if (sellerSpoke && db.settings.buyerOnly !== false) return null;   // battle cards come from what the buyer says, never from the seller's own words
-  var best = null;
+  var best = null, cands = [];
   function consider(card, how, len, order, at) {   // competitors, then objections; where two phrases overlap the longer wins, otherwise what was said first
     var tier = TIER[card.cat] || 1, end = at + len;
     var better = !best || tier > best.tier || (tier === best.tier && (
       (at < best.end && best.at < end) ? (len > best.len || (len === best.len && order < best.order)) : at < best.at));
-    if (better) best = { card: card, how: how, len: len, tier: tier, order: order, at: at, end: end };
+    var x = { card: card, how: how, len: len, tier: tier, order: order, at: at, end: end };
+    if (better) best = x;
+    cands.push(x);
   }
   for (var i = 0; i < db.cards.length; i++) {
     var c = db.cards[i];
     if (!cardInScope(c) || isBrief(c) || (c.cat === 'vertical' && db.current && db.current.segment) || (gapBlocked && FAST_CATS.indexOf(c.cat) < 0)) continue;
-    if (o.final === false && FAST_CATS.indexOf(c.cat) < 0) continue;
+    if (o.final === false && !focus && FAST_CATS.indexOf(c.cat) < 0) continue;   // Focus pops every card the moment it's heard
     if (!test && lastShown[c.id] && now - lastShown[c.id] < cool) continue;
     if (c.not && c.not.length && c.not.some(function (n) { n = String(n).toLowerCase().trim(); return n && trigRe(n).test(low); })) continue;   // "Don't pop if" phrases
     var trs = c.sounds && c.sounds.length ? c.triggers.concat(c.sounds) : c.triggers;
@@ -1457,6 +1484,16 @@ function matchCards(text, test, o) {
     }
   }
   if (!best) return null;
+  if (focus) {   // Focus: two or three different things in one sentence each pop (phrases that overlap still count once; one persona at most)
+    var picks = [best];
+    cands.sort(function (a, b) { return a.at - b.at || b.len - a.len; }).forEach(function (x) {
+      if (picks.length >= FX_MAX_OPEN) return;
+      if (picks.some(function (p) { return p.card.id === x.card.id || (x.at < p.end && p.at < x.end) || (x.card.cat === 'persona' && p.card.cat === 'persona'); })) return;
+      picks.push(x);
+    });
+    picks.sort(function (a, b) { return a.at - b.at; }).forEach(function (p) { popCard(p.card, p.how); });
+    return best.card;
+  }
   popCard(best.card, best.how); return best.card;   // the most specific match wins: competitors, then objections, then the longest phrase
 }
 function plainLines() { return lines.map(function (l) { var lab = lineLabel(l); return { t: l.t, x: l.x, who: lab ? lab.t : '' }; }); }
@@ -2393,10 +2430,14 @@ function cleanup() {
    the coach panel below shows the one question that matters now, with a line of advice. Ideas that can wait float as
    outlined bubbles. Classic stays exactly as it was; both stay in sync, so you can switch mid-call. */
 var FX_DEF = { track: false, people: false, cap: false, ideas: true, test: false };
-var fx = { items: [], raf: 0, last: 0, w: 0, h: 0, cur: null, staleT: null, hotT: null, open: null };
+var fx = { items: [], raf: 0, last: 0, w: 0, h: 0, cur: null, staleT: null, hotT: null, open: [] };
 var FX_MAX_CARDS = 7, FX_MAX_IDEAS = 3;
 var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fxSet() { var o = db.settings.fx || {}, r = {}; for (var k in FX_DEF) r[k] = k in o ? !!o[k] : FX_DEF[k]; return r; }
+function fxOpenMode() { return db.settings.fxOpen === 'auto' ? 'auto' : 'tap'; }
+function fxHold() { var h = db.settings.fxHold; h = h == null || isNaN(+h) ? 20 : +h; return Math.max(0, Math.min(60, Math.round(h))); }
+function holdLabel(h) { return h ? h + ' seconds' : 'until I tap it'; }
+var FX_MAX_OPEN = 3;
 function isFocus() { return $('live').classList.contains('focus'); }
 function applyView() {
   var m = db.settings.view === 'focus' ? 'focus' : 'classic', L = $('live'), o = fxSet();
@@ -2420,13 +2461,28 @@ var FX_LAYERS = [
 ];
 function renderLayers() {
   var o = fxSet();
-  $('fxLayers').innerHTML = '<div class="lh">Focus shows</div>' + FX_LAYERS.map(function (l) {
+  var md = fxOpenMode(), h = fxHold();
+  $('fxLayers').innerHTML = '<div class="lh">Battle cards</div>' +
+    '<div class="fx-mode" id="fxMode"><button data-m="tap"' + (md === 'tap' ? ' class="on"' : '') + '>Tap to open</button><button data-m="auto"' + (md === 'auto' ? ' class="on"' : '') + '>Open automatically</button></div>' +
+    '<div class="fx-hold">Keep open: <b id="fxHoldV">' + holdLabel(h) + '</b><small>Slide to 0 to keep a card up until you tap it</small>' +
+    '<input type="range" class="rng" id="fxHoldR" min="0" max="60" step="5" value="' + h + '" aria-label="How long opened cards stay on screen"></div><hr>' +
+    '<div class="lh">Focus shows</div>' + FX_LAYERS.map(function (l) {
     return '<label><input type="checkbox" data-k="' + l[0] + '"' + (o[l[0]] ? ' checked' : '') + '><span>' + l[1] + '<small>' + l[2] + '</small></span></label>';
   }).join('');
 }
+$('fxLayers').onclick = function (e) {
+  var b = e.target.closest('#fxMode button'); if (!b) return;
+  db.settings.fxOpen = b.getAttribute('data-m'); save();
+  Array.prototype.forEach.call($('fxMode').children, function (x) { x.classList.toggle('on', x === b); });
+};
+$('fxLayers').oninput = function (e) {
+  if (e.target.id !== 'fxHoldR') return;
+  db.settings.fxHold = +e.target.value; $('fxHoldV').textContent = holdLabel(fxHold()); save();
+};
+$('sFxHold').oninput = function () { $('sFxHoldV').textContent = holdLabel(+this.value); };
 $('layersBtn').onclick = function (e) { e.stopPropagation(); var p = $('fxLayers'); if (!p.classList.contains('on')) renderLayers(); p.classList.toggle('on'); };
 $('fxLayers').onchange = function (e) {
-  var k = e.target.getAttribute('data-k'); if (!k) return;
+  var k = e.target.getAttribute('data-k'); if (!k || e.target.type !== 'checkbox') return;
   var o = fxSet(); o[k] = e.target.checked; db.settings.fx = o; save(); applyView();
   if (k === 'ideas' && !o.ideas) fx.items.filter(function (it) { return it.kind === 'idea'; }).forEach(fxRemove);
   renderFxHist();
@@ -2505,7 +2561,7 @@ function fxLoop(ts) {
   for (i = 0; i < its.length; i++) { if (its[i].x == null && W) fxSpot(its[i]); }
   if (!reduceMotion) {
     for (i = 0; i < its.length; i++) {
-      var a = its[i]; if (a.x == null || a.hold || fx.open) continue;
+      var a = its[i]; if (a.x == null || a.hold || fx.open.length) continue;
       var turn = (Math.random() - 0.5) * 1.4 * dt, c = Math.cos(turn), s = Math.sin(turn), vx = a.vx * c - a.vy * s, vy = a.vx * s + a.vy * c;
       var sp = Math.sqrt(vx * vx + vy * vy) || 1; vx = vx / sp * (sp + (a.speed - sp) * 0.05); vy = vy / sp * (sp + (a.speed - sp) * 0.05);
       a.vx = vx; a.vy = vy; a.x += vx * dt; a.y += vy * dt;
@@ -2537,12 +2593,14 @@ function fxCard(c, how) {
     var nb = it.el.querySelector('.fl-n'); nb.textContent = '×' + it.n; nb.classList.add('on');
     it.el.classList.remove('seen', 'calm'); it.el.classList.remove('fresh'); void it.el.offsetWidth; it.el.classList.add('fresh');
     clearTimeout(it.calmT); it.calmT = setTimeout(function () { it.el.classList.remove('fresh'); it.el.classList.add('calm'); }, 20000);
+    if (fxIsOpen(c)) fxOpenCard(c, how, true);   // already on screen: show it was heard again and restart its timer
     return;
   }
   var label = c.tag || c.title;
   var html = '<span class="fl-in"><span class="fl-dot"></span><span class="fl-tx"><span class="fl-t">' + esc(label) + '</span><span class="fl-s">' + esc(cardSub(c)) + '</span></span></span><span class="fl-n"></span>';
   var nit = fxAdd('card', c.id, html, c.color2 ? 'two' : '', '--fc:' + cardCol(c) + (c.color2 ? ';--fc2:' + c.color2 : ''));
   nit.card = c; nit.how = how; nit.el.setAttribute('aria-label', 'Open battle card: ' + c.title);
+  if (fxOpenMode() === 'auto' && fxVisible()) { nit.el.classList.add('seen'); fxOpenCard(c, how, true); }   // first time it's heard: straight to full size
 }
 /* an idea that can wait: float it as an outlined bubble */
 function addIdea(item) {
@@ -2577,27 +2635,75 @@ function fxCardHTML(c, how) {
   if (c.land) right += '<div class="fo-lbl" style="margin-top:14px">Careful</div><div class="fo-careful">' + esc(c.land) + '</div>';
   var sub = c.head && c.head !== c.title ? c.head : '';
   return '<div class="fo" style="--fc:' + cardCol(c) + (c.color2 ? ';--fc2:' + c.color2 : '') + '">' +
-    '<div class="fo-top"><span class="fo-fam"><i' + (c.color2 ? ' class="two"' : '') + '></i>' + esc(cardSub(c)) + '</span><span class="fo-heard">' + esc(heard) + '</span><button class="fo-x" data-a="close" aria-label="Close card">✕</button></div>' +
+    '<div class="fo-top"><span class="fo-fam"><i' + (c.color2 ? ' class="two"' : '') + '></i>' + esc(cardSub(c)) + '</span><span class="fo-heard">' + esc(heard) + '</span><span class="fo-pin"></span><button class="fo-x" data-a="close" aria-label="Close card">✕</button></div>' +
     '<div class="fo-title">' + esc(c.title) + '</div>' + (sub ? '<div class="fo-head">' + esc(sub) + '</div>' : '') +
-    '<div class="fo-cols' + (left && right ? ' two' : '') + '">' + (left ? '<div>' + left + '</div>' : '') + (right ? '<div>' + right + '</div>' : '') + '</div></div>' +
-    '<button class="fo-banner" id="foBanner" data-a="close"><b>New question</b><span></span></button>';
+    '<div class="fo-cols' + (left && right ? ' two' : '') + '">' + (left ? '<div>' + left + '</div>' : '') + (right ? '<div>' + right + '</div>' : '') + '</div></div>';
 }
-function fxOpenCard(c, how) {
-  var o = $('fxOpen'); fx.open = c;
-  o.innerHTML = fxCardHTML(c, how); o.classList.add('on'); o.setAttribute('aria-hidden', 'false');
-  fxFitOpen(); setTimeout(fxFitOpen, 500);
+/* Up to 3 cards open at once, side by side. Each has its own timer (the "Keep open" slider; 0 = until tapped). */
+function fxIsOpen(c) { return fx.open.some(function (p) { return p.c.id === c.id; }); }
+function fxOpenCard(c, how, auto) {
+  var o = $('fxOpen'), g = $('foGrid'), p = null, i;
+  if (!g) { o.innerHTML = '<div class="fo-grid" id="foGrid"></div><button class="fo-banner" id="foBanner" data-a="all"><b>New question</b><span></span></button>'; g = $('foGrid'); }
+  for (i = 0; i < fx.open.length; i++) if (fx.open[i].c.id === c.id) p = fx.open[i];
+  if (p) {   // already open: flash it and give it a fresh timer
+    p.el.classList.remove('new', 'again'); void p.el.offsetWidth; p.el.classList.add('again');
+    fxTime(p); return;
+  }
+  while (fx.open.length >= FX_MAX_OPEN) fxClosePanel(fx.open[0], true);   // a 4th card replaces the one opened longest ago
+  var w = document.createElement('div'); w.innerHTML = fxCardHTML(c, how);
+  p = { c: c, how: how, el: w.firstChild, t: 0 };
+  p.el.classList.add('new'); g.appendChild(p.el); fx.open.push(p);
+  if (!o.classList.contains('on')) { o.classList.add('on'); o.setAttribute('aria-hidden', 'false'); }
+  fxTime(p); fxLayoutOpen();
+}
+function fxTime(p) {
+  clearTimeout(p.t); p.t = 0;
+  var old = p.el.querySelector('.fo-tm'); if (old) old.remove();
+  var h = fxHold(), pin = p.el.querySelector('.fo-pin');
+  if (pin) pin.textContent = h ? '' : 'Tap to close';
+  if (!h) return;
+  var bar = document.createElement('i'); bar.className = 'fo-tm'; bar.style.animationDuration = h + 's'; p.el.appendChild(bar);
+  p.t = setTimeout(function () { fxClosePanel(p); }, h * 1000);
+}
+function fxLayoutOpen() {
+  var g = $('foGrid'); if (!g) return;
+  var n = fx.open.length, W = g.clientWidth || $('fxOpen').clientWidth;
+  var cols = n <= 1 ? 1 : (W / n >= 330 ? n : (n === 3 && W / 2 >= 330 ? 2 : 1));   // side by side when there's room; stack on a narrow (portrait) screen
+  g.style.gridTemplateColumns = 'repeat(' + cols + ',minmax(0,1fr))';
+  fx.open.forEach(function (p, i) { p.el.style.gridColumn = (n === 3 && cols === 2 && i === 2) ? '1 / -1' : ''; });
+  fxFitOpen(); setTimeout(fxFitOpen, 450);
 }
 function fxFitOpen() {
-  var el = $('fxOpen').querySelector('.fo'); if (!el || !fx.open) return;
-  el.classList.remove('fallback');
-  el.classList.toggle('wide', el.clientWidth > 760);
-  var s = 1.4; el.style.setProperty('--ofs', s);   // short cards grow to fill the space; long ones shrink to fit
-  while (el.scrollHeight > el.clientHeight + 1 && s > 0.5) { s = Math.round((s - 0.04) * 100) / 100; el.style.setProperty('--ofs', s); }
-  if (el.scrollHeight > el.clientHeight + 1) el.classList.add('fallback');
+  fx.open.forEach(function (p) {
+    var el = p.el; if (!el.isConnected) return;
+    el.classList.remove('fallback');
+    el.classList.toggle('wide', el.clientWidth > 760);
+    var lo = 0.4, hi = 1.4;   // short cards grow to fill the space; long ones shrink to fit
+    el.style.setProperty('--ofs', hi);
+    if (el.scrollHeight > el.clientHeight + 1) {
+      for (var k = 0; k < 7; k++) { var mid = (lo + hi) / 2; el.style.setProperty('--ofs', mid); if (el.scrollHeight > el.clientHeight + 1) hi = mid; else lo = mid; }
+      el.style.setProperty('--ofs', Math.max(0.4, Math.floor(lo * 100) / 100));
+    }
+    if (el.scrollHeight > el.clientHeight + 1) el.classList.add('fallback');
+  });
 }
-function fxCloseCard() { var o = $('fxOpen'); fx.open = null; o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); o.innerHTML = ''; fxKick(); }
-$('fxOpen').onclick = function (e) { var a = e.target.closest('[data-a="close"]'); if (a || e.target === this) fxCloseCard(); };
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fx.open) fxCloseCard(); });
+function fxClosePanel(p, quiet) {
+  var i = fx.open.indexOf(p); if (i < 0) return;
+  clearTimeout(p.t); fx.open.splice(i, 1); p.el.remove();
+  if (!fx.open.length) fxCloseCard(); else if (!quiet) fxLayoutOpen();
+}
+function fxCloseCard() {   // close every open card
+  var o = $('fxOpen');
+  fx.open.forEach(function (p) { clearTimeout(p.t); }); fx.open = [];
+  o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); o.innerHTML = ''; fxKick();
+}
+$('fxOpen').onclick = function (e) {
+  if (e.target.closest('[data-a="all"]') || e.target === this) return fxCloseCard();
+  var el = e.target.closest('.fo'); if (!el) return;
+  for (var i = 0; i < fx.open.length; i++) if (fx.open[i].el === el) return fxClosePanel(fx.open[i]);   // tap a card (or its ✕) to close just that one
+};
+window.addEventListener('resize', function () { if (fx.open.length) fxLayoutOpen(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fx.open.length) fxCloseCard(); });
 
 /* ---- the coach panel ---- */
 function fxShowQ(q, fromIdea) {
@@ -2612,10 +2718,10 @@ function fxShowQ(q, fromIdea) {
   var urgent = q.priority !== 'later' && !fromIdea;
   $('fxChips').innerHTML = (urgent ? '<span class="ai-chip now">Now</span>' : '<span class="ai-chip idea">Idea</span>') +
     (q.type && q.type !== 'None' ? '<span class="ai-chip">' + esc(q.type) + '</span>' : '') + (q.why && q.why !== 'none' ? '<span class="ai-chip cw">Why ' + esc(q.why) + '</span>' : '');
-  if (urgent && !fx.open) { void box.offsetWidth; box.classList.add('hot'); fx.hotT = setTimeout(function () { box.classList.remove('hot'); }, 2600); }
+  if (urgent && !fx.open.length) { void box.offsetWidth; box.classList.add('hot'); fx.hotT = setTimeout(function () { box.classList.remove('hot'); }, 2600); }
   fx.staleT = setTimeout(function () { box.classList.add('stale'); }, 60000 / Math.max(1, timeScale));
   fx.items.filter(function (it) { return it.kind === 'idea' && it.q === q; }).forEach(fxRemove);
-  var bn = $('foBanner'); if (bn && fx.open && urgent) { bn.querySelector('span').textContent = cleanQ(q.text); bn.classList.add('on'); fxFitOpen(); }
+  var bn = $('foBanner'); if (bn && fx.open.length && urgent) { bn.querySelector('span').textContent = cleanQ(q.text); bn.classList.add('on'); fxFitOpen(); }
   renderFxHist();
 }
 function renderFxHist() {
