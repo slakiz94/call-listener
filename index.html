@@ -609,7 +609,7 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.15</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
+    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.16</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button><button class="btn voice" id="vStart"><span class="mini-orb"></span>Talk it through</button></div>
   </div>
   <div class="panel starter" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -823,6 +823,7 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
       <label class="f">Label above the facts (optional)<input type="text" id="eFl" placeholder="e.g. Key pains, Talking points"></label>
       <label class="f">Label above the questions (optional)<input type="text" id="eAl" placeholder="e.g. Ask, then land it"></label>
     </div>
+    <label class="f">Don't pop if the sentence contains (comma separated, optional)<input type="text" id="eNot" placeholder="e.g. to encompass, encompasses"></label>
     <div class="sec">Focus view</div>
     <div class="grid2">
       <label class="f">Short label on the floating card (1 to 3 words)<input type="text" id="eTag" placeholder="e.g. Orchestration"></label>
@@ -1147,7 +1148,7 @@ function openEditor(id) {
   var fu = c.fu || {}; $('eFuM').value = fu.m || ''; $('eFuI').value = fu.i || ''; $('eFuV').value = fu.v || ''; $('eWhy').value = c.why || '';
   $('eFacts').value = (c.facts || []).join('\n'); $('eSay').value = (c.say || []).join('\n'); $('eAlt').value = c.alt || '';
   $('eAsks').value = (c.asks || []).map(function (a) { return (a.t ? a.t + ': ' : '') + a.q + (a.a ? ' → ' + a.a : ''); }).join('\n');
-  $('eFl').value = c.fl || ''; $('eAl').value = c.al || ''; $('eTag').value = c.tag || ''; $('eProduct').value = c.product || '';
+  $('eNot').value = (c.not || []).join(', '); $('eFl').value = c.fl || ''; $('eAl').value = c.al || ''; $('eTag').value = c.tag || ''; $('eProduct').value = c.product || '';
   var ec = $('eColor'); ec.value = c.color || ''; if (ec.value !== (c.color || '')) { var o = document.createElement('option'); o.value = c.color; o.textContent = 'Current colour'; ec.appendChild(o); ec.value = c.color; }
   edSegs = (c.segs || []).slice(); renderEdSegs();
   $('edDelete').style.visibility = editing ? 'visible' : 'hidden';
@@ -1178,6 +1179,7 @@ $('edSave').onclick = function () {
       var ans = '', k = l.search(/\s*(→|->)\s*/); if (k > 0) { ans = l.slice(k).replace(/^\s*(→|->)\s*/, '').trim(); l = l.slice(0, k).trim(); }
       var m = l.match(/^(Background|Motivation|Impact|Need|Value)\s*[:\-–]\s*(.+)$/i);
       return m ? { t: m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase(), q: m[2], a: ans } : { t: '', q: l, a: ans }; }),
+    not: $('eNot').value.split(',').map(function (x) { return x.trim(); }).filter(Boolean),
     fl: $('eFl').value.trim(), al: $('eAl').value.trim(), tag: $('eTag').value.trim(), product: $('eProduct').value.trim(), color: $('eColor').value };
   var prev = null; for (var pi = 0; pi < db.cards.length; pi++) if (db.cards[pi].id === card.id) prev = db.cards[pi];
   card.color2 = prev && prev.color === card.color ? (prev.color2 || '') : '';
@@ -1257,7 +1259,7 @@ function cleanCard(c, i) {
     fu: { m: str(fu.m), i: str(fu.i), v: str(fu.v) }, why: ['change', 'now', 'us'].indexOf(c.why) >= 0 ? c.why : '',
     covers: str(c.covers), into: arr(c.into).slice(0, 6), notinto: arr(c.notinto).slice(0, 5), level: str(c.level),
     facts: arr(c.facts).slice(0, 6), say: arr(c.say).slice(0, 4), alt: str(c.alt),
-    tag: str(c.tag), product: str(c.product), color: hexCol(c.color), color2: hexCol(c.color2), fl: str(c.fl), al: str(c.al),
+    not: arr(c.not), tag: str(c.tag), product: str(c.product), color: hexCol(c.color), color2: hexCol(c.color2), fl: str(c.fl), al: str(c.al),
     asks: (Array.isArray(c.asks) ? c.asks : []).map(function (a) { return a && typeof a === 'object' ? { t: str(a.t), q: str(a.q), a: str(a.a) } : { t: '', q: str(a), a: '' }; }).filter(function (a) { return a.q.trim(); }).slice(0, 4) };
 }
 function importData(text, msg) {
@@ -1392,8 +1394,8 @@ function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 var reCache = {};
 function trigRe(t) {
   if (reCache[t]) return reCache[t];
-  var stem = /\*$/.test(t), core = escRe(t.replace(/\*+$/, '')).replace(/\s+/g, '[\\s-]+');
-  return (reCache[t] = new RegExp('(^|[^a-z0-9])' + core + (stem ? '' : '($|[^a-z0-9])')));
+  var stem = /\*$/.test(t), core = escRe(t.replace(/\*+$/, '').replace(/\b([a-z])\.(?=[a-z]\b)/g, '$1').replace(/-/g, ' ')).replace(/\s+/g, '[\\s-]+');
+  return (reCache[t] = new RegExp('(^|[^a-z0-9])' + core + (stem ? '' : "(?:s|es|'s)?($|[^a-z0-9])")));   // plurals match too: passport -> passports
 }
 function cardInScope(c) {
   var seg = db.current && db.current.segment;
@@ -1414,32 +1416,48 @@ function heardWord(low, m) {   // the words actually said, e.g. "orchestration" 
   return low.slice(st, en).replace(/['-]+$/, '').trim();
 }
 var FAST_CATS = ['objection', 'competitor', 'trigger'];   // these may pop mid-sentence; the rest wait for the full sentence
+var FOCUS_COOLDOWN = 45000;   // in Focus a repeat only re-pulses the floating tile, so it can come back sooner
+var TIER = { competitor: 3, objection: 2 };
+function normTx(text) {   // lower case, curly quotes straightened, dotted acronyms joined (u.b.o. -> ubo, i.d. -> id)
+  var low = ' ' + String(text).toLowerCase().replace(/[‘’]/g, "'") + ' ';
+  return low.replace(/\b([a-z])\.(?=[a-z]\b)/g, '$1');
+}
 function matchCards(text, test, o) {
   o = o || {};
-  var low = ' ' + text.toLowerCase().replace(/[‘’]/g, "'") + ' ';
-  var now = Date.now(), chat = db.settings.chat || 'normal';
-  var gapBlocked = !test && now - lastAnyCard < MIN_GAP[chat] / timeScale;
+  var low = normTx(text);
+  var now = Date.now(), chat = db.settings.chat || 'normal', focus = typeof isFocus === 'function' && isFocus();
+  var cool = (focus ? FOCUS_COOLDOWN : COOLDOWN[chat]) / timeScale;
+  var gapBlocked = !test && !focus && now - lastAnyCard < MIN_GAP[chat] / timeScale;   // Classic shows one card at a time, so it waits between cards
   var ln = o.line != null ? lines[o.line] : null, lab = ln ? lineLabel(ln) : null, sellerSpoke = lab && lab.side === 'seller';
+  if (sellerSpoke && db.settings.buyerOnly !== false) return null;   // battle cards come from what the buyer says, never from the seller's own words
+  var best = null;
+  function consider(card, how, len, order, at) {   // competitors, then objections; where two phrases overlap the longer wins, otherwise what was said first
+    var tier = TIER[card.cat] || 1, end = at + len;
+    var better = !best || tier > best.tier || (tier === best.tier && (
+      (at < best.end && best.at < end) ? (len > best.len || (len === best.len && order < best.order)) : at < best.at));
+    if (better) best = { card: card, how: how, len: len, tier: tier, order: order, at: at, end: end };
+  }
   for (var i = 0; i < db.cards.length; i++) {
     var c = db.cards[i];
     if (!cardInScope(c) || isBrief(c) || (c.cat === 'vertical' && db.current && db.current.segment) || (gapBlocked && FAST_CATS.indexOf(c.cat) < 0)) continue;
     if (o.final === false && FAST_CATS.indexOf(c.cat) < 0) continue;
-    if (sellerSpoke && db.settings.buyerOnly !== false) continue;   // battle cards come from what the buyer says, never from the seller's own words
-    if (!test && lastShown[c.id] && now - lastShown[c.id] < COOLDOWN[chat] / timeScale) continue;
+    if (!test && lastShown[c.id] && now - lastShown[c.id] < cool) continue;
+    if (c.not && c.not.length && c.not.some(function (n) { n = String(n).toLowerCase().trim(); return n && trigRe(n).test(low); })) continue;   // "Don't pop if" phrases
     var trs = c.sounds && c.sounds.length ? c.triggers.concat(c.sounds) : c.triggers;
     for (var j = 0; j < trs.length; j++) {
       var t = String(trs[j]).toLowerCase().trim(); if (!t || t === '*') continue;
       var m = trigRe(t).exec(low); if (!m) continue;
-      var heard = heardWord(low, m) || t.replace(/\*$/, '');
+      var heard = heardWord(low, m) || t.replace(/\*$/, ''), at = m.index + m[1].length, len = Math.max(t.replace(/\*$/, '').length, heard.length);
       if (avoided(low, m.index, m[0].length, t)) {
         var alt = c.alt ? findCard(c.alt) : null;
-        if (alt && !(lastShown[alt.id] && now - lastShown[alt.id] < COOLDOWN[chat] / timeScale) && cardInScope(alt)) { popCard(alt, 'heard "' + heard + '" (they want to avoid it)'); return alt; }
+        if (alt && !(lastShown[alt.id] && now - lastShown[alt.id] < cool) && cardInScope(alt)) consider(alt, 'heard "' + heard + '" (they want to avoid it)', len, i, at);
         break;   // stance is against this card: try the next card
       }
-      popCard(c, 'heard "' + heard + '"' + (j >= c.triggers.length ? ' (sounds like)' : '')); return c;
+      consider(c, 'heard "' + heard + '"' + (j >= c.triggers.length ? ' (sounds like)' : ''), len, i, at);
     }
   }
-  return null;
+  if (!best) return null;
+  popCard(best.card, best.how); return best.card;   // the most specific match wins: competitors, then objections, then the longest phrase
 }
 function plainLines() { return lines.map(function (l) { var lab = lineLabel(l); return { t: l.t, x: l.x, who: lab ? lab.t : '' }; }); }
 function popCard(c, how) {
