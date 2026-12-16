@@ -560,10 +560,19 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
 .fx-coach.thinking .orb{animation:pulse 1s ease-in-out infinite}
 .fx-name{font-family:var(--disp);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
 .fx-state{font-size:12.5px;color:var(--dim);flex:1;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fx-chips{display:flex;gap:6px;flex:none}
+.fx-chips{display:flex;align-items:center;gap:6px;flex:none}
 .fx-chips .ai-chip.now{background:var(--volt);color:var(--volt-ink)}
 .fx-chips .ai-chip.idea{color:#d9c8ff;background:transparent;border:1px solid color-mix(in srgb,var(--violet) 70%,transparent)}
 .fx-coach.later::before{background:var(--violet)}
+.fx-coach.key{border-color:var(--volt)}
+.fx-coach.key::before{width:6px}
+.fx-coach.shake{animation:fxShake .62s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes fxShake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.fx-coach.hot.shake{animation:fxShake .62s cubic-bezier(.36,.07,.19,.97) both,hot 2.4s ease-out both}
+.fx-x{flex:none;width:40px;height:40px;margin-left:4px;border-radius:12px;border:1px solid var(--line3);background:rgba(255,255,255,.05);color:var(--text2);font-size:15px;display:grid;place-items:center;min-height:0;padding:0}
+#fxQ{cursor:pointer}
+#fx.cards .fx-hist{display:none}
+#fx.cards .fx-coach{min-height:0;max-height:40%}
 .fx-coach.later .fx-q{color:var(--text)}
 .fx-q{font-family:var(--disp);font-size:calc(34px*var(--fs));font-weight:600;line-height:1.17;letter-spacing:-.032em;color:var(--volt);text-wrap:balance;transition:opacity .8s}
 .fx-coach.idle .fx-q{color:var(--dim);font-weight:500;font-size:calc(20px*var(--fs));letter-spacing:-.01em}
@@ -671,7 +680,7 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.20</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
+    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.21</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button><button class="btn voice" id="vStart"><span class="mini-orb"></span>Talk it through</button></div>
   </div>
   <div class="panel starter" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -845,6 +854,8 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
         <select id="sFxOpen"><option value="tap">Tap to open</option><option value="auto">Open automatically when heard</option></select></label>
       <label class="f">Keep opened cards on screen: <b id="sFxHoldV">20 seconds</b>
         <input type="range" id="sFxHold" min="0" max="60" step="5" value="20" class="rng"></label>
+      <label class="f">Keep each coach question on screen: <b id="sQHoldV">60 seconds</b>
+        <input type="range" id="sQHold" min="15" max="120" step="15" value="60" class="rng"></label>
     </div>
   </div>
 
@@ -1308,7 +1319,7 @@ function renderSettings() {
   $('kDeepgram').value = lsGet(DG_KEY) || ''; $('kAnthropic').value = lsGet(AN_KEY) || '';
   $('sInstr').value = db.instructions || ''; $('sKnow').value = db.knowledge || '';
   $('sMyName').value = db.settings.myName || ''; $('sMyRole').value = db.settings.myRole || ''; $('sBuyerOnly').value = db.settings.buyerOnly === false ? '0' : '1';
-  $('sFxOpen').value = fxOpenMode(); $('sFxHold').value = fxHold(); $('sFxHoldV').textContent = holdLabel(fxHold());
+  $('sFxOpen').value = fxOpenMode(); $('sFxHold').value = fxHold(); $('sFxHoldV').textContent = holdLabel(fxHold()); $('sQHold').value = qHold(); $('sQHoldV').textContent = qHold() + ' seconds';
   $('sChat').value = db.settings.chat || 'normal'; $('sModel').value = coachModel(); $('sSize').value = db.settings.size || '1';
   $('importBox').style.display = 'none';
 }
@@ -1333,7 +1344,7 @@ $('saveSettings').onclick = function () {
   db.instructions = $('sInstr').value;
   if ($('sKnow').value !== (db.knowledge || '')) db.customised = true;
   db.knowledge = $('sKnow').value; db.settings.myName = $('sMyName').value.trim(); db.settings.myRole = $('sMyRole').value.trim(); db.settings.buyerOnly = $('sBuyerOnly').value !== '0';
-  db.settings.fxOpen = $('sFxOpen').value; db.settings.fxHold = +$('sFxHold').value;
+  db.settings.fxOpen = $('sFxOpen').value; db.settings.fxHold = +$('sFxHold').value; db.settings.qHold = +$('sQHold').value;
   db.keyterms = $('sKeyterms').value.split(/[,\n]/).map(function (s) { return s.trim(); }).filter(Boolean);
   db.settings.chat = $('sChat').value; db.settings.model = $('sModel').value; db.settings.size = $('sSize').value;
   document.documentElement.style.setProperty('--fs', db.settings.size);
@@ -1576,6 +1587,18 @@ function heardWord(low, m) {   // the words actually said, e.g. "orchestration" 
 var FAST_CATS = ['objection', 'competitor', 'trigger'];   // these may pop mid-sentence; the rest wait for the full sentence
 var FOCUS_COOLDOWN = 45000;   // in Focus a repeat only re-pulses the floating tile, so it can come back sooner
 var TIER = { competitor: 3, objection: 2 };
+/* Before the speakers are known (one voice, or the start of a call): does this line sound like the seller?
+   Questions about the buyer's world ("how does your onboarding journey work today?") and pitch lines ("we can help with that"). */
+var SELLER_PITCH = /\b(we can (?:help|do that|support|show)|we could (?:help|show)|we offer|we provide|we've helped|we have helped|we'd be able to|let me (?:show|walk|explain|share)|i can show you|i'll show you|what we do is|we work with (?:lots|loads|many|a lot|hundreds)|customers like|clients like|the way we|our platform can|our product can|our solution)\b/;
+var SELLER_ASK = /^(?:and |so |okay |ok |right |great |cool |just )?(?:how|what|who|when|where|why|which|do|does|did|are|is|have|has|can|could|would|will|tell me|talk me|walk me|help me understand)\b/;
+var BUYER_ASK = /\b(?:your (?:platform|product|solution|pricing|price|prices|tool|tools|api|offering|system|software|modules?|integration|contract|company|coverage|demo|roadmap)|do you (?:offer|have|do|support|cover|integrate|provide|work|need|require)|is it (?:just|only)|can you (?:do|offer|support|help|handle|integrate|show|send)|does (?:it|that|this)|how much|you guys (?:do|offer|have))\b/;
+function sellerish(text) {
+  var t = String(text || '').toLowerCase().replace(/[‘’]/g, "'").trim(), co = sellerCo().toLowerCase();
+  if (SELLER_PITCH.test(t)) return true;
+  if (co && new RegExp('\\b(here at|we at|at|with) ' + co.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b,? (we|our|i)\\b').test(t)) return true;
+  if (SELLER_ASK.test(t) && /\b(your|you|you're|you've|you guys)\b/.test(t) && !BUYER_ASK.test(t)) return true;
+  return false;
+}
 function normTx(text) {   // lower case, curly quotes straightened, dotted acronyms joined (u.b.o. -> ubo, i.d. -> id)
   var low = ' ' + String(text).toLowerCase().replace(/[‘’]/g, "'") + ' ';
   return low.replace(/\b([a-z])\.(?=[a-z]\b)/g, '$1');
@@ -1588,6 +1611,7 @@ function matchCards(text, test, o) {
   var gapBlocked = !test && !focus && now - lastAnyCard < MIN_GAP[chat] / timeScale;   // Classic shows one card at a time, so it waits between cards
   var ln = o.line != null ? lines[o.line] : null, lab = ln ? lineLabel(ln) : null, sellerSpoke = lab && lab.side === 'seller';
   if (sellerSpoke && db.settings.buyerOnly !== false) return null;   // battle cards come from what the buyer says, never from the seller's own words
+  if (!test && db.settings.buyerOnly !== false && !(lab && lab.side === 'buyer') && sellerish(text)) return null;   // speaker not known yet, but it sounds like the seller
   var best = null, cands = [];
   function consider(card, how, len, order, at) {   // competitors, then objections; where two phrases overlap the longer wins, otherwise what was said first
     var tier = TIER[card.cat] || 1, end = at + len;
@@ -2065,15 +2089,14 @@ function staticPrompt() {
     '- moment: buyer_answered (the buyer just finished saying something substantive), objection, buyer_question (the buyer asked the seller something), seller_talking (the seller is pitching, explaining or mid-question), small_talk, or wrap_up.',
     '- quote: the buyer\'s exact words (copied from the transcript, up to 20 words) that your question would respond to. Empty if there are none.',
     '',
-    'JOB 3: THE NEXT BEST QUESTION (the Copilot box). Silence is the default.',
-    'A wrong or generic question is worse than no question: the seller is mid-conversation and will stop trusting you. Set question.show to true ONLY if all of these are true:',
+    'JOB 3: THE NEXT BEST QUESTION (the Coach box). The seller wants a steady flow of good questions, but a wrong or generic one is worse than none. Set question.show to true when all of these are true:',
     '1. moment is buyer_answered or objection, and quote holds the buyer\'s own words.',
     '2. The question builds on that quote: it picks up the buyer\'s words or stance and asks for something they have NOT already said. Never echo: turning what they just told you into a hypothetical ("If you could X, what would that change?" straight after they said they want X) is not a question, it is their own sentence back. The question ladder in seller_instructions is a guide to direction, not a template to fill in.',
     '3. It has not been asked or answered already (check the notes, the summary and the questions already suggested).',
     '4. The seller would read it and think "yes, exactly that".',
-    'Otherwise set show to false. On a typical call you show a question after perhaps one in three buyer answers.',
-    'THINK LIKE AN EXPERT FIRST (question.insight, always fill it, never shown to anyone): in one short sentence, what would a specialist with ten years at ' + co + ' know about what the buyer just said that the buyer may not have thought through? Use the company knowledge, the battle cards and how this industry works: limits and trade-offs (data checks cannot match everyone: young people, people new to the country, thin credit files), knock-on effects on other teams, what peers usually run into, what a regulator expects, what happens at scale or on a busy day. Then write the question that leads the buyer to that point in their own words, without pitching. A question that only reflects the buyer back is weak; a question that shows you understand their world is strong. If you cannot find a real insight, set show to false.',
-    'PRIORITY (only when show is true): "now" when the moment clearly calls for it and the seller should act on it straight away: an objection, hesitancy or pushback, a buying signal, a pain with a real cost, a deadline, or a new use case the buyer has just revealed. "later" when the question is good and grounded but can wait: a useful thread to come back to, not urgent. Most questions are "later"; use "now" when the seller would regret missing it.',
+    'Otherwise set show to false. Aim to suggest a question after most substantive buyer answers (roughly two in three); stay quiet during small talk and while the seller is talking.',
+    'THINK LIKE AN EXPERT FIRST (question.insight, always fill it, never shown to anyone): in one short sentence, what would a specialist with ten years at ' + co + ' know about what the buyer just said that the buyer may not have thought through? Use the company knowledge, the battle cards and how this industry works: limits and trade-offs (data checks cannot match everyone: young people, people new to the country, thin credit files), knock-on effects on other teams, what peers usually run into, what a regulator expects, what happens at scale or on a busy day. Then write the question that leads the buyer to that point in their own words, without pitching. A question that only reflects the buyer back is weak; a question that shows you understand their world is strong. If there is no deeper insight, still suggest the best grounded next question.',
+    'PRIORITY (only when show is true): "key" is rare, at most three or four times in a whole call: a question the seller must not miss because it uncovers a missing qualification item (see the framework) or a missing why, moves the deal forward (decision process, budget owner, a deadline, next step), or ties together several things the buyer said earlier into one sharp question. Everything else is "normal". When in doubt, "normal".',
     'COACH (only when show is true): one or two short sentences, at most 30 words, spoken to the seller like a sales coach in their ear. Say what you noticed, naming or quoting the buyer\'s words, and the strategy or move to make next. It must be specific to this call, never generic advice. Good: "They said onboarding takes \'weeks\' twice. That\'s a cost they feel: quantify it before you mention any product." Good: "Hesitancy on cost. Don\'t defend price; find out if budget is frozen or just not planned." Do not repeat the question.',
     'LABEL (only when show is true): 2 to 4 words naming the idea for a small floating tag, e.g. "Cost of delay", "Budget owner", "After onboarding".',
     'STANCE: when the buyer says they want to avoid something, are against it, or had a bad experience with it, never pitch it and never ask about its features. Explore the stance instead: why they want to avoid it (Motivation), what it would cost if they had to do it anyway (Impact), what they would need instead (Need), or what getting it right would be worth (Value).',
@@ -2146,7 +2169,7 @@ var SCHEMA = {
     moment: { type: 'string', enum: ['buyer_answered', 'objection', 'buyer_question', 'seller_talking', 'small_talk', 'wrap_up'] },
     quote: { type: 'string' },
     question: { type: 'object', additionalProperties: false, required: ['insight', 'show', 'priority', 'text', 'coach', 'label', 'type', 'why'], properties: {
-      insight: { type: 'string' }, show: { type: 'boolean' }, priority: { type: 'string', enum: ['now', 'later'] }, text: { type: 'string' }, coach: { type: 'string' }, label: { type: 'string' },
+      insight: { type: 'string' }, show: { type: 'boolean' }, priority: { type: 'string', enum: ['key', 'normal'] }, text: { type: 'string' }, coach: { type: 'string' }, label: { type: 'string' },
       type: { type: 'string', enum: ['Background', 'Motivation', 'Impact', 'Need', 'Value', 'None'] },
       why: { type: 'string', enum: ['change', 'now', 'us', 'none'] } } },
     battle_card: { type: 'string' },
@@ -2302,13 +2325,13 @@ function applyAI(out, afterCard) {
   if (!q || !q.show || !q.text || !q.text.trim()) return;
   if (['buyer_answered', 'objection'].indexOf(out.moment) < 0 && q.type !== 'None') return;   // only after the buyer has said something real
   if (q.type !== 'None' && !grounded(out.quote)) return;                                    // and only in answer to words that were actually said
-  var pri = q.priority === 'later' ? 'later' : 'now';
-  if (pri === 'now' && !afterCard && Date.now() - ai.lastQ < Q_HOLD[chat] / timeScale) pri = 'later';   // too soon after the last one: keep it as an idea rather than drop it
+  var pri = q.priority === 'key' ? 'now' : 'later';   // "now" = a key question
   for (var i = 0; i < ai.asked.length; i++) if (similar(ai.asked[i], q.text)) return;
   ai.asked.push(q.text);
   var item = { text: q.text, type: q.type, why: q.why, coach: q.coach || '', label: q.label || '', priority: pri, quote: out.quote || '' };
-  if (pri === 'now' || (!isFocus() && !ai.cur) || (isFocus() && fxPanelFree())) { if (pri === 'now') ai.lastQ = Date.now(); setQuestion(item); }   // Focus: a could-ask question fills the panel when it's free
-  else addIdea(item);
+  var free = isFocus() ? fxPanelFree() : (!ai.cur || Date.now() - ai.lastQ > Q_HOLD[chat] / timeScale);
+  if (pri === 'now' || free) { ai.lastQ = Date.now(); setQuestion(item); }   // a key question always shows; any other shows when the panel is free
+  else addIdea(item);   // otherwise it waits as a floating idea and moves in when the panel frees up
 }
 $('testClaude').onclick = function () {
   var k = $('kAnthropic').value.trim(); if (!k) { $('testClaudeOut').textContent = 'Paste a key first.'; return; }
@@ -2676,6 +2699,8 @@ function renderLayers() {
     '<div class="fx-mode" id="fxMode"><button data-m="tap"' + (md === 'tap' ? ' class="on"' : '') + '>Tap to open</button><button data-m="auto"' + (md === 'auto' ? ' class="on"' : '') + '>Open automatically</button></div>' +
     '<div class="fx-hold">Keep open: <b id="fxHoldV">' + holdLabel(h) + '</b><small>Slide to 0 to keep a card up until you tap it</small>' +
     '<input type="range" class="rng" id="fxHoldR" min="0" max="60" step="5" value="' + h + '" aria-label="How long opened cards stay on screen"></div><hr>' +
+    '<div class="lh">Coach questions</div><div class="fx-hold">Keep each question: <b id="fxQHoldV">' + qHold() + ' seconds</b><small>Then the next one comes in. Tap ✕ to dismiss one sooner.</small>' +
+    '<input type="range" class="rng" id="fxQHoldR" min="15" max="120" step="15" value="' + qHold() + '" aria-label="How long each coach question stays"></div><hr>' +
     '<div class="lh">Focus shows</div>' + FX_LAYERS.map(function (l) {
     return '<label><input type="checkbox" data-k="' + l[0] + '"' + (o[l[0]] ? ' checked' : '') + '><span>' + l[1] + '<small>' + l[2] + '</small></span></label>';
   }).join('');
@@ -2686,10 +2711,12 @@ $('fxLayers').onclick = function (e) {
   Array.prototype.forEach.call($('fxMode').children, function (x) { x.classList.toggle('on', x === b); });
 };
 $('fxLayers').oninput = function (e) {
+  if (e.target.id === 'fxQHoldR') { db.settings.qHold = +e.target.value; $('fxQHoldV').textContent = qHold() + ' seconds'; save(); return; }
   if (e.target.id !== 'fxHoldR') return;
   db.settings.fxHold = +e.target.value; $('fxHoldV').textContent = holdLabel(fxHold()); save();
 };
 $('sFxHold').oninput = function () { $('sFxHoldV').textContent = holdLabel(+this.value); };
+$('sQHold').oninput = function () { $('sQHoldV').textContent = this.value + ' seconds'; };
 $('layersBtn').onclick = function (e) { e.stopPropagation(); var p = $('fxLayers'); if (!p.classList.contains('on')) renderLayers(); p.classList.toggle('on'); };
 $('fxLayers').onchange = function (e) {
   var k = e.target.getAttribute('data-k'); if (!k || e.target.type !== 'checkbox') return;
@@ -2850,7 +2877,6 @@ function fxCardHTML(c, how) {
     '<div class="fo-cols' + (left && right ? ' two' : '') + '">' + (left ? '<div>' + left + '</div>' : '') + (right ? '<div>' + right + '</div>' : '') + '</div></div>';
 }
 /* Up to 3 cards open at once, side by side. Each has its own timer (the "Keep open" slider; 0 = until tapped). */
-function fxIsOpen(c) { return fx.open.some(function (p) { return p.c.id === c.id; }); }
 var FX_ANIM = 520;
 function fxRel(r, g) { return { x: r.left - g.left, y: r.top - g.top, w: r.width, h: r.height }; }
 function fxNow(el) { return fxRel(el.getBoundingClientRect(), $('foGrid').getBoundingClientRect()); }   // where a card is on screen right now, even mid-glide
@@ -2871,13 +2897,16 @@ function fxSlots(n, W, H) {   // side by side when there's room; 2 on top and 1 
   }
   return out;
 }
+/* open cards cover the floating area only: the coach panel stays in view below them */
+function fxOverlayFit() { var f = $('fx').getBoundingClientRect(), d = $('fxField').getBoundingClientRect(); $('fxOpen').style.bottom = Math.max(0, Math.round(f.bottom - d.bottom)) + 'px'; }
+if (window.ResizeObserver) new ResizeObserver(function () { if (fx.open.length) { fxOverlayFit(); fxLayoutOpen(false); } }).observe($('fxCoach'));
 function fxIsOpen(c) { return fx.open.some(function (p) { return p.c.id === c.id; }); }
 function fxOpenCard(c, how, auto) {
   var o = $('fxOpen'), g = $('foGrid'), p = null, i;
   clearTimeout(fx.hideT);
-  if (!g) { o.innerHTML = '<div class="fo-grid" id="foGrid"></div><button class="fo-banner" id="foBanner" data-a="all"><b>New question</b><span></span></button>'; g = $('foGrid'); }
-  if (!o.classList.contains('on')) { o.classList.add('on'); o.setAttribute('aria-hidden', 'false'); }
-  void o.offsetWidth; o.classList.add('vis');
+  if (!g) { o.innerHTML = '<div class="fo-grid" id="foGrid"></div>'; g = $('foGrid'); }
+  if (!o.classList.contains('on')) { $('fx').classList.add('cards'); o.classList.add('on'); o.setAttribute('aria-hidden', 'false'); }
+  fxOverlayFit(); void o.offsetWidth; o.classList.add('vis');
   for (i = 0; i < fx.open.length; i++) if (fx.open[i].c.id === c.id) p = fx.open[i];
   if (p) {   // already open: flash it and give it a fresh timer
     p.el.classList.remove('again'); void p.el.offsetWidth; p.el.classList.add('again');
@@ -2940,7 +2969,7 @@ function fxHideOpen() {
   var o = $('fxOpen'); o.classList.remove('vis'); o.setAttribute('aria-hidden', 'true');
   var bn = $('foBanner'); if (bn) bn.classList.remove('on');
   clearTimeout(fx.hideT);
-  fx.hideT = setTimeout(function () { if (fx.open.length) return; o.classList.remove('on'); o.innerHTML = ''; fxKick(); }, reduceMotion ? 0 : FX_ANIM);
+  fx.hideT = setTimeout(function () { if (fx.open.length) return; o.classList.remove('on'); o.innerHTML = ''; $('fx').classList.remove('cards'); fxKick(); }, reduceMotion ? 0 : FX_ANIM);
 }
 function fxCloseCard() {   // close every open card
   fx.open.slice().forEach(function (p) { fxClosePanel(p, true); });
@@ -2955,39 +2984,58 @@ window.addEventListener('resize', function () { if (fx.open.length) fxLayoutOpen
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fx.open.length) fxCloseCard(); });
 
 /* ---- the coach panel ---- */
+function qHold() { var h = db.settings.qHold; h = h == null || isNaN(+h) ? 60 : +h; return Math.max(15, Math.min(120, Math.round(h))); }
 function fxShowQ(q, fromIdea) {
   if (!fx) return;
   var box = $('fxCoach'), el = $('fxQ'), why = $('fxWhy'), n = (fx.swapN = (fx.swapN || 0) + 1);
-  clearTimeout(fx.staleT); clearTimeout(fx.hotT); clearTimeout(fx.retireT); clearTimeout(fx.swapT);
-  box.classList.remove('stale', 'hot');
+  clearTimeout(fx.staleT); clearTimeout(fx.hotT); clearTimeout(fx.retireT); clearTimeout(fx.swapT); clearTimeout(fx.shakeT);
+  box.classList.remove('stale', 'hot', 'shake');
   fx.cur = q || null; fx.shownAt = Date.now();
   var showing = box.classList.contains('has') && !el.classList.contains('gone');
   function draw() {
     if (n !== fx.swapN) return;
     if (!q) {
-      box.classList.add('idle'); box.classList.remove('has', 'later'); el.className = 'fx-q'; el.textContent = 'Listening for the right moment.'; void el.offsetWidth; el.classList.add('in');
+      box.classList.add('idle'); box.classList.remove('has', 'later', 'key'); el.className = 'fx-q'; el.textContent = 'Listening for the right moment.'; void el.offsetWidth; el.classList.add('in');
       why.className = 'fx-why'; why.innerHTML = ''; $('fxChips').innerHTML = ''; renderFxHist(); return;
     }
-    var urgent = q.priority !== 'later' && !fromIdea;
-    box.classList.remove('idle'); box.classList.add('has'); box.classList.toggle('later', !urgent);
+    var key = q.priority !== 'later' && !fromIdea;
+    box.classList.remove('idle'); box.classList.add('has'); box.classList.toggle('later', !key); box.classList.toggle('key', key);
     el.className = 'fx-q' + (q.asked ? ' asked' : ''); el.innerHTML = '<span class="fx-qt">' + esc(cleanQ(q.text)) + '</span>'; void el.offsetWidth; el.classList.add('in');
     why.className = 'fx-why'; why.innerHTML = q.coach ? '<span class="k">Advice</span><span>' + esc(q.coach) + '</span>' : ''; void why.offsetWidth; why.classList.add('in');
-    $('fxChips').innerHTML = (urgent ? '<span class="ai-chip now">Ask now</span>' : '<span class="ai-chip idea">Could ask</span>') +
-      (q.type && q.type !== 'None' ? '<span class="ai-chip">' + esc(q.type) + '</span>' : '') + (q.why && q.why !== 'none' ? '<span class="ai-chip cw">Why ' + esc(q.why) + '</span>' : '');
-    if (urgent && !fx.open.length) { void box.offsetWidth; box.classList.add('hot'); fx.hotT = setTimeout(function () { box.classList.remove('hot'); }, 2600); }
-    fx.staleT = setTimeout(function () { box.classList.add('stale'); }, 60000 / Math.max(1, timeScale));
-    var bn = $('foBanner'); if (bn && fx.open.length && urgent) { bn.querySelector('span').textContent = cleanQ(q.text); var was = bn.classList.contains('on'); bn.classList.add('on'); if (!was) { fx.open.forEach(function (o) { o.from = fxNow(o.el); }); fxLayoutOpen(true); } }
+    $('fxChips').innerHTML = (key ? '<span class="ai-chip now">Key question</span>' : '<span class="ai-chip idea">Could ask</span>') +
+      (q.type && q.type !== 'None' ? '<span class="ai-chip">' + esc(q.type) + '</span>' : '') + (q.why && q.why !== 'none' ? '<span class="ai-chip cw">Why ' + esc(q.why) + '</span>' : '') +
+      '<button class="fx-x" data-a="dismiss" aria-label="Dismiss this question">✕</button>';
+    if (key && !reduceMotion) {   // rare: make sure the rep looks up
+      void box.offsetWidth; box.classList.add('hot', 'shake');
+      fx.hotT = setTimeout(function () { box.classList.remove('hot'); }, 2600);
+      fx.shakeT = setTimeout(function () { box.classList.remove('shake'); if (fx.cur === q && !q.asked) { void box.offsetWidth; box.classList.add('shake'); } }, 5000);
+    }
+    fx.staleT = setTimeout(function () { fxRetire(q); }, qHold() * 1000 / Math.max(1, timeScale));   // stays up for the "Keep questions" time, then makes way
     renderFxHist();
   }
   if (q) fx.items.filter(function (it) { return it.kind === 'idea' && it.q === q; }).forEach(fxRemove);
   if (showing && !reduceMotion) { el.className = el.className.replace(/\b(in|gone)\b/g, '') + ' swap'; why.classList.add('swap'); fx.swapT = setTimeout(draw, 220); }   // the old question slips out before the new one comes in
   else draw();
 }
-/* Focus: is the coach panel free for a "could ask" question? Empty, already asked, or nothing new for 60 seconds */
-function fxPanelFree() { return !fx.cur || fx.cur.asked || Date.now() - (fx.shownAt || 0) > 60000 / Math.max(1, timeScale); }
+/* a question leaves the panel (asked, dismissed or timed out): it fades away and the newest waiting idea moves in */
+function fxRetire(q, now) {
+  if (!q || fx.cur !== q) return;
+  clearTimeout(fx.staleT); clearTimeout(fx.retireT); clearTimeout(fx.shakeT);
+  $('fxCoach').classList.remove('shake', 'hot');
+  $('fxQ').classList.add('gone'); $('fxWhy').classList.add('gone');
+  fx.retireT = setTimeout(function () {
+    if (fx.cur !== q) return;
+    var wait = fx.items.filter(function (it) { return it.kind === 'idea' && !it.q.asked && !it.q.dismissed; }).pop();
+    if (wait) { clearTimeout(wait.expT); fxShowQ(wait.q, true); } else fxShowQ(null);
+  }, reduceMotion ? 0 : 600);
+}
+function fxDismiss() { var q = fx.cur; if (!q) return; q.dismissed = true; fxRetire(q); }
+/* Focus: is the coach panel free for a "could ask" question? Empty, asked, dismissed, or up for the full "Keep questions" time */
+function fxPanelFree() { return !fx.cur || fx.cur.asked || fx.cur.dismissed || Date.now() - (fx.shownAt || 0) > qHold() * 1000 / Math.max(1, timeScale); }
+$('fxCoach').addEventListener('click', function (e) { if (e.target.closest('[data-a="dismiss"]') || e.target.closest('#fxQ')) { if (fx.cur) fxDismiss(); } });
 function renderFxHist() {
   var floating = fx.items.filter(function (it) { return it.kind === 'idea'; }).map(function (it) { return it.q; });
-  var list = ai.qs.filter(function (q) { return q !== fx.cur && floating.indexOf(q) < 0; }).slice(-3).reverse();
+  var list = ai.qs.filter(function (q) { return q !== fx.cur && !q.dismissed && floating.indexOf(q) < 0; }).slice(-3).reverse();
   $('fxHist').innerHTML = list.map(function (q) {
     var k = ai.qs.indexOf(q), t = cleanQ(q.text);
     return '<button class="qchip' + (q.asked ? ' asked' : '') + '" data-q="' + k + '" title="' + esc(t) + '"><b>' + (q.asked ? '✓ Asked' : esc(q.label || (q.type && q.type !== 'None' ? q.type : 'Earlier'))) + '</b><span>' + esc(t) + '</span></button>';
@@ -2997,16 +3045,8 @@ $('fxHist').onclick = function (e) { var b = e.target.closest('[data-q]'); if (b
 function fxAsked() {
   if (!fx) return;
   if (fx.cur && fx.cur.asked && !$('fxQ').classList.contains('asked')) {   // a line draws through it, then it fades away
-    var q = fx.cur; $('fxQ').classList.add('asked'); clearTimeout(fx.staleT); clearTimeout(fx.retireT);
-    fx.retireT = setTimeout(function () {
-      if (fx.cur !== q) return;
-      $('fxQ').classList.add('gone'); $('fxWhy').classList.add('gone');
-      fx.retireT = setTimeout(function () {
-        if (fx.cur !== q) return;
-        var wait = fx.items.filter(function (it) { return it.kind === 'idea' && !it.q.asked; }).pop();   // a floating idea moves into the free panel
-        if (wait) { clearTimeout(wait.expT); fxShowQ(wait.q, true); } else fxShowQ(null);
-      }, 600);
-    }, 2600);
+    var q = fx.cur; $('fxQ').classList.add('asked'); clearTimeout(fx.staleT); clearTimeout(fx.shakeT); $('fxCoach').classList.remove('shake');
+    fx.staleT = setTimeout(function () { fxRetire(q); }, 2600);
   }
   fx.items.filter(function (it) { return it.kind === 'idea' && it.q.asked && !it.el.classList.contains('done'); }).forEach(function (it) {
     it.el.classList.add('done'); it.el.querySelector('.fl-s').textContent = '✓ Asked'; setTimeout(function () { fxRemove(it); renderFxHist(); }, 4000);
