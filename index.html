@@ -52,6 +52,7 @@ button:active{transform:scale(.97)}
 @keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #live.view{overflow:hidden;padding:16px 18px 12px;gap:10px}
 #live.view>*{max-width:none}
+#live.view{position:relative}
 
 /* side rail */
 nav{order:-1;position:relative;z-index:2;flex:none;width:calc(var(--rail) + env(safe-area-inset-left));display:flex;flex-direction:column;align-items:center;gap:6px;
@@ -306,6 +307,9 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 .k-say .lbl{color:var(--text2)}
 .k-say p{margin:0;background:var(--s2);border-left:3px solid var(--cc);border-radius:4px 12px 12px 4px;padding:calc(9px*var(--cfs)) calc(13px*var(--cfs));font-size:calc(16px*var(--fs)*var(--cfs));line-height:1.4;color:#fff}
 .k-ask .lbl{color:var(--dim)}
+.k-title{font-family:var(--disp);font-size:calc(14px*var(--fs)*var(--cfs));font-weight:700;color:var(--cc);letter-spacing:.08em;text-transform:uppercase;flex:none;margin-bottom:calc(-6px*var(--cfs))}
+.k-qa{margin-bottom:6px}.k-qa .qq{color:var(--text);font-weight:600}
+.k-qa .aa{display:block;color:var(--text2);font-size:.92em;margin-top:2px;font-weight:450}.k-qa .aa::before{content:"→ ";color:var(--cc);font-weight:700}
 .k-ask div{color:var(--text2);margin-bottom:3px}
 .k-ask i{font-style:normal;font-size:.78em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-right:6px}
 .c-proof ul{margin:0;padding-left:1em}.c-proof li::marker{color:var(--good)}.c-proof .num{color:var(--good);font-weight:700}
@@ -397,6 +401,9 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 @keyframes qIn{from{opacity:0}to{opacity:1}}
 @keyframes qOut{to{opacity:0}}
 .ai-prev{display:none}
+.ai-coach{margin-top:8px;font-size:calc(15px*var(--fs));line-height:1.45;color:var(--text2);font-weight:500;max-width:70ch}
+.ai-coach:empty{display:none}
+.ai-coach::before{content:"Coach  ";font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
 .ai-q.asked{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}
 .ai-q.asked::after{content:" ✓";color:var(--good);text-decoration:none;display:inline-block}
 .ai-hist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -447,6 +454,152 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 .key-ok{color:var(--good)!important}
 .savebar{position:sticky;bottom:-44px;margin-bottom:-44px;padding:12px 16px;display:flex;justify-content:flex-end;align-items:center;gap:14px;z-index:3;
   background:rgba(14,14,18,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}
+/* ================= FOCUS VIEW ================= */
+.vseg{display:inline-flex;background:var(--s1);border:1px solid var(--line2);border-radius:12px;padding:3px;gap:2px}
+.vseg button{border:0;background:none;color:var(--muted);font-weight:650;font-size:14px;padding:7px 14px;border-radius:9px;min-height:34px}
+.vseg button.on{background:var(--text);color:#0a0a0d}
+#layersBtn{display:none}
+#fx{display:none}
+#live.focus #fx{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;position:relative}
+#live.focus #layersBtn{display:inline-flex}
+#live.focus #txToggle,#live.focus .live-main{display:none}
+#live.focus:not(.l-track) #flow,#live.focus:not(.l-track) .strips{display:none}
+#live.focus:not(.l-people) #people{display:none}
+#live.focus:not(.l-test) .sim,#live.focus:not(.l-test) #practice{display:none}
+#live.focus .live-top .who{font-size:19px}
+#live.focus .live-top .who small{display:none}
+#live.focus .timer{font-size:18px;padding:5px 12px}
+
+/* the field: floating cards and ideas drift here */
+#fxField{position:relative;flex:1 1 auto;min-height:150px;overflow:hidden;border-radius:26px;border:1px solid var(--line);
+  background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.025),transparent 60%),
+    radial-gradient(circle,rgba(255,255,255,.055) 1px,transparent 1.4px) 0 0/28px 28px,#0b0b0f}
+.fx-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:30px;
+  color:var(--dim);font-size:15px;line-height:1.5;pointer-events:none;transition:opacity .6s}
+.fx-empty b{font-family:var(--disp);font-size:20px;color:var(--muted);letter-spacing:-.02em;font-weight:650}
+#fxField.has .fx-empty{opacity:0}
+.fx-legend{position:absolute;left:14px;bottom:12px;right:14px;display:flex;flex-wrap:wrap;gap:6px 14px;pointer-events:none;z-index:1}
+.fx-legend span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--dim);letter-spacing:.01em}
+.fx-legend i{width:9px;height:9px;border-radius:3px;background:var(--fc);flex:none}
+.fx-legend i.two{background:linear-gradient(90deg,var(--fc) 50%,var(--fc2) 50%)}
+.fx-legend i.idea{background:none;border:1.5px dashed var(--volt);border-radius:50%;width:11px;height:11px}
+#live.l-cap .fx-legend{bottom:46px}
+.fx-cap{display:none;position:absolute;left:14px;right:14px;bottom:10px;z-index:1;font-size:14.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:left;
+  padding:7px 12px;border-radius:10px;background:rgba(10,10,13,.75);pointer-events:none}
+.fx-cap span{direction:ltr;unicode-bidi:embed}
+#live.l-cap .fx-cap{display:block}
+
+/* a floating battle card: a small solid tile in the card's colour, pulsing while it is new */
+.fl{position:absolute;left:0;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;border-radius:18px;border:1px solid color-mix(in srgb,var(--fc) 55%,transparent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--fc) 22%,#121217),color-mix(in srgb,var(--fc) 10%,#0f0f13));color:#fff;text-align:left;
+  will-change:transform;touch-action:manipulation;-webkit-tap-highlight-color:transparent;max-width:300px;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:opacity .5s,filter .5s}
+.fl:active{transform:none}
+.fl .fl-dot{position:relative;width:14px;height:14px;border-radius:5px;background:var(--fc);flex:none}
+.fl.two .fl-dot{background:linear-gradient(135deg,var(--fc) 50%,var(--fc2) 50%)}
+.fl .fl-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fl .fl-t{font-family:var(--disp);font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl .fl-s{font-size:12px;font-weight:650;color:color-mix(in srgb,var(--fc) 70%,#fff);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl .fl-n{position:absolute;top:-8px;right:-8px;min-width:24px;height:24px;border-radius:12px;padding:0 6px;display:none;align-items:center;justify-content:center;
+  background:var(--fc);color:#0a0a0d;font-size:12px;font-weight:800}
+.fl .fl-n.on{display:inline-flex}
+.fl::before,.fl::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:2px solid var(--fc);pointer-events:none;opacity:0}
+.fl.fresh::before{animation:ring 2.2s cubic-bezier(.2,.6,.3,1) infinite}
+.fl.fresh::after{animation:ring 2.2s cubic-bezier(.2,.6,.3,1) 1.1s infinite}
+.fl.calm::before{animation:ring 4.5s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes ring{0%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(1.32,1.6)}}
+.fl.fresh .fl-dot{animation:dotPulse 1.1s ease-in-out infinite alternate}
+@keyframes dotPulse{from{transform:scale(1)}to{transform:scale(1.25)}}
+.fl.seen{opacity:.6;filter:saturate(.6)}
+.fl.seen .fl-dot{opacity:.8}
+.fl .fl-in{display:flex;align-items:center;gap:12px;animation:flIn .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes flIn{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
+.fl.bye{opacity:0!important;transition:opacity .45s}
+/* an idea from the coach: round, outlined, no fill, so it never reads as a battle card */
+.fl.idea{--fc:var(--volt);border:1.5px dashed rgba(212,255,63,.75);background:rgba(16,18,8,.82);border-radius:999px;padding:10px 18px 10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.fl.idea .fl-dot{width:26px;height:26px;border-radius:50%;background:rgba(212,255,63,.14);display:grid;place-items:center;color:var(--volt);font-size:14px;font-weight:800}
+.fl.idea .fl-dot::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--volt);transform:rotate(45deg)}
+.fl.idea .fl-t{font-size:17px;color:var(--volt)}
+.fl.idea .fl-s{color:var(--muted)}
+.fl.idea.fresh::before,.fl.idea.fresh::after,.fl.idea.calm::before{animation:none}
+.fl.idea{animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{50%{border-color:rgba(212,255,63,.35)}}
+.fl.idea.done{border-style:solid;border-color:var(--good)}
+.fl.idea.done .fl-t{color:var(--good);text-decoration:line-through}
+
+/* the coach: the one place to read during a call */
+.fx-coach{position:relative;flex:none;display:flex;flex-direction:column;gap:10px;min-height:clamp(190px,34%,330px);max-height:52%;overflow:hidden;
+  padding:18px 28px 18px 30px;border-radius:26px;background:#0d0d11;border:1px solid var(--line2);transition:border-color .6s}
+.fx-coach::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:4px;border-radius:0 4px 4px 0;background:var(--volt);opacity:0;transition:opacity .6s}
+.fx-coach.has::before{opacity:1}
+.fx-coach.hot{border-color:var(--volt);animation:hot 2.4s ease-out both}
+@keyframes hot{0%{box-shadow:0 0 0 0 rgba(212,255,63,.5)}100%{box-shadow:0 0 0 18px rgba(212,255,63,0)}}
+.fx-ch{display:flex;align-items:center;gap:10px}
+.fx-coach.thinking .orb{animation:pulse 1s ease-in-out infinite}
+.fx-name{font-family:var(--disp);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.fx-state{font-size:12.5px;color:var(--dim);flex:1;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-chips{display:flex;gap:6px;flex:none}
+.fx-chips .ai-chip.now{background:var(--volt);color:var(--volt-ink)}
+.fx-chips .ai-chip.idea{color:var(--text2);background:var(--s3)}
+.fx-q{font-family:var(--disp);font-size:calc(34px*var(--fs));font-weight:600;line-height:1.17;letter-spacing:-.032em;color:var(--volt);text-wrap:balance;transition:opacity .8s}
+.fx-coach.idle .fx-q{color:var(--dim);font-weight:500;font-size:calc(20px*var(--fs));letter-spacing:-.01em}
+.fx-q.in{animation:qIn 1.2s ease-out both}
+.fx-q.asked{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}
+.fx-q.asked::after{content:" ✓";color:var(--good);display:inline-block}
+.fx-coach.stale .fx-q{opacity:.5}
+.fx-why{display:flex;gap:12px;align-items:baseline;font-size:calc(18px*var(--fs));line-height:1.45;color:var(--text2);font-weight:450;max-width:78ch}
+.fx-why:empty{display:none}
+.fx-why .k{flex:none;font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--violet);position:relative;top:-2px}
+.fx-why.in{animation:qIn 1.6s .35s ease-out both}
+.fx-hist{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.fx-hist:empty{display:none}
+
+/* an opened card: fills the focus area, big type, readable at arm's length */
+.fx-open{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;border-radius:26px;overflow:hidden;background:var(--bg)}
+.fx-open.on{display:flex;animation:openIn .45s var(--ease) both}
+@keyframes openIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.fo{--ofs:1;position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(14px*var(--ofs));overflow:hidden;
+  padding:calc(24px*var(--ofs)) calc(34px*var(--ofs)) calc(26px*var(--ofs));border-radius:26px;border:1.5px solid color-mix(in srgb,var(--fc) 60%,transparent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--fc) 16%,#121217) 0%,#111115 38%)}
+.fo.fallback{overflow-y:auto}
+.fo-top{display:flex;align-items:center;gap:12px;flex:none}
+.fo-fam{display:inline-flex;align-items:center;gap:8px;font-size:calc(14px*var(--ofs));font-weight:700;color:color-mix(in srgb,var(--fc) 75%,#fff);letter-spacing:.03em}
+.fo-fam i{width:12px;height:12px;border-radius:4px;background:var(--fc)}
+.fo-fam i.two{background:linear-gradient(135deg,var(--fc) 50%,var(--fc2) 50%)}
+.fo-heard{font-size:calc(14px*var(--ofs));color:var(--muted);font-weight:550;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fo-x{flex:none;width:56px;height:56px;border-radius:16px;border:1px solid var(--line3);background:rgba(255,255,255,.06);color:#fff;font-size:22px;display:grid;place-items:center}
+.fo-title{font-family:var(--disp);font-size:calc(44px*var(--fs)*var(--ofs));font-weight:700;letter-spacing:-.04em;line-height:1.02;color:#fff;flex:none}
+.fo-head{font-family:var(--disp);font-size:calc(23px*var(--fs)*var(--ofs));font-weight:650;letter-spacing:-.02em;line-height:1.2;color:color-mix(in srgb,var(--fc) 55%,#fff);flex:none;margin-top:calc(-6px*var(--ofs))}
+.fo-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(16px*var(--ofs)) calc(34px*var(--ofs));flex:none}
+.fo.wide .fo-cols.two{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.fo-lbl{font-family:var(--disp);font-size:calc(12px*var(--ofs));font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:calc(8px*var(--ofs))}
+.fo ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(10px*var(--ofs))}
+.fo li{position:relative;padding-left:calc(24px*var(--ofs));font-size:calc(23px*var(--fs)*var(--ofs));line-height:1.32;font-weight:500;color:var(--text);letter-spacing:-.01em}
+.fo li::before{content:"";position:absolute;left:0;top:.5em;width:calc(9px*var(--ofs));height:calc(9px*var(--ofs));border-radius:3px;background:var(--fc)}
+.fo li .num,.fo .fo-a .num{color:#fff;font-weight:750}
+.fo-qa{display:flex;flex-direction:column;gap:calc(12px*var(--ofs))}
+.fo-qa>div{border-left:3px solid color-mix(in srgb,var(--fc) 70%,transparent);padding-left:calc(14px*var(--ofs))}
+.fo-q{font-size:calc(21px*var(--fs)*var(--ofs));font-weight:650;line-height:1.3;color:#fff}
+.fo-a{font-size:calc(18px*var(--fs)*var(--ofs));line-height:1.38;color:var(--text2);margin-top:calc(4px*var(--ofs))}
+.fo-a::before{content:"→ ";color:var(--fc);font-weight:700}
+.fo-careful{font-size:calc(17px*var(--fs)*var(--ofs));color:#ffd0d0;line-height:1.4}
+.fo-banner{flex:none;margin-top:10px;display:none;align-items:center;gap:14px;padding:14px 20px;border-radius:18px;background:var(--volt);color:var(--volt-ink);border:0;text-align:left;width:100%}
+.fo-banner.on{display:flex;animation:openIn .4s var(--ease) both}
+.fo-banner b{font-family:var(--disp);font-size:12px;letter-spacing:.14em;text-transform:uppercase;flex:none}
+.fo-banner span{font-family:var(--disp);font-size:19px;font-weight:650;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* "Show" menu: choose what Focus shows */
+.fx-layers{display:none;position:absolute;right:18px;top:74px;z-index:30;width:min(360px,calc(100% - 36px));padding:10px;border-radius:20px;background:#15151b;border:1px solid var(--line3);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.fx-layers.on{display:block;animation:openIn .25s var(--ease) both}
+.fx-layers .lh{font-family:var(--disp);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:8px 10px 6px}
+.fx-layers label{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:600}
+.fx-layers label:hover{background:var(--s2)}
+.fx-layers label small{display:block;font-size:12.5px;color:var(--muted);font-weight:500;margin-top:2px}
+.fx-layers input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:13px;background:var(--s3);position:relative;transition:background .2s;margin:0;min-height:0;padding:0;border:0}
+.fx-layers input::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
+.fx-layers input:checked{background:var(--volt)}
+.fx-layers input:checked::after{transform:translateX(18px);background:var(--volt-ink)}
+@media(max-width:900px){.fx-q{font-size:calc(28px*var(--fs))}.fo-title{font-size:calc(36px*var(--fs)*var(--ofs))}}
+@media(max-width:620px){.fx-coach{padding:14px 18px}.fl{max-width:230px}.fl .fl-t{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
@@ -456,7 +609,7 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.14</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
+    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.15</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button><button class="btn voice" id="vStart"><span class="mini-orb"></span>Talk it through</button></div>
   </div>
   <div class="panel starter" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -488,12 +641,29 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
   <div class="live-top">
     <div class="who" id="liveWho">No call prepared <small>Tap Prep to add context, or just start</small></div>
     <span class="timer" id="timer">0:00</span>
+    <div class="vseg" id="viewSeg" role="group" aria-label="Screen layout"><button data-m="classic">Classic</button><button data-m="focus">Focus</button></div>
+    <button class="btn ghost sm" id="layersBtn" aria-label="Choose what Focus shows"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/></svg>Show</button>
     <button class="btn ghost sm" id="txToggle">Hide transcript</button>
     <button class="btn go" id="toggle" style="min-width:170px">Start listening</button>
   </div>
   <div id="people"></div>
   <div id="flow"><span class="pl">Call flow</span><div class="fl-steps" id="flSteps"></div><button class="fl-chip" id="bmBtn"></button><button class="btn pri sm" id="pbBtn">Playback</button></div>
   <div class="meter"><div id="level"></div></div>
+  <div id="fxLayers" class="fx-layers" role="dialog" aria-label="What Focus shows"></div>
+  <div id="fx">
+    <div id="fxField">
+      <div class="fx-empty" id="fxEmpty"><b>Clear screen. Nothing to read yet.</b>As things come up on the call, battle cards and ideas float in here. Tap one to open it.</div>
+      <div class="fx-legend" id="fxLegend"></div>
+      <div class="fx-cap" id="fxCap"></div>
+    </div>
+    <div id="fxCoach" class="fx-coach idle">
+      <div class="fx-ch"><span class="orb"></span><span class="fx-name">Coach</span><span class="fx-state" id="fxState">Standing by</span><span class="fx-chips" id="fxChips"></span></div>
+      <div class="fx-q" id="fxQ">Listening for the right moment.</div>
+      <div class="fx-why" id="fxWhy"></div>
+      <div class="fx-hist" id="fxHist"></div>
+    </div>
+    <div id="fxOpen" class="fx-open" aria-hidden="true"></div>
+  </div>
   <div class="strips"><div class="qual" id="qual"></div><div class="why" id="why"></div></div>
   <div class="live-main" id="liveMain">
     <div id="txWrap"><div id="finals"></div><p id="interim"></p></div>
@@ -503,6 +673,7 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
       <div class="ai-wrap" id="aiWrap"><div class="ai">
         <div class="ai-head"><div class="orb"></div><span class="ai-name">Copilot</span><span class="ai-state" id="aiStateLine">Standing by</span><span class="ai-chips" id="aiChips"></span></div>
         <div class="ai-q idle" id="aiQ">Your next best question will appear here.</div>
+        <div class="ai-coach" id="aiCoach"></div>
         <div class="ai-hist" id="aiHist"></div>
         <div class="ai-prev" id="aiPrev"></div>
       </div></div>
@@ -647,7 +818,17 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
     <label class="f">Key facts (one per line, 3 to 5; lead with the number)<textarea id="eFacts" placeholder="e.g. 8,500+ ID document types from 195 countries"></textarea></label>
     <label class="f">Mention lines (one per line, 2 or 3 things you could say out loud)<textarea id="eSay" placeholder="e.g. Most of our banks start with data-only checks, so documents only appear for the few who fail."></textarea></label>
     <label class="f">Proof (one per line: customer and result)<textarea id="eProof" placeholder="e.g. Revolut: KYC time cut 97%"></textarea></label>
-    <label class="f">Optional questions (one per line, start with the type, e.g. "Impact: ...")<textarea id="eAsks" placeholder="Impact: What happens today when a good fake gets through?"></textarea></label>
+    <label class="f">Questions (one per line; optionally start with the type, e.g. "Impact: ...", and add the reply after an arrow: question → what to say)<textarea id="eAsks" placeholder="How many cases go to manual review? → They automate ~90%, we do 95%"></textarea></label>
+    <div class="grid2">
+      <label class="f">Label above the facts (optional)<input type="text" id="eFl" placeholder="e.g. Key pains, Talking points"></label>
+      <label class="f">Label above the questions (optional)<input type="text" id="eAl" placeholder="e.g. Ask, then land it"></label>
+    </div>
+    <div class="sec">Focus view</div>
+    <div class="grid2">
+      <label class="f">Short label on the floating card (1 to 3 words)<input type="text" id="eTag" placeholder="e.g. Orchestration"></label>
+      <label class="f">Product or group (shown under the label)<input type="text" id="eProduct" placeholder="e.g. GBG Go"></label>
+    </div>
+    <label class="f">Colour<select id="eColor"><option value="">Category colour</option><option value="#4d9bff">Blue</option><option value="#2fe0a6">Mint</option><option value="#c792ff">Violet</option><option value="#ffa53d">Amber</option><option value="#ff7ac6">Pink</option><option value="#55e3e3">Cyan</option><option value="#ffcc3d">Yellow</option><option value="#ff5d73">Red</option></select></label>
     <div class="grid2">
       <label class="f">Careful (what not to say)<input type="text" id="eLand"></label>
       <label class="f">Which why does this card serve?<select id="eWhy"><option value="">Not set</option><option value="change">Why change</option><option value="now">Why now</option><option value="us">Why us</option></select></label>
@@ -805,6 +986,7 @@ function show(v) {
   if (v === 'settings') renderSettings();
   if (v === 'prep') renderPrep();
   if (v === 'live') renderLiveHeader();
+  if (v === 'live' && typeof fxKick === 'function') { fxMeasure(); fxKick(); }
   lsSet('callCopilot.view', v);
 }
 $('nav').onclick = function (e) { var b = e.target.closest('button'); if (b) show(b.getAttribute('data-v')); };
@@ -942,7 +1124,7 @@ function renderLibrary() {
     return (c.title + ' ' + c.triggers.join(' ') + ' ' + c.head + ' ' + c.line).toLowerCase().indexOf(q) >= 0;
   });
   $('libList').innerHTML = list.length ? list.map(function (c) {
-    return '<button class="bc" data-id="' + c.id + '" style="--cc:var(--c-' + c.cat + ')"><span class="tag cat">' + esc(catName(c.cat)) + (c.sample ? ' · sample' : '') + '</span>' +
+    return '<button class="bc" data-id="' + c.id + '" style="--cc:' + cardCol(c) + '"><span class="tag cat">' + esc(c.product && c.cat !== 'competitor' ? c.product : catName(c.cat)) + (c.sample ? ' · sample' : '') + '</span>' +
       '<span class="t">' + esc(c.title) + '</span>' + (c.line ? '<span class="ln">' + esc(cleanQ(c.line)) + '</span>' : (c.head ? '<span class="ln">' + esc(c.head) + '</span>' : '')) +
       '<span class="trig">Listens for: ' + esc(c.triggers.concat(c.sounds || []).join(', ') || 'nothing yet') + '</span></button>';
   }).join('') : '<div class="empty"><b>Nothing here yet</b>Try another search, or tap "+ New card" to write one.</div>';
@@ -964,7 +1146,9 @@ function openEditor(id) {
   $('eProof').value = c.proof || ''; $('eQ').value = c.q || ''; $('eLand').value = c.land || '';
   var fu = c.fu || {}; $('eFuM').value = fu.m || ''; $('eFuI').value = fu.i || ''; $('eFuV').value = fu.v || ''; $('eWhy').value = c.why || '';
   $('eFacts').value = (c.facts || []).join('\n'); $('eSay').value = (c.say || []).join('\n'); $('eAlt').value = c.alt || '';
-  $('eAsks').value = (c.asks || []).map(function (a) { return (a.t ? a.t + ': ' : '') + a.q; }).join('\n');
+  $('eAsks').value = (c.asks || []).map(function (a) { return (a.t ? a.t + ': ' : '') + a.q + (a.a ? ' → ' + a.a : ''); }).join('\n');
+  $('eFl').value = c.fl || ''; $('eAl').value = c.al || ''; $('eTag').value = c.tag || ''; $('eProduct').value = c.product || '';
+  var ec = $('eColor'); ec.value = c.color || ''; if (ec.value !== (c.color || '')) { var o = document.createElement('option'); o.value = c.color; o.textContent = 'Current colour'; ec.appendChild(o); ec.value = c.color; }
   edSegs = (c.segs || []).slice(); renderEdSegs();
   $('edDelete').style.visibility = editing ? 'visible' : 'hidden';
   $('sheetBg').classList.add('open');
@@ -978,7 +1162,7 @@ $('eSegs').onclick = function (e) { var b = e.target.closest('button'); if (!b) 
 function closeEditor() { $('sheetBg').classList.remove('open'); }
 $('edClose').onclick = closeEditor; $('edCancel').onclick = closeEditor;
 $('sheetBg').onclick = function (e) { if (e.target === this) closeEditor(); };
-function lines(v) { return String(v || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); }
+function splitLines(v) { return String(v || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); }
 $('edSave').onclick = function () {
   var title = $('eTitle').value.trim(); if (!title) { toast('Give the card a title'); return; }
   var card = { id: editing || uid(), cat: $('eCat').value, title: title,
@@ -989,8 +1173,14 @@ $('edSave').onclick = function () {
     proof: $('eProof').value.trim(), q: $('eQ').value.trim(), land: $('eLand').value.trim(), segs: edSegs.slice(),
     fu: { m: $('eFuM').value.trim(), i: $('eFuI').value.trim(), v: $('eFuV').value.trim() }, why: $('eWhy').value,
     covers: $('eCovers').value.trim(), into: $('eInto').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean), notinto: $('eNotInto').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean), level: $('eLevel').value.trim(),
-    facts: lines($('eFacts').value), say: lines($('eSay').value), alt: $('eAlt').value.trim(),
-    asks: lines($('eAsks').value).map(function (l) { var m = l.match(/^(Background|Motivation|Impact|Need|Value)\s*[:\-–]\s*(.+)$/i); return m ? { t: m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase(), q: m[2] } : { t: '', q: l }; }) };
+    facts: splitLines($('eFacts').value), say: splitLines($('eSay').value), alt: $('eAlt').value.trim(),
+    asks: splitLines($('eAsks').value).map(function (l) {
+      var ans = '', k = l.search(/\s*(→|->)\s*/); if (k > 0) { ans = l.slice(k).replace(/^\s*(→|->)\s*/, '').trim(); l = l.slice(0, k).trim(); }
+      var m = l.match(/^(Background|Motivation|Impact|Need|Value)\s*[:\-–]\s*(.+)$/i);
+      return m ? { t: m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase(), q: m[2], a: ans } : { t: '', q: l, a: ans }; }),
+    fl: $('eFl').value.trim(), al: $('eAl').value.trim(), tag: $('eTag').value.trim(), product: $('eProduct').value.trim(), color: $('eColor').value };
+  var prev = null; for (var pi = 0; pi < db.cards.length; pi++) if (db.cards[pi].id === card.id) prev = db.cards[pi];
+  card.color2 = prev && prev.color === card.color ? (prev.color2 || '') : '';
   var replaced = false;
   db.cards = db.cards.map(function (c) { if (c.id === card.id) { replaced = true; return card; } return c; });
   if (!replaced) db.cards.unshift(card);
@@ -1055,6 +1245,7 @@ $('exportBtn').onclick = function () {
   else showExport(data);
 };
 function showExport(data) { $('importBox').style.display = ''; $('importBox').value = data; $('importBox').select(); toast('Select all and copy the text'); }
+function hexCol(v) { v = String(v || '').trim(); return /^#[0-9a-f]{3,8}$/i.test(v) ? v : ''; }
 function cleanCard(c, i) {
   if (!c || typeof c !== 'object' || !c.title) return null;
   function str(v) { return typeof v === 'string' ? v : (v == null ? '' : String(v)); }
@@ -1066,7 +1257,8 @@ function cleanCard(c, i) {
     fu: { m: str(fu.m), i: str(fu.i), v: str(fu.v) }, why: ['change', 'now', 'us'].indexOf(c.why) >= 0 ? c.why : '',
     covers: str(c.covers), into: arr(c.into).slice(0, 6), notinto: arr(c.notinto).slice(0, 5), level: str(c.level),
     facts: arr(c.facts).slice(0, 6), say: arr(c.say).slice(0, 4), alt: str(c.alt),
-    asks: (Array.isArray(c.asks) ? c.asks : []).map(function (a) { return a && typeof a === 'object' ? { t: str(a.t), q: str(a.q) } : { t: '', q: str(a) }; }).filter(function (a) { return a.q.trim(); }).slice(0, 3) };
+    tag: str(c.tag), product: str(c.product), color: hexCol(c.color), color2: hexCol(c.color2), fl: str(c.fl), al: str(c.al),
+    asks: (Array.isArray(c.asks) ? c.asks : []).map(function (a) { return a && typeof a === 'object' ? { t: str(a.t), q: str(a.q), a: str(a.a) } : { t: '', q: str(a), a: '' }; }).filter(function (a) { return a.q.trim(); }).slice(0, 4) };
 }
 function importData(text, msg) {
   var d;
@@ -1081,7 +1273,7 @@ function importData(text, msg) {
   if (typeof d.instructions === 'string' && d.instructions.trim()) db.instructions = d.instructions;
   if (typeof d.knowledge === 'string') db.knowledge = d.knowledge;
   if (Array.isArray(d.keyterms)) db.keyterms = d.keyterms.map(String).map(function (x) { return x.trim(); }).filter(Boolean);
-  db.pack = typeof d.pack === 'string' ? d.pack : ''; db.packVersion = +d.packVersion || 0; db.customised = false;
+  db.pack = typeof d.pack === 'string' ? d.pack : ''; db.packVersion = +d.packVersion || 0; db.cardsEpoch = +d.cardsEpoch || 0; db.customised = false;
   if (db.current) db.current.segment = '';
   save(); renderSettings(); if (typeof renderLibrary === 'function') renderLibrary(); if (typeof renderPrep === 'function') renderPrep();
   toast((msg || 'Imported') + ' ' + cards.length + ' battle cards');
@@ -1096,9 +1288,26 @@ function autoPack() {
     if (!d || d.app !== 'call-copilot' || !Array.isArray(d.cards)) return;
     var onlySamples = !db.cards.length || db.cards.every(function (c) { return c.sample; });
     var newer = db.pack && db.pack === d.pack && (+d.packVersion || 0) > (db.packVersion || 0) && !db.customised;
+    var newSet = db.pack && db.pack === d.pack && (+d.cardsEpoch || 0) > (db.cardsEpoch || 0);
     if (onlySamples) importData(t, 'Loaded');
     else if (newer) importData(t, 'Updated to the latest');
+    else if (newSet) replaceCards(d);
   }).catch(function () {});
+}
+/* A new card set (cardsEpoch) replaces the cards even when the user has edited instructions or knowledge.
+   Only the cards change; the old cards are kept in a backup on this device. Names to recognise are merged. */
+function replaceCards(d) {
+  lsSet('callCopilot.cardsBackup', JSON.stringify({ at: Date.now(), packVersion: db.packVersion || 0, cards: db.cards }));
+  var cards = d.cards.map(cleanCard).filter(Boolean);
+  if (!cards.length) return;
+  db.cards = cards;
+  if (Array.isArray(d.keyterms)) {
+    var kt = d.keyterms.map(String).concat(db.keyterms || []), seen = {};
+    db.keyterms = kt.filter(function (k) { k = k.trim(); var l = k.toLowerCase(); if (!k || seen[l]) return false; seen[l] = 1; return true; }).slice(0, 50);
+  }
+  db.packVersion = +d.packVersion || db.packVersion || 0; db.cardsEpoch = +d.cardsEpoch || 0;
+  save(); if (typeof renderLibrary === 'function') renderLibrary();
+  toast('New battle card set loaded: ' + cards.length + ' cards');
 }
 $('importBtn').onclick = function () {
   var box = $('importBox');
@@ -1199,6 +1408,11 @@ function avoided(low, idx, len, trig) {
   var before = low.slice(Math.max(0, idx - 80), idx).split(/[.?!;]/).pop().trim().split(/\s+/).slice(-7).join(' ');
   return AVOID_BEFORE.test(before) || AVOID_AFTER.test(low.slice(idx + len));
 }
+function heardWord(low, m) {   // the words actually said, e.g. "orchestration" for the trigger "orchestrat*"
+  var st = m.index + m[1].length, en = m.index + m[0].length - (m[2] ? m[2].length : 0);
+  while (en < low.length && /[a-z0-9'-]/.test(low.charAt(en))) en++;
+  return low.slice(st, en).replace(/['-]+$/, '').trim();
+}
 var FAST_CATS = ['objection', 'competitor', 'trigger'];   // these may pop mid-sentence; the rest wait for the full sentence
 function matchCards(text, test, o) {
   o = o || {};
@@ -1216,7 +1430,7 @@ function matchCards(text, test, o) {
     for (var j = 0; j < trs.length; j++) {
       var t = String(trs[j]).toLowerCase().trim(); if (!t || t === '*') continue;
       var m = trigRe(t).exec(low); if (!m) continue;
-      var heard = t.replace(/\*$/, '');
+      var heard = heardWord(low, m) || t.replace(/\*$/, '');
       if (avoided(low, m.index, m[0].length, t)) {
         var alt = c.alt ? findCard(c.alt) : null;
         if (alt && !(lastShown[alt.id] && now - lastShown[alt.id] < COOLDOWN[chat] / timeScale) && cardInScope(alt)) { popCard(alt, 'heard "' + heard + '" (they want to avoid it)'); return alt; }
@@ -1233,6 +1447,7 @@ function popCard(c, how) {
   lastShown[c.id] = now; lastAnyCard = now;
   popped.push({ title: c.title, at: stamp(), how: how });
   showCard(c, how);
+  fxCard(c, how);
   aiAfterCard(c);
 }
 function cleanQ(t) {
@@ -1273,16 +1488,27 @@ function hiNum(s) {   // make numbers pop in the eyeline: 97%, £300k, 8,500+, 4
   return out + esc(s.slice(last));
 }
 function proofList(c) { return String(c.proof || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean); }
+/* card colour: a card can carry its own colour (e.g. one per product); otherwise its category colour */
+function cardCol(c) { return (c && c.color) || 'var(--c-' + (c ? c.cat : 'product') + ')'; }
+function cardSub(c) {   // the small line under a card's label: product, "vs <product>" for competitors, or the category
+  if (c.cat === 'competitor') return c.product ? 'vs ' + c.product.replace(/\s*\/\s*/g, ' / ') : 'Competitor';
+  if (c.product) return c.product.replace(/\s*\/\s*/g, ' / ');
+  return catName(c.cat);
+}
+function askHTML(a) {
+  return '<div class="k-qa">' + (a.t ? '<i>' + esc(a.t) + '</i>' : '') + '<span class="qq">' + esc(cleanQ(a.q)) + '</span>' + (a.a ? '<span class="aa">' + hiNum(a.a) + '</span>' : '') + '</div>';
+}
 function v2HTML(c, tags) {
   var L = V2_LBL[c.cat] || V2_LBL.product, facts = c.facts || [], say = c.say || [], proofs = proofList(c), asks = c.asks || [];
+  if (c.fl) L = [c.fl, L[1]];
   var left = facts.length ? '<div class="k-facts"><span class="lbl">' + L[0] + '</span><ul>' + facts.map(function (f) { return '<li>' + hiNum(f) + '</li>'; }).join('') + '</ul></div>' : '';
   var right = say.length ? '<div class="k-say"><span class="lbl">' + L[1] + '</span>' + say.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join('') + '</div>' : '';
   var foot = [];
   if (proofs.length) foot.push('<div class="c-proof"><span class="lbl">Proof</span>' + (proofs.length > 1 ? '<ul>' + proofs.map(function (p) { return '<li>' + hiNum(p) + '</li>'; }).join('') + '</ul>' : hiNum(proofs[0])) + '</div>');
-  if (asks.length) foot.push('<div class="k-ask"><span class="lbl">If it fits, ask</span>' + asks.map(function (a) { return '<div>' + (a.t ? '<i>' + esc(a.t) + '</i>' : '') + esc(cleanQ(a.q)) + '</div>'; }).join('') + '</div>');
+  if (asks.length) foot.push('<div class="k-ask"><span class="lbl">' + esc(c.al || 'If it fits, ask') + '</span>' + asks.map(askHTML).join('') + '</div>');
   if (c.land) foot.push('<div class="c-avoid"><span class="lbl">Careful</span>' + esc(c.land) + '</div>');
   return '<div class="c-top"><div class="ctags">' + tags + '</div><div class="acts"><button data-a="x" aria-label="Close card">✕</button></div></div>' +
-    '<div class="k-head">' + esc(c.head || c.title) + '</div>' +
+    (c.head && c.head !== c.title && c.tag ? '<div class="k-title">' + esc(c.title) + '</div>' : '') + '<div class="k-head">' + esc(c.head || c.title) + '</div>' +
     '<div class="c-main"><div class="c-body k-cols' + (left && right ? '' : ' one') + '">' + left + right + '</div>' +
     (foot.length ? '<div class="c-foot3" style="--cols:' + foot.length + '">' + foot.join('') + '</div>' : '') + '</div>';
 }
@@ -1323,7 +1549,7 @@ function renderRecent() {
   var r = $('recent');
   if (!recentCards.length) { r.innerHTML = ''; return; }
   r.innerHTML = '<span class="rl">Earlier</span>' + recentCards.map(function (x, i) {
-    return '<button data-i="' + i + '" style="--cc:var(--c-' + x.c.cat + ')"><i></i>' + esc(x.c.title) + '</button>';
+    return '<button data-i="' + i + '" style="--cc:' + cardCol(x.c) + '"><i></i>' + esc(x.c.title) + '</button>';
   }).join('');
 }
 $('recent').onclick = function (e) {
@@ -1347,7 +1573,7 @@ function showCard(c, how) {
   recentCards = recentCards.filter(function (x) { return x.c.id !== c.id; });
   renderRecent();
   var el = document.createElement('div');
-  el.className = 'card' + (isBrief(c) ? ' brief' : ''); el.style.setProperty('--cc', 'var(--c-' + c.cat + ')');
+  el.className = 'card' + (isBrief(c) ? ' brief' : ''); el.style.setProperty('--cc', cardCol(c));
   el._c = c; el._how = how; el.setAttribute('data-id', c.id);
   el.innerHTML = cardHTML(c, how);
   el.onclick = function (e) {
@@ -1376,7 +1602,7 @@ var PCOLS = ['#c792ff', '#4cc8ff', '#ffcc3d', '#4fe0a0', '#ff7ac6', '#ff9a3d', '
 function personaFor(text) {
   var low = ' ' + String(text || '').toLowerCase() + ' ';
   for (var i = 0; i < db.cards.length; i++) {
-    var c = db.cards[i]; if (!isBrief(c)) continue;
+    var c = db.cards[i]; if (!isBrief(c) && c.cat !== 'persona') continue;   // person briefings, or persona battle cards
     if (low.indexOf(' ' + c.title.toLowerCase()) >= 0) return c;
     for (var j = 0; j < c.triggers.length; j++) { var t = String(c.triggers[j]).toLowerCase().trim(); if (t && trigRe(t).test(low)) return c; }
   }
@@ -1415,7 +1641,7 @@ function openPerson(p) {
   var c = p.card, sh = $('pSheet');
   sh.style.setProperty('--cc', p.col || 'var(--muted)');
   sh.innerHTML = '<div class="head"><div><div class="eyebrow" style="color:var(--cc)">' + esc(p.name || 'On the call') + (p.role && c && p.role !== c.title ? ' · ' + esc(p.role) : '') + '</div></div><button class="x" data-a="close" aria-label="Close">✕</button></div>' +
-    (c ? '<div class="card brief pcard">' + briefHTML(c, '', '').replace(/<div class="c-top">[\s\S]*?<\/div><\/div>/, '') + '</div>'
+    (c ? '<div class="card brief pcard"' + (isBrief(c) ? '' : ' style="--cc:' + cardCol(c) + '"') + '>' + (isBrief(c) ? briefHTML(c, '', '') : v2HTML(c, '')).replace(/<div class="c-top">[\s\S]*?<\/div><\/div>/, '') + '</div>'
        : '<p class="hint" style="font-size:15px">No persona briefing matches "' + esc(p.role) + '" yet. Add one in Battle cards with the Person briefing fields, using the job title as a trigger.</p>') +
     (p.extra ? '<div class="row" style="justify-content:flex-end"><button class="btn danger sm" data-a="rm" data-id="' + esc(c.id) + '">Remove from this call</button></div>' : '');
   $('pBg').classList.add('open');
@@ -1565,23 +1791,24 @@ function resetCall() {
   qualState = {}; whyState = {}; qualEvidence = {}; whySummary = {}; flowState = {}; bminv = []; lastPlayback = null; renderFlow();
   ai.summary = ''; ai.notes = []; ai.asked = []; ai.qs = []; ai.cur = null; clearTimeout(ai.qTimer); ai.lastSentLine = 0; ai.lastQ = 0; ai.calls = 0; ai.pendingCard = null; ai.justPopped = null; renderQual();
   Array.prototype.forEach.call($('feed').querySelectorAll('.card'), function (c) { c.remove(); }); recentCards = []; renderRecent();
-  setQuestion(null); $('aiPrev').textContent = ''; aiIdle();
+  setQuestion(null); $('aiPrev').textContent = ''; aiIdle(); fxReset();
 }
 function aiStartTimer() { aiStopTimer(); ai.timer = setInterval(function () { if (Date.now() - ai.lastReq > 12000) aiPause(); }, 3000); }
 function aiStopTimer() { if (ai.timer) { clearInterval(ai.timer); ai.timer = null; } }
 function aiIdle() { aiStatus(aiKey() ? 'Standing by' : 'Add your Anthropic key in Settings to switch me on'); }
-function aiStatus(t, thinking) { $('aiStateLine').textContent = t; $('aiWrap').classList.toggle('thinking', !!thinking); }
+function aiStatus(t, thinking) { $('aiStateLine').textContent = t; $('aiWrap').classList.toggle('thinking', !!thinking); var f = $('fxState'); if (f) { f.textContent = t; $('fxCoach').classList.toggle('thinking', !!thinking); } }
 
 var Q_SHOW_MS = 30000;
 function setQuestion(q, replay) {
   var el = $('aiQ'); clearTimeout(ai.qTimer);
-  if (!q) { el.className = 'ai-q idle'; el.textContent = 'Your next best question will appear here.'; $('aiChips').innerHTML = ''; ai.cur = null; renderQHist(); return; }
-  if (!replay) { q = { text: q.text, type: q.type, why: q.why, asked: false, at: stamp() }; ai.qs.push(q); if (ai.qs.length > 12) ai.qs.shift(); }
+  if (!q) { el.className = 'ai-q idle'; el.textContent = 'Your next best question will appear here.'; $('aiChips').innerHTML = ''; $('aiCoach').textContent = ''; ai.cur = null; renderQHist(); fxShowQ(null); return; }
+  if (!replay) { q = { text: q.text, type: q.type, why: q.why, coach: q.coach || '', label: q.label || '', priority: q.priority || 'now', asked: false, at: stamp() }; ai.qs.push(q); if (ai.qs.length > 12) ai.qs.shift(); }
+  fxShowQ(q);
   var prevText = el.classList.contains('idle') ? '' : el.textContent;
   ai.cur = q; renderQHist();
   el.className = 'ai-q out';
   setTimeout(function () {
-    el.textContent = cleanQ(q.text);
+    el.textContent = cleanQ(q.text); $('aiCoach').textContent = q.coach || '';
     $('aiChips').innerHTML = (q.type && q.type !== 'None' ? '<span class="ai-chip">' + esc(q.type) + '</span>' : '') +
       (q.why && q.why !== 'none' ? '<span class="ai-chip cw">Why ' + esc(q.why) + '</span>' : '');
     el.className = 'ai-q' + (q.asked ? ' asked' : ''); void el.offsetWidth; el.className = 'ai-q in' + (q.asked ? ' asked' : '');
@@ -1591,7 +1818,7 @@ function setQuestion(q, replay) {
 function collapseQ() {
   var el = $('aiQ'); clearTimeout(ai.qTimer); ai.cur = null;
   el.className = 'ai-q out';
-  setTimeout(function () { if (ai.cur) return; el.className = 'ai-q idle'; el.textContent = 'Listening. Tap a suggestion below to see it again.'; $('aiChips').innerHTML = ''; renderQHist(); }, 420);
+  setTimeout(function () { if (ai.cur) return; el.className = 'ai-q idle'; el.textContent = 'Listening. Tap a suggestion below to see it again.'; $('aiChips').innerHTML = ''; $('aiCoach').textContent = ''; renderQHist(); }, 420);
 }
 function renderQHist() {
   var list = ai.qs.filter(function (q) { return q !== ai.cur; }).slice(-4).reverse();
@@ -1614,7 +1841,7 @@ function checkAsked(said) {
   ai.qs.forEach(function (q) { if (!q.asked && askedLike(q.text, said)) { q.asked = true; changed = true; } });
   if (!changed) return;
   if (ai.cur && ai.cur.asked) { $('aiQ').classList.add('asked'); clearTimeout(ai.qTimer); ai.qTimer = setTimeout(collapseQ, 5000); }
-  renderQHist();
+  renderQHist(); fxAsked();
 }
 $('aiHist').onclick = function (e) { var b = e.target.closest('[data-q]'); if (b) setQuestion(ai.qs[+b.getAttribute('data-q')], true); };
 
@@ -1651,6 +1878,9 @@ function staticPrompt() {
     '3. It has not been asked or answered already (check the notes, the summary and the questions already suggested).',
     '4. The seller would read it and think "yes, exactly that".',
     'Otherwise set show to false. On a typical call you show a question after perhaps one in three buyer answers.',
+    'PRIORITY (only when show is true): "now" when the moment clearly calls for it and the seller should act on it straight away: an objection, hesitancy or pushback, a buying signal, a pain with a real cost, a deadline, or a new use case the buyer has just revealed. "later" when the question is good and grounded but can wait: a useful thread to come back to, not urgent. Most questions are "later"; use "now" when the seller would regret missing it.',
+    'COACH (only when show is true): one or two short sentences, at most 30 words, spoken to the seller like a sales coach in their ear. Say what you noticed, naming or quoting the buyer\'s words, and the strategy or move to make next. It must be specific to this call, never generic advice. Good: "They said onboarding takes \'weeks\' twice. That\'s a cost they feel: quantify it before you mention any product." Good: "Hesitancy on cost. Don\'t defend price; find out if budget is frozen or just not planned." Do not repeat the question.',
+    'LABEL (only when show is true): 2 to 4 words naming the idea for a small floating tag, e.g. "Cost of delay", "Budget owner", "After onboarding".',
     'STANCE: when the buyer says they want to avoid something, are against it, or had a bad experience with it, never pitch it and never ask about its features. Explore the stance instead: why they want to avoid it (Motivation), what it would cost if they had to do it anyway (Impact), what they would need instead (Need), or what getting it right would be worth (Value).',
     'BATTLE CARDS pop on keywords. A card on screen does NOT mean the buyer wants that thing, and it is NOT an instruction to ask about it. Never turn a card\'s facts or lines into a question. Use the cards and the company knowledge only to understand what the buyer means and to make your question sharper.',
     'Never: pitch inside a question; ask "would you like", "have you considered" or "how would X help"; ask a generic question that could be asked on any call; react to a word the buyer used in passing; stack two questions.',
@@ -1715,8 +1945,8 @@ var SCHEMA = {
     notes: { type: 'array', items: { type: 'string' } },
     moment: { type: 'string', enum: ['buyer_answered', 'objection', 'buyer_question', 'seller_talking', 'small_talk', 'wrap_up'] },
     quote: { type: 'string' },
-    question: { type: 'object', additionalProperties: false, required: ['show', 'text', 'type', 'why'], properties: {
-      show: { type: 'boolean' }, text: { type: 'string' },
+    question: { type: 'object', additionalProperties: false, required: ['show', 'priority', 'text', 'coach', 'label', 'type', 'why'], properties: {
+      show: { type: 'boolean' }, priority: { type: 'string', enum: ['now', 'later'] }, text: { type: 'string' }, coach: { type: 'string' }, label: { type: 'string' },
       type: { type: 'string', enum: ['Background', 'Motivation', 'Impact', 'Need', 'Value', 'None'] },
       why: { type: 'string', enum: ['change', 'now', 'us', 'none'] } } },
     battle_card: { type: 'string' },
@@ -1866,16 +2096,19 @@ function applyAI(out, afterCard) {
   var bc = findCard(out.battle_card);
   if (bc && cardInScope(bc) && !isBrief(bc) && !(lastShown[bc.id] && Date.now() - lastShown[bc.id] < COOLDOWN[chat])) {
     lastShown[bc.id] = Date.now(); lastAnyCard = Date.now(); popped.push({ title: bc.title, at: stamp(), how: 'copilot' });
-    showCard(bc, 'picked by the copilot');
+    showCard(bc, 'picked by the copilot'); fxCard(bc, 'picked by the copilot');
   }
   var q = out.question;
   if (!q || !q.show || !q.text || !q.text.trim()) return;
   if (['buyer_answered', 'objection'].indexOf(out.moment) < 0 && q.type !== 'None') return;   // only after the buyer has said something real
   if (q.type !== 'None' && !grounded(out.quote)) return;                                    // and only in answer to words that were actually said
-  if (!afterCard && Date.now() - ai.lastQ < Q_HOLD[chat] / timeScale) return;
+  var pri = q.priority === 'later' ? 'later' : 'now';
+  if (pri === 'now' && !afterCard && Date.now() - ai.lastQ < Q_HOLD[chat] / timeScale) pri = 'later';   // too soon after the last one: keep it as an idea rather than drop it
   for (var i = 0; i < ai.asked.length; i++) if (similar(ai.asked[i], q.text)) return;
-  ai.asked.push(q.text); ai.lastQ = Date.now();
-  setQuestion(q);
+  ai.asked.push(q.text);
+  var item = { text: q.text, type: q.type, why: q.why, coach: q.coach || '', label: q.label || '', priority: pri, quote: out.quote || '' };
+  if (pri === 'now' || (!isFocus() && !ai.cur)) { ai.lastQ = Date.now(); setQuestion(item); }
+  else addIdea(item);
 }
 $('testClaude').onclick = function () {
   var k = $('kAnthropic').value.trim(); if (!k) { $('testClaudeOut').textContent = 'Paste a key first.'; return; }
@@ -2137,7 +2370,276 @@ function cleanup() {
   startedAt = 0;
 }
 
+/* ================= FOCUS VIEW =================
+   A calmer Live layout: no transcript or trackers. Battle cards float in as small pulsing tiles (tap to open full size);
+   the coach panel below shows the one question that matters now, with a line of advice. Ideas that can wait float as
+   outlined bubbles. Classic stays exactly as it was; both stay in sync, so you can switch mid-call. */
+var FX_DEF = { track: false, people: false, cap: false, ideas: true, test: false };
+var fx = { items: [], raf: 0, last: 0, w: 0, h: 0, cur: null, staleT: null, hotT: null, open: null };
+var FX_MAX_CARDS = 7, FX_MAX_IDEAS = 3;
+var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fxSet() { var o = db.settings.fx || {}, r = {}; for (var k in FX_DEF) r[k] = k in o ? !!o[k] : FX_DEF[k]; return r; }
+function isFocus() { return $('live').classList.contains('focus'); }
+function applyView() {
+  var m = db.settings.view === 'focus' ? 'focus' : 'classic', L = $('live'), o = fxSet();
+  L.classList.toggle('focus', m === 'focus');
+  L.classList.toggle('l-track', o.track); L.classList.toggle('l-people', o.people); L.classList.toggle('l-cap', o.cap); L.classList.toggle('l-test', o.test);
+  Array.prototype.forEach.call($('viewSeg').children, function (b) { b.classList.toggle('on', b.getAttribute('data-m') === m); });
+  if (m === 'focus') { fxLegend(); fxCaption(); fxMeasure(); fxSyncFromClassic(); fxKick(); fxCaption(); } else { fxCloseCard(); $('fxLayers').classList.remove('on'); }
+  refitCard();
+}
+$('viewSeg').onclick = function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  db.settings.view = b.getAttribute('data-m'); save(); applyView();
+};
+/* the Show menu */
+var FX_LAYERS = [
+  ['ideas', 'Floating ideas', 'Coach ideas that can wait float as outlined bubbles'],
+  ['cap', 'Live captions', 'One line of what was just said'],
+  ['track', 'Call tracker', 'Call flow, MEDDICC and the three whys'],
+  ['people', 'People on the call', 'Attendee badges'],
+  ['test', 'Test tools', 'Type a line or play a practice transcript']
+];
+function renderLayers() {
+  var o = fxSet();
+  $('fxLayers').innerHTML = '<div class="lh">Focus shows</div>' + FX_LAYERS.map(function (l) {
+    return '<label><input type="checkbox" data-k="' + l[0] + '"' + (o[l[0]] ? ' checked' : '') + '><span>' + l[1] + '<small>' + l[2] + '</small></span></label>';
+  }).join('');
+}
+$('layersBtn').onclick = function (e) { e.stopPropagation(); var p = $('fxLayers'); if (!p.classList.contains('on')) renderLayers(); p.classList.toggle('on'); };
+$('fxLayers').onchange = function (e) {
+  var k = e.target.getAttribute('data-k'); if (!k) return;
+  var o = fxSet(); o[k] = e.target.checked; db.settings.fx = o; save(); applyView();
+  if (k === 'ideas' && !o.ideas) fx.items.filter(function (it) { return it.kind === 'idea'; }).forEach(fxRemove);
+  renderFxHist();
+};
+document.addEventListener('click', function (e) { var p = $('fxLayers'); if (p.classList.contains('on') && !p.contains(e.target) && e.target !== $('layersBtn')) p.classList.remove('on'); });
+
+/* legend: one entry per colour group in the current card set, plus ideas */
+function cardGroup(c) { return c.cat === 'product' || c.cat === 'usecase' ? (c.product || catName(c.cat)) : catName(c.cat); }
+function fxLegend() {
+  var seen = {}, out = [];
+  db.cards.forEach(function (c) {
+    if (isBrief(c)) return;
+    var g = cardGroup(c).replace(/\s*\/\s*/g, ' / '); if (seen[g]) return; seen[g] = 1;
+    out.push('<span><i' + (c.color2 ? ' class="two"' : '') + ' style="--fc:' + cardCol(c) + (c.color2 ? ';--fc2:' + c.color2 : '') + '"></i>' + esc(g) + '</span>');
+  });
+  if (fxSet().ideas) out.push('<span><i class="idea"></i>Idea from the coach</span>');
+  $('fxLegend').innerHTML = out.join('');
+}
+
+/* ---- floating things ---- */
+function fxMeasure() { var f = $('fxField'), lg = $('fxLegend'), cp = $('fxCap'); fx.w = f.clientWidth; fx.h = f.clientHeight;
+  fx.lb = Math.max(lg.offsetHeight ? lg.offsetHeight + 14 : 0, cp.offsetHeight ? cp.offsetHeight + 14 : 0) + (lg.offsetHeight && cp.offsetHeight ? 36 : 0); }
+if (window.ResizeObserver) new ResizeObserver(function () { fxMeasure(); fx.items.forEach(fxClamp); fxFitOpen(); }).observe($('fxField'));
+function fxClamp(it) {
+  if (it.x == null) return;
+  it.x = Math.max(8, Math.min(it.x, fx.w - it.w - 8)); it.y = Math.max(8, Math.min(it.y, fx.h - it.h - 8 - (fx.lb || 0))); fxPlace(it);
+}
+function fxPlace(it) { it.el.style.transform = 'translate3d(' + it.x.toFixed(1) + 'px,' + it.y.toFixed(1) + 'px,0)'; }
+function fxSpot(it) {   // somewhere open: the spot furthest from everything already floating
+  var best = null, bestD = -1, padB = fx.lb || 40;
+  if (it.el.offsetWidth) { it.w = it.el.offsetWidth; it.h = it.el.offsetHeight; }
+  for (var k = 0; k < 18; k++) {
+    var x = 12 + Math.random() * Math.max(1, fx.w - it.w - 24), y = 12 + Math.random() * Math.max(1, fx.h - it.h - 24 - padB), d = 1e9;
+    fx.items.forEach(function (o) { if (o === it || o.x == null) return; var dx = (o.x + o.w / 2) - (x + it.w / 2), dy = (o.y + o.h / 2) - (y + it.h / 2); d = Math.min(d, dx * dx + dy * dy); });
+    if (d > bestD) { bestD = d; best = [x, y]; }
+  }
+  it.x = best[0]; it.y = best[1]; it.el.style.visibility = '';
+  var a = Math.random() * Math.PI * 2; it.vx = Math.cos(a) * it.speed; it.vy = Math.sin(a) * it.speed;
+  fxPlace(it);
+}
+function fxAdd(kind, key, html, cls, style) {
+  var el = document.createElement('button');
+  el.className = 'fl ' + cls + ' fresh'; el.setAttribute('style', style || ''); el.innerHTML = html; el.style.visibility = 'hidden';
+  $('fxField').appendChild(el);
+  var it = { kind: kind, key: key, el: el, x: null, y: null, vx: 0, vy: 0, w: el.offsetWidth || 180, h: el.offsetHeight || 60, speed: 9 + Math.random() * 6, born: Date.now(), hold: false, n: 1 };
+  el.addEventListener('pointerdown', function () { it.hold = true; });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { el.addEventListener(ev, function () { it.hold = false; }); });
+  el.addEventListener('click', function (e) { e.stopPropagation(); fxTap(it); });
+  fx.items.push(it);
+  it.calmT = setTimeout(function () { if (el.classList.contains('fresh')) { el.classList.remove('fresh'); if (!el.classList.contains('seen')) el.classList.add('calm'); } }, 20000);
+  if (fx.w) fxSpot(it);
+  fxTrim(kind); fxHas(); fxKick();
+  return it;
+}
+function fxRemove(it) {
+  var i = fx.items.indexOf(it); if (i < 0) return;
+  fx.items.splice(i, 1); clearTimeout(it.calmT);
+  it.el.classList.add('bye'); setTimeout(function () { it.el.remove(); }, 480); fxHas();
+}
+function fxTrim(kind) {
+  var max = kind === 'idea' ? FX_MAX_IDEAS : FX_MAX_CARDS, same = fx.items.filter(function (x) { return x.kind === kind; });
+  while (same.length > max) {   // drop an already-opened one first, otherwise the oldest
+    var seen = same.filter(function (x) { return x.el.classList.contains('seen'); }), drop = (seen[0] || same[0]);
+    fxRemove(drop); same.splice(same.indexOf(drop), 1);
+  }
+}
+function fxHas() { $('fxField').classList.toggle('has', fx.items.length > 0); }
+function fxKick() { if (!fx.raf && fx.items.length) { fx.last = 0; fx.raf = requestAnimationFrame(fxLoop); } }
+function fxVisible() { return isFocus() && $('live').classList.contains('active') && !document.hidden; }
+function fxLoop(ts) {
+  fx.raf = 0;
+  if (!fx.items.length || !fxVisible()) return;
+  if (!fx.w) fxMeasure();
+  var dt = fx.last ? Math.min(0.05, (ts - fx.last) / 1000) : 0.016; fx.last = ts;
+  var W = fx.w, H = fx.h, its = fx.items, i, j;
+  for (i = 0; i < its.length; i++) { if (its[i].x == null && W) fxSpot(its[i]); }
+  if (!reduceMotion) {
+    for (i = 0; i < its.length; i++) {
+      var a = its[i]; if (a.x == null || a.hold || fx.open) continue;
+      var turn = (Math.random() - 0.5) * 1.4 * dt, c = Math.cos(turn), s = Math.sin(turn), vx = a.vx * c - a.vy * s, vy = a.vx * s + a.vy * c;
+      var sp = Math.sqrt(vx * vx + vy * vy) || 1; vx = vx / sp * (sp + (a.speed - sp) * 0.05); vy = vy / sp * (sp + (a.speed - sp) * 0.05);
+      a.vx = vx; a.vy = vy; a.x += vx * dt; a.y += vy * dt;
+      if (a.x < 8) { a.x = 8; a.vx = Math.abs(a.vx); } if (a.x > W - a.w - 8) { a.x = W - a.w - 8; a.vx = -Math.abs(a.vx); }
+      if (a.y < 8) { a.y = 8; a.vy = Math.abs(a.vy); } if (a.y > H - a.h - 8 - (fx.lb || 0)) { a.y = Math.max(8, H - a.h - 8 - (fx.lb || 0)); a.vy = -Math.abs(a.vy); }
+    }
+    for (i = 0; i < its.length; i++) for (j = i + 1; j < its.length; j++) {   // keep a gap between tiles
+      var p = its[i], q = its[j]; if (p.x == null || q.x == null) continue;
+      var ox = Math.min(p.x + p.w, q.x + q.w) - Math.max(p.x, q.x) + 18, oy = Math.min(p.y + p.h, q.y + q.h) - Math.max(p.y, q.y) + 18;
+      if (ox > 0 && oy > 0) {
+        var dx = (q.x + q.w / 2) - (p.x + p.w / 2), dy = (q.y + q.h / 2) - (p.y + p.h / 2), push = Math.min(ox, oy) * Math.min(1, dt * 8);
+        if (ox < oy) { var sx = dx >= 0 ? 1 : -1; if (!p.hold) p.x -= sx * push / 2; if (!q.hold) q.x += sx * push / 2; p.vx -= sx * 4; q.vx += sx * 4; }
+        else { var sy = dy >= 0 ? 1 : -1; if (!p.hold) p.y -= sy * push / 2; if (!q.hold) q.y += sy * push / 2; p.vy -= sy * 4; q.vy += sy * 4; }
+      }
+    }
+  }
+  for (i = 0; i < its.length; i++) if (its[i].x != null) fxPlace(its[i]);
+  fx.raf = requestAnimationFrame(fxLoop);
+}
+document.addEventListener('visibilitychange', fxKick);
+
+/* a battle card popped: float it (or wake it up if it's already floating) */
+function fxCard(c, how) {
+  if (!fx) return;
+  if (!c || isBrief(c)) return;
+  for (var i = 0; i < fx.items.length; i++) {
+    var it = fx.items[i]; if (it.kind !== 'card' || it.key !== c.id) continue;
+    it.n++; it.how = how; it.born = Date.now();
+    var nb = it.el.querySelector('.fl-n'); nb.textContent = '×' + it.n; nb.classList.add('on');
+    it.el.classList.remove('seen', 'calm'); it.el.classList.remove('fresh'); void it.el.offsetWidth; it.el.classList.add('fresh');
+    clearTimeout(it.calmT); it.calmT = setTimeout(function () { it.el.classList.remove('fresh'); it.el.classList.add('calm'); }, 20000);
+    return;
+  }
+  var label = c.tag || c.title;
+  var html = '<span class="fl-in"><span class="fl-dot"></span><span class="fl-tx"><span class="fl-t">' + esc(label) + '</span><span class="fl-s">' + esc(cardSub(c)) + '</span></span></span><span class="fl-n"></span>';
+  var nit = fxAdd('card', c.id, html, c.color2 ? 'two' : '', '--fc:' + cardCol(c) + (c.color2 ? ';--fc2:' + c.color2 : ''));
+  nit.card = c; nit.how = how; nit.el.setAttribute('aria-label', 'Open battle card: ' + c.title);
+}
+/* an idea that can wait: float it as an outlined bubble */
+function addIdea(item) {
+  var q = { text: item.text, type: item.type, why: item.why, coach: item.coach || '', label: item.label || '', priority: 'later', asked: false, at: stamp() };
+  ai.qs.push(q); if (ai.qs.length > 12) ai.qs.shift();
+  renderQHist();
+  if (fxSet().ideas) fxIdea(q); else renderFxHist();
+}
+function fxIdea(q) {
+  var label = q.label || cleanQ(q.text).split(/\s+/).slice(0, 4).join(' ');
+  var html = '<span class="fl-in"><span class="fl-dot"></span><span class="fl-tx"><span class="fl-t">' + esc(label) + '</span><span class="fl-s">Idea' + (q.type && q.type !== 'None' ? ' · ' + esc(q.type) : '') + '</span></span></span><span class="fl-n"></span>';
+  var it = fxAdd('idea', 'q' + ai.qs.indexOf(q) + '_' + Date.now(), html, 'idea', '');
+  it.q = q; it.el.setAttribute('aria-label', 'Idea: ' + cleanQ(q.text));
+  it.expT = setTimeout(function () { if (fx.items.indexOf(it) >= 0) fxRemove(it); renderFxHist(); }, 240000);   // ideas go stale after 4 minutes
+}
+function fxTap(it) {
+  if (it.kind === 'card') { it.el.classList.remove('fresh', 'calm'); it.el.classList.add('seen'); clearTimeout(it.calmT); fxOpenCard(it.card, it.how); }
+  else { clearTimeout(it.expT); fxRemove(it); fxShowQ(it.q, true); }
+}
+
+/* ---- the opened card ---- */
+function fxCardHTML(c, how) {
+  var heard = /^heard "/.test(how || '') ? 'Heard “' + how.replace(/^heard "([^"]*)".*$/, '$1') + '”' + (/avoid/.test(how) ? ' (they want to avoid it)' : '') : (how ? 'Picked by the coach' : '');
+  var facts = (c.facts && c.facts.length) ? c.facts : (c.points || []), say = c.say || [], asks = c.asks || [], proofs = proofList(c);
+  var L = V2_LBL[c.cat] || V2_LBL.product, factsLbl = c.fl || (c.head && c.cat === 'product' ? '' : L[0]);
+  var left = '', right = '';
+  if (facts.length) left += (factsLbl ? '<div class="fo-lbl">' + esc(factsLbl) + '</div>' : '') + '<ul>' + facts.map(function (f) { return '<li>' + hiNum(f) + '</li>'; }).join('') + '</ul>';
+  if (say.length) left += '<div class="fo-lbl" style="margin-top:14px">' + esc(L[1]) + '</div><ul>' + say.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>';
+  if (asks.length) right += '<div class="fo-lbl">' + esc(c.al || 'If it fits, ask') + '</div><div class="fo-qa">' + asks.map(function (a) {
+    return '<div><div class="fo-q">' + esc(cleanQ(a.q)) + '</div>' + (a.a ? '<div class="fo-a">' + hiNum(a.a) + '</div>' : '') + '</div>'; }).join('') + '</div>';
+  if (proofs.length) right += '<div class="fo-lbl"' + (asks.length ? ' style="margin-top:14px"' : '') + '>Proof</div><ul>' + proofs.map(function (p) { return '<li>' + hiNum(p) + '</li>'; }).join('') + '</ul>';
+  if (c.land) right += '<div class="fo-lbl" style="margin-top:14px">Careful</div><div class="fo-careful">' + esc(c.land) + '</div>';
+  var sub = c.head && c.head !== c.title ? c.head : '';
+  return '<div class="fo" style="--fc:' + cardCol(c) + (c.color2 ? ';--fc2:' + c.color2 : '') + '">' +
+    '<div class="fo-top"><span class="fo-fam"><i' + (c.color2 ? ' class="two"' : '') + '></i>' + esc(cardSub(c)) + '</span><span class="fo-heard">' + esc(heard) + '</span><button class="fo-x" data-a="close" aria-label="Close card">✕</button></div>' +
+    '<div class="fo-title">' + esc(c.title) + '</div>' + (sub ? '<div class="fo-head">' + esc(sub) + '</div>' : '') +
+    '<div class="fo-cols' + (left && right ? ' two' : '') + '">' + (left ? '<div>' + left + '</div>' : '') + (right ? '<div>' + right + '</div>' : '') + '</div></div>' +
+    '<button class="fo-banner" id="foBanner" data-a="close"><b>New question</b><span></span></button>';
+}
+function fxOpenCard(c, how) {
+  var o = $('fxOpen'); fx.open = c;
+  o.innerHTML = fxCardHTML(c, how); o.classList.add('on'); o.setAttribute('aria-hidden', 'false');
+  fxFitOpen(); setTimeout(fxFitOpen, 500);
+}
+function fxFitOpen() {
+  var el = $('fxOpen').querySelector('.fo'); if (!el || !fx.open) return;
+  el.classList.remove('fallback');
+  el.classList.toggle('wide', el.clientWidth > 760);
+  var s = 1.4; el.style.setProperty('--ofs', s);   // short cards grow to fill the space; long ones shrink to fit
+  while (el.scrollHeight > el.clientHeight + 1 && s > 0.5) { s = Math.round((s - 0.04) * 100) / 100; el.style.setProperty('--ofs', s); }
+  if (el.scrollHeight > el.clientHeight + 1) el.classList.add('fallback');
+}
+function fxCloseCard() { var o = $('fxOpen'); fx.open = null; o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); o.innerHTML = ''; fxKick(); }
+$('fxOpen').onclick = function (e) { var a = e.target.closest('[data-a="close"]'); if (a || e.target === this) fxCloseCard(); };
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fx.open) fxCloseCard(); });
+
+/* ---- the coach panel ---- */
+function fxShowQ(q, fromIdea) {
+  if (!fx) return;
+  var box = $('fxCoach'), el = $('fxQ'), why = $('fxWhy');
+  clearTimeout(fx.staleT); clearTimeout(fx.hotT);
+  box.classList.remove('stale', 'hot');
+  if (!q) { fx.cur = null; box.classList.add('idle'); box.classList.remove('has'); el.className = 'fx-q'; el.textContent = 'Listening for the right moment.'; why.innerHTML = ''; $('fxChips').innerHTML = ''; renderFxHist(); return; }
+  fx.cur = q; box.classList.remove('idle'); box.classList.add('has');
+  el.className = 'fx-q' + (q.asked ? ' asked' : ''); el.textContent = cleanQ(q.text); void el.offsetWidth; el.classList.add('in');
+  why.className = 'fx-why'; why.innerHTML = q.coach ? '<span class="k">Advice</span><span>' + esc(q.coach) + '</span>' : ''; void why.offsetWidth; why.classList.add('in');
+  var urgent = q.priority !== 'later' && !fromIdea;
+  $('fxChips').innerHTML = (urgent ? '<span class="ai-chip now">Now</span>' : '<span class="ai-chip idea">Idea</span>') +
+    (q.type && q.type !== 'None' ? '<span class="ai-chip">' + esc(q.type) + '</span>' : '') + (q.why && q.why !== 'none' ? '<span class="ai-chip cw">Why ' + esc(q.why) + '</span>' : '');
+  if (urgent && !fx.open) { void box.offsetWidth; box.classList.add('hot'); fx.hotT = setTimeout(function () { box.classList.remove('hot'); }, 2600); }
+  fx.staleT = setTimeout(function () { box.classList.add('stale'); }, 60000 / Math.max(1, timeScale));
+  fx.items.filter(function (it) { return it.kind === 'idea' && it.q === q; }).forEach(fxRemove);
+  var bn = $('foBanner'); if (bn && fx.open && urgent) { bn.querySelector('span').textContent = cleanQ(q.text); bn.classList.add('on'); fxFitOpen(); }
+  renderFxHist();
+}
+function renderFxHist() {
+  var floating = fx.items.filter(function (it) { return it.kind === 'idea'; }).map(function (it) { return it.q; });
+  var list = ai.qs.filter(function (q) { return q !== fx.cur && floating.indexOf(q) < 0; }).slice(-3).reverse();
+  $('fxHist').innerHTML = list.map(function (q) {
+    var k = ai.qs.indexOf(q), t = cleanQ(q.text);
+    return '<button class="qchip' + (q.asked ? ' asked' : '') + '" data-q="' + k + '" title="' + esc(t) + '"><b>' + (q.asked ? '✓ Asked' : esc(q.label || (q.type && q.type !== 'None' ? q.type : 'Earlier'))) + '</b><span>' + esc(t) + '</span></button>';
+  }).join('');
+}
+$('fxHist').onclick = function (e) { var b = e.target.closest('[data-q]'); if (b) fxShowQ(ai.qs[+b.getAttribute('data-q')], true); };
+function fxAsked() {
+  if (!fx) return;
+  if (fx.cur && fx.cur.asked) { $('fxQ').classList.add('asked'); clearTimeout(fx.staleT); fx.staleT = setTimeout(function () { $('fxCoach').classList.add('stale'); }, 6000); }
+  fx.items.filter(function (it) { return it.kind === 'idea' && it.q.asked && !it.el.classList.contains('done'); }).forEach(function (it) {
+    it.el.classList.add('done'); it.el.querySelector('.fl-s').textContent = '✓ Asked'; setTimeout(function () { fxRemove(it); renderFxHist(); }, 4000);
+  });
+  renderFxHist();
+}
+function fxSyncFromClassic() {   // switching to Focus mid-call: bring over the question on screen
+  if (!fx.cur && ai.cur) fxShowQ(ai.cur, true);
+}
+function fxReset() {
+  if (!fx) return;
+  fx.items.slice().forEach(function (it) { clearTimeout(it.calmT); clearTimeout(it.expT); it.el.remove(); });
+  fx.items = []; fxHas(); fxCloseCard(); fxShowQ(null); $('fxCap').innerHTML = '';
+}
+
+/* ---- live captions (optional) ---- */
+function fxCaption() {
+  if (!fx) return;
+  if (!isFocus() || !fxSet().cap) return;
+  var t = interim.textContent || (lines.length ? lines[lines.length - 1].x : '');
+  var lab = !interim.textContent && lines.length ? lineLabel(lines[lines.length - 1]) : null;
+  $('fxCap').innerHTML = t ? '<span>' + (lab ? '<b style="color:var(--text2)">' + esc(lab.t) + ':</b> ' : '') + esc(t) + '</span>' : '';
+}
+if (window.MutationObserver) { var capObs = new MutationObserver(fxCaption); capObs.observe($('finals'), { childList: true }); capObs.observe($('interim'), { childList: true, characterData: true, subtree: true }); }
+applyView();
+
 show(lsGet('callCopilot.view') || 'prep');
+if (location.hash === '#test') window.__t = { importData: importData, applyAI: applyAI, show: show, applyView: applyView, fxTap: fxTap, fxCloseCard: fxCloseCard, matchCards: matchCards, addFinal: addFinal,
+  get db() { return db; }, get fx() { return fx; }, save: save, save2: function (f) { f(db); save(); } };
 
 /* ---------------- update check (Safari caches the page) ---------------- */
 var APP_VERSION = (document.querySelector('.ver') || {}).textContent || '';
