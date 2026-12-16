@@ -649,7 +649,7 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.18</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
+    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.19</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button><button class="btn voice" id="vStart"><span class="mini-orb"></span>Talk it through</button></div>
   </div>
   <div class="panel starter" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -807,6 +807,8 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
     <div class="grid2">
       <label class="f">How chatty
         <select id="sChat"><option value="quiet">Quiet: only the most important cards</option><option value="normal">Normal</option><option value="busy">Busy: show everything</option></select></label>
+      <label class="f">Coach brain
+        <select id="sModel"><option value="claude-haiku-5-5">Fast (Claude Haiku)</option><option value="claude-sonnet-5-5">Smarter (Claude Sonnet: a second or two slower, costs more)</option></select></label>
       <label class="f">Text size
         <select id="sSize"><option value="0.9">Smaller</option><option value="1">Standard</option><option value="1.15">Larger</option><option value="1.3">Largest</option></select></label>
     </div>
@@ -1284,7 +1286,7 @@ function renderSettings() {
   $('sInstr').value = db.instructions || ''; $('sKnow').value = db.knowledge || '';
   $('sMyName').value = db.settings.myName || ''; $('sMyRole').value = db.settings.myRole || ''; $('sBuyerOnly').value = db.settings.buyerOnly === false ? '0' : '1';
   $('sFxOpen').value = fxOpenMode(); $('sFxHold').value = fxHold(); $('sFxHoldV').textContent = holdLabel(fxHold());
-  $('sChat').value = db.settings.chat || 'normal'; $('sSize').value = db.settings.size || '1';
+  $('sChat').value = db.settings.chat || 'normal'; $('sModel').value = coachModel(); $('sSize').value = db.settings.size || '1';
   $('importBox').style.display = 'none';
 }
 function renderFw() {
@@ -1310,7 +1312,7 @@ $('saveSettings').onclick = function () {
   db.knowledge = $('sKnow').value; db.settings.myName = $('sMyName').value.trim(); db.settings.myRole = $('sMyRole').value.trim(); db.settings.buyerOnly = $('sBuyerOnly').value !== '0';
   db.settings.fxOpen = $('sFxOpen').value; db.settings.fxHold = +$('sFxHold').value;
   db.keyterms = $('sKeyterms').value.split(/[,\n]/).map(function (s) { return s.trim(); }).filter(Boolean);
-  db.settings.chat = $('sChat').value; db.settings.size = $('sSize').value;
+  db.settings.chat = $('sChat').value; db.settings.model = $('sModel').value; db.settings.size = $('sSize').value;
   document.documentElement.style.setProperty('--fs', db.settings.size);
   var dk = $('kDeepgram').value.trim(), ak = $('kAnthropic').value.trim();
   setKey(DG_KEY, dk); setKey(AN_KEY, ak);   // an empty box never wipes a saved key
@@ -1540,7 +1542,7 @@ var AVOID_BEFORE = /\b(avoid|avoiding|without|rather not|instead of|rather than|
 var AVOID_AFTER = /^[^.?!;]{0,40}\b(avoid|rather not|not keen|don't want|do not want|isn't for us|not for us|no thanks|is a no|we'd skip|put people off|puts people off|too much friction)\b/;
 function avoided(low, idx, len, trig) {
   if (AVOID_BEFORE.test(trig) || /\b(no|without|avoid)\b/.test(trig)) return false;   // the trigger already expresses the stance
-  var before = low.slice(Math.max(0, idx - 80), idx).split(/[.?!;]/).pop().trim().split(/\s+/).slice(-7).join(' ');
+  var before = low.slice(Math.max(0, idx - 80), idx).split(/[.?!;]/).pop().trim().split(/\s+/).slice(-10).join(' ');
   return AVOID_BEFORE.test(before) || AVOID_AFTER.test(low.slice(idx + len));
 }
 function heardWord(low, m) {   // the words actually said, e.g. "orchestration" for the trigger "orchestrat*"
@@ -1935,7 +1937,7 @@ function requestPlayback() {
   ].filter(Boolean).join('\n');
   fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' },
-    body: JSON.stringify({ model: MODEL, max_tokens: 3000, output_config: { effort: 'low', format: { type: 'json_schema', schema: PB_SCHEMA } },
+    body: JSON.stringify({ model: coachModel(), max_tokens: 3000, output_config: { effort: 'low', format: { type: 'json_schema', schema: PB_SCHEMA } },
       system: [{ type: 'text', text: staticPrompt(), cache_control: { type: 'ephemeral' } }, { type: 'text', text: prepPrompt(), cache_control: { type: 'ephemeral' } }],
       messages: [{ role: 'user', content: msg }] })
   }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
@@ -1951,6 +1953,7 @@ $('pbBtn').onclick = requestPlayback;
 
 /* ---------------- LIVE: copilot (Claude) ---------------- */
 var MODEL = 'claude-haiku-5-5';
+function coachModel() { return db.settings.model === 'claude-sonnet-5-5' ? 'claude-sonnet-5-5' : MODEL; }   // the live coach and Playback can use the smarter model
 var ai = { qs: [], cur: null, qTimer: null, inFlight: false, lastReq: 0, lastSentLine: 0, lastQ: 0, summary: '', notes: [], asked: [], timer: null, calls: 0, pendingCard: null, justPopped: null };
 var Q_HOLD = { quiet: 30000, normal: 12000, busy: 5000 };
 function aiKey() { return lsGet(AN_KEY) || ''; }
@@ -2042,10 +2045,11 @@ function staticPrompt() {
     'JOB 3: THE NEXT BEST QUESTION (the Copilot box). Silence is the default.',
     'A wrong or generic question is worse than no question: the seller is mid-conversation and will stop trusting you. Set question.show to true ONLY if all of these are true:',
     '1. moment is buyer_answered or objection, and quote holds the buyer\'s own words.',
-    '2. The question responds directly to that quote: it reuses the buyer\'s words or picks up their stance, and moves them one step up the seller\'s question ladder (see seller_instructions).',
+    '2. The question builds on that quote: it picks up the buyer\'s words or stance and asks for something they have NOT already said. Never echo: turning what they just told you into a hypothetical ("If you could X, what would that change?" straight after they said they want X) is not a question, it is their own sentence back. The question ladder in seller_instructions is a guide to direction, not a template to fill in.',
     '3. It has not been asked or answered already (check the notes, the summary and the questions already suggested).',
     '4. The seller would read it and think "yes, exactly that".',
     'Otherwise set show to false. On a typical call you show a question after perhaps one in three buyer answers.',
+    'THINK LIKE AN EXPERT FIRST (question.insight, always fill it, never shown to anyone): in one short sentence, what would a specialist with ten years at ' + co + ' know about what the buyer just said that the buyer may not have thought through? Use the company knowledge, the battle cards and how this industry works: limits and trade-offs (data checks cannot match everyone: young people, people new to the country, thin credit files), knock-on effects on other teams, what peers usually run into, what a regulator expects, what happens at scale or on a busy day. Then write the question that leads the buyer to that point in their own words, without pitching. A question that only reflects the buyer back is weak; a question that shows you understand their world is strong. If you cannot find a real insight, set show to false.',
     'PRIORITY (only when show is true): "now" when the moment clearly calls for it and the seller should act on it straight away: an objection, hesitancy or pushback, a buying signal, a pain with a real cost, a deadline, or a new use case the buyer has just revealed. "later" when the question is good and grounded but can wait: a useful thread to come back to, not urgent. Most questions are "later"; use "now" when the seller would regret missing it.',
     'COACH (only when show is true): one or two short sentences, at most 30 words, spoken to the seller like a sales coach in their ear. Say what you noticed, naming or quoting the buyer\'s words, and the strategy or move to make next. It must be specific to this call, never generic advice. Good: "They said onboarding takes \'weeks\' twice. That\'s a cost they feel: quantify it before you mention any product." Good: "Hesitancy on cost. Don\'t defend price; find out if budget is frozen or just not planned." Do not repeat the question.',
     'LABEL (only when show is true): 2 to 4 words naming the idea for a small floating tag, e.g. "Cost of delay", "Budget owner", "After onboarding".',
@@ -2064,6 +2068,11 @@ function staticPrompt() {
     'Buyer: "We\'re not keen on asking members for a selfie, our older members just won\'t do it."',
     '  Bad: "How do you know the person applying is the person on the document?" (pitches the thing they are against)',
     '  Good (Impact): "If every member did have to take a selfie, how many do you think you\'d lose?"',
+    'Buyer: "We\'d rather not make buyers upload a passport. Can\'t you just check them against data?"',
+    '  Bad: "If you could verify buyers without a passport upload, what would that mean for you?" (an echo: they just said that)',
+    '  Bad: "Why do you want to avoid passport uploads?" (obvious: they told you, it is friction)',
+    '  Insight: data alone will not match everyone, so the real decision is what happens to the people it misses.',
+    '  Good (Need): "For the buyers the data can\'t match, say someone new to the UK, what would you want to happen then?"',
     'Buyer: "Yeah, that makes sense." or the seller is still explaining: show false.',
     '',
     'BATTLE CARD PICK: put a card title in battle_card only when the buyer has just stated a need, problem or objection that the card clearly helps the seller answer, the buyer is not against that thing, and the card is not in the recently shown list. If the buyer wants to avoid something, pick the card it points to instead (see "If they want to avoid it"), or nothing. Never pick a [Person] card. Otherwise return "".',
@@ -2113,8 +2122,8 @@ var SCHEMA = {
     notes: { type: 'array', items: { type: 'string' } },
     moment: { type: 'string', enum: ['buyer_answered', 'objection', 'buyer_question', 'seller_talking', 'small_talk', 'wrap_up'] },
     quote: { type: 'string' },
-    question: { type: 'object', additionalProperties: false, required: ['show', 'priority', 'text', 'coach', 'label', 'type', 'why'], properties: {
-      show: { type: 'boolean' }, priority: { type: 'string', enum: ['now', 'later'] }, text: { type: 'string' }, coach: { type: 'string' }, label: { type: 'string' },
+    question: { type: 'object', additionalProperties: false, required: ['insight', 'show', 'priority', 'text', 'coach', 'label', 'type', 'why'], properties: {
+      insight: { type: 'string' }, show: { type: 'boolean' }, priority: { type: 'string', enum: ['now', 'later'] }, text: { type: 'string' }, coach: { type: 'string' }, label: { type: 'string' },
       type: { type: 'string', enum: ['Background', 'Motivation', 'Impact', 'Need', 'Value', 'None'] },
       why: { type: 'string', enum: ['change', 'now', 'us', 'none'] } } },
     battle_card: { type: 'string' },
@@ -2173,7 +2182,7 @@ function aiRequest(afterCard, force) {
     '', 'Latest transcript:', recentTranscript(markFrom) || '(nothing yet)'
   ].filter(function (l) { return l !== ''; }).join('\n');
   var body = {
-    model: MODEL, max_tokens: 3000,
+    model: coachModel(), max_tokens: 3000,
     output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
     system: [
       { type: 'text', text: staticPrompt(), cache_control: { type: 'ephemeral' } },
@@ -2283,7 +2292,7 @@ $('testClaude').onclick = function () {
   $('testClaudeOut').textContent = 'Testing…';
   fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': k, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' },
-    body: JSON.stringify({ model: MODEL, max_tokens: 50, output_config: { effort: 'low' }, messages: [{ role: 'user', content: 'Reply with just: OK' }] })
+    body: JSON.stringify({ model: coachModel(), max_tokens: 50, output_config: { effort: 'low' }, messages: [{ role: 'user', content: 'Reply with just: OK' }] })
   }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
     .then(function () { $('testClaudeOut').textContent = 'Connected. Tap Save settings.'; })
     .catch(function (e) { $('testClaudeOut').textContent = 'Failed: ' + ((e && e.error && e.error.message) || 'network problem'); });
