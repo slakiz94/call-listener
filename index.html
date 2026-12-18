@@ -520,12 +520,80 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
   box-shadow:0 20px 50px rgba(0,0,0,.5);display:flex;align-items:center;gap:10px}
 .toast::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--volt-ink);transform:rotate(45deg)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.rp~.toast{z-index:90}
 .fw-row{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,2fr) 40px;gap:8px;align-items:center}
 .x{background:none;border:0;color:var(--muted);font-size:20px;min-height:40px;min-width:40px;border-radius:10px}
 .x:hover{background:var(--s3);color:var(--text)}
 .key-ok{color:var(--good)!important}
 .savebar{position:sticky;bottom:-44px;margin-bottom:-44px;padding:12px 16px;display:flex;justify-content:flex-end;align-items:center;gap:14px;z-index:3;
   background:rgba(14,14,18,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}
+/* ================= CALL REPLAY ================= */
+.rp{position:fixed;inset:0;z-index:55;background:var(--bg);display:none;flex-direction:column;gap:10px;
+  padding:calc(12px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom))}
+.rp.on{display:flex;animation:viewIn .35s var(--ease)}
+.rp-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rp-top .who{flex:1;font-family:var(--disp);font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.rp-top .who small{display:block;font-family:var(--body);font-size:12.5px;color:var(--muted);font-weight:550;margin-top:3px;letter-spacing:0}
+.rp-badge{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--volt-ink);background:var(--volt);padding:4px 9px;border-radius:7px;vertical-align:middle;margin-right:8px;position:relative;top:-2px}
+.rp-note{font-size:13.5px;color:#ffe3a3;background:rgba(255,197,61,.1);border:1px solid rgba(255,197,61,.35);border-radius:12px;padding:9px 13px;line-height:1.4}
+.rp-note:empty{display:none}
+.rp-track{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1.1fr);gap:8px}
+.rp-track .rp-flow{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.rp-flow span{font-size:12px;font-weight:650;color:var(--muted);padding:5px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--s1)}
+.rp-flow span.done{color:var(--volt-ink);background:var(--volt);border-color:var(--volt)}
+.rp-flow span.done::before{content:"✓ "}
+.rp-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.7fr) minmax(0,.95fr);gap:12px}
+.rp-box{position:relative;background:var(--s0);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
+.rp-box>h3{margin:0 0 10px;font-family:var(--disp);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.rp-tx p{margin:0 0 8px;font-size:14.5px;line-height:1.55;color:var(--text2);cursor:pointer;border-radius:8px;padding:2px 4px;margin-left:-4px}
+.rp-tx p.fut{display:none}
+.rp-tx p.now{background:rgba(212,255,63,.08);color:var(--text)}
+.rp-tx .tm{color:var(--dim);font-size:11px;margin-right:7px;font-variant-numeric:tabular-nums;font-weight:600}
+.rp-tx .spk{color:var(--volt);font-weight:650;margin-right:6px;font-size:13px}
+.rp-tx .spk.b{color:#4cc8ff}
+.rp-mid{display:flex;flex-direction:column;gap:10px;min-height:0}
+.rp-feed{flex:1;position:relative;min-height:220px;border-radius:22px}
+.rp-feed .acts{display:none}
+.rp-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--dim);font-size:14.5px;border:1px dashed var(--line2);border-radius:22px;padding:20px}
+.rp-when{position:absolute;top:-9px;right:16px;z-index:3;font-size:11.5px;font-weight:700;color:var(--volt-ink);background:var(--text);padding:3px 9px;border-radius:7px}
+.rp-ai{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;min-height:86px}
+.rp-ai .lb{font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rp-ai .qq{margin-top:6px;font-family:var(--disp);font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-.02em;color:var(--volt)}
+.rp-ai .qq.old{color:var(--text2);font-size:17px}
+.rp-ai .qq.asked{text-decoration:line-through;text-decoration-thickness:2px;opacity:.75}
+.rp-ai .cc{margin-top:6px;font-size:14px;line-height:1.45;color:var(--text2)}
+.rp-ai .cc b{font-family:var(--disp);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);margin-right:6px}
+.rp-ai .idle{color:var(--dim);font-size:15px;margin-top:6px}
+.rp-log .it{display:flex;gap:9px;padding:8px 6px;border-radius:10px;cursor:pointer;font-size:13.5px;line-height:1.4;color:var(--text2);border-bottom:1px solid var(--line)}
+.rp-log .it:hover{background:var(--s1)}
+.rp-log .it.new{background:rgba(212,255,63,.07)}
+.rp-log .it .tm{flex:none;width:40px;color:var(--dim);font-size:11.5px;font-weight:650;font-variant-numeric:tabular-nums;padding-top:1px}
+.rp-log .it .dot{flex:none;width:9px;height:9px;border-radius:3px;margin-top:5px;background:var(--cc,var(--muted))}
+.rp-log .it b{color:var(--text);font-weight:650}
+.rp-log .it small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.rp-log:empty::after,.rp-log .none{color:var(--dim);font-size:14px}
+.rp-bar{display:flex;align-items:center;gap:10px;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:10px 14px}
+.rp-play{width:52px;height:52px;border-radius:50%;flex:none;border:0;background:var(--volt);color:var(--volt-ink);font-size:20px;font-weight:800;display:grid;place-items:center}
+.rp-time{font-family:var(--disp);font-variant-numeric:tabular-nums;font-size:17px;font-weight:600;white-space:nowrap;min-width:96px;text-align:center}
+.rp-time small{color:var(--muted);font-weight:500}
+.rp-scrub{position:relative;flex:1;height:52px;display:flex;align-items:center}
+.rp-marks{position:absolute;left:12px;right:12px;top:0;bottom:0;pointer-events:none}
+.rp-marks i{position:absolute;top:6px;width:4px;height:12px;margin-left:-2px;border-radius:2px;background:var(--cc,var(--volt))}
+.rp-marks i.q{background:var(--violet)}
+.rp-scrub input{position:relative;width:100%;margin:0;height:52px;background:none;-webkit-appearance:none;appearance:none;padding:0 0}
+.rp-scrub input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--volt) var(--p,0%),var(--s3) var(--p,0%))}
+.rp-scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--text);margin-top:-9px;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.rp-scrub input::-moz-range-track{height:6px;border-radius:3px;background:var(--s3)}
+.rp-scrub input::-moz-range-progress{height:6px;border-radius:3px;background:var(--volt)}
+.rp-scrub input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--text);border:0}
+.rp-bar .btn.sm{min-width:48px;padding:8px 12px}
+@media(orientation:portrait),(max-width:1000px){
+  .rp-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.35fr) minmax(0,1fr)}
+  .rp-mid{grid-column:1/-1;grid-row:1}
+  .rp-track{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){.rp-bar{flex-wrap:wrap}.rp-scrub{flex-basis:100%;order:-1}}
+
 /* ================= FOCUS VIEW ================= */
 .vseg{display:inline-flex;background:var(--s1);border:1px solid var(--line2);border-radius:12px;padding:3px;gap:2px}
 .vseg button{border:0;background:none;color:var(--muted);font-weight:650;font-size:14px;padding:7px 14px;border-radius:9px;min-height:34px}
@@ -729,7 +797,7 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.23</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
+    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.24</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button><button class="btn voice" id="vStart"><span class="mini-orb"></span>Talk it through</button></div>
   </div>
   <div class="panel starter" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -997,6 +1065,29 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
     <p class="v-sub" id="vSub">Talk naturally: who it's with, who's attending, what you know, who they use today and what you want from the call. I'll fill in the form.</p>
     <div class="v-tx" id="vTx"><span class="v-final" id="vFinal"></span><span class="v-int" id="vInt"></span></div>
     <div class="row" style="justify-content:center"><button class="btn ghost" id="vCancel">Cancel</button><button class="btn pri" id="vDone" style="min-width:190px">Done, fill the form</button></div>
+  </div>
+</div>
+<!-- call replay -->
+<div class="rp" id="rp" aria-label="Call replay">
+  <div class="rp-top">
+    <div class="who" id="rpWho"></div>
+    <button class="btn ghost sm" id="rpRerun">Re-run with today's settings</button>
+    <button class="btn pri sm" id="rpClose">Close</button>
+  </div>
+  <div class="rp-note" id="rpNote"></div>
+  <div class="rp-track"><div class="qual" id="rpQual"></div><div class="why" id="rpWhy"></div><div class="rp-flow" id="rpFlow"></div></div>
+  <div class="rp-main">
+    <div class="rp-box rp-tx" id="rpTx"></div>
+    <div class="rp-mid"><div class="rp-feed" id="rpFeed"></div><div class="rp-ai" id="rpAi"></div></div>
+    <div class="rp-box rp-log" id="rpLog"></div>
+  </div>
+  <div class="rp-bar">
+    <button class="rp-play" id="rpPlay" aria-label="Play">▶</button>
+    <button class="btn ghost sm" id="rpPrev" aria-label="Previous pop-up">◀ Pop</button>
+    <div class="rp-scrub"><div class="rp-marks" id="rpMarks"></div><input type="range" id="rpRange" min="0" max="60" step="1" value="0" aria-label="Call time"></div>
+    <button class="btn ghost sm" id="rpNext" aria-label="Next pop-up">Pop ▶</button>
+    <div class="rp-time" id="rpTime">0:00</div>
+    <button class="btn ghost sm" id="rpSpeed">1×</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -1603,7 +1694,7 @@ function renderHistory() {
   $('histList').innerHTML = list.length ? list.map(function (c) {
     var nm = normCo(c.company);
     return '<button class="call-item" data-id="' + esc(c.id) + '"><span class="av">' + esc((nm || '?').replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase() || '·') + '</span><span class="bd"><div class="t">' + esc(nm || 'No company yet') + '</div><div class="m">' +
-      (nm ? '' : '<span class="none">Tap to add the company</span>') + (c.practice ? '<span class="pr">Practice</span>' : '') + (c.recovered ? '<span>Recovered</span>' : '') +
+      (nm ? '' : '<span class="none">Tap to add the company</span>') + (c.practice ? '<span class="pr">' + (c.rerunOf ? 'Re-run' : 'Practice') + '</span>' : '') + (c.recovered ? '<span>Recovered</span>' : '') +
       '<span>' + esc(fmtDate(c.at)) + '</span><span>' + esc(c.duration || '0:00') + '</span><span>' + (c.cards || []).length + ' cards</span>' + (c.playback ? '<span>Playback</span>' : '') + '</div></span><span class="chev">›</span></button>';
   }).join('') : (db.calls.length ? '<div class="empty"><b>No calls for “' + esc(histFilter) + '”</b>Tap All to see every call.</div>' : '<div class="empty"><b>No calls yet</b>Your calls appear here when you tap End call on the Live screen.</div>');
 }
@@ -1618,6 +1709,7 @@ function openCall(c) {
   var whys = [['change', 'Why change'], ['now', 'Why now'], ['us', 'Why us']].map(function (w) { var st = (c.whys || {})[w[0]]; if (!st && !ws[w[0]]) return ''; return '<b>' + w[1] + '</b><span>' + esc(ws[w[0]] || (st === 2 ? 'Clearly heard' : 'Hinted at')) + '</span>'; }).filter(Boolean).join('');
   var pr = c.prep || {}, pb = c.playback;
   openSheet(sheetHead(fmtDate(c.at) + ' · ' + (c.duration || '0:00') + (c.practice ? ' · Practice' : ''), normCo(c.company) || 'No company yet') +
+    ((c.lines || []).length ? '<div class="row"><button class="btn pri" id="ccReplay">▶ Replay this call</button><span class="co-status">' + (c.evts ? 'Drag through the call and see what popped up, and when.' : 'Saved before replay was added: the transcript plays, but pop-up times weren\'t kept.') + '</span></div>' : '') +
     '<label class="f">Company<input type="text" id="ccCo" value="' + esc(c.company || '') + '" placeholder="Type the company: past ones appear" autocomplete="off" autocorrect="off" spellcheck="false"></label>' +
     '<div class="co-status" id="ccSt">' + (c.companyAuto ? 'Picked up from the call. Change it if it\'s wrong.' : (c.company ? '' : 'Add the company so this call is grouped with the others.')) + '</div>' +
     (pb ? '<div class="cs-sec">Playback</div><div class="cs-box"><p style="margin:0 0 6px">' + esc(pb.opening) + '</p><ul>' + (pb.points || []).map(function (x) { return '<li><b>' + esc(x.point) + '</b>' + (x.detail ? ' ' + esc(x.detail) : '') + '</li>'; }).join('') + '</ul><p style="margin:6px 0 0">' + esc(pb.close) + '</p></div>' : '') +
@@ -1631,6 +1723,7 @@ function openCall(c) {
   var inp = $('ccCo');
   function upd() { commitTag(c, inp); $('pSheet').querySelector('.head h1').textContent = c.company || 'No company yet'; $('ccSt').textContent = ''; if ($('history').classList.contains('active')) renderHistory(); }
   attachSuggest(inp, upd); inp.addEventListener('change', upd); inp.addEventListener('blur', upd);
+  if ($('ccReplay')) $('ccReplay').onclick = function () { commitTag(c, inp); openReplay(c); };
   $('ccCopy').onclick = function () { var txt = (c.lines || []).map(function (l) { return l.t + ' ' + (l.who ? l.who + ': ' : '') + l.x; }).join('\n');
     if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast('Copied'); }); };
   $('ccDel').onclick = function () { armed(this, 'Tap again to delete', function () { var i = db.calls.indexOf(c); if (i >= 0) db.calls.splice(i, 1); save(); $('pBg').classList.remove('open'); hideSugg(); renderHistory(); toast('Call deleted'); }); };
@@ -1758,11 +1851,15 @@ function matchCards(text, test, o) {
   }
   popCard(best.card, best.how); return best.card;   // the most specific match wins: competitors, then objections, then the longest phrase
 }
-function plainLines() { return lines.map(function (l) { var lab = lineLabel(l); return { t: l.t, x: l.x, who: lab ? lab.t : '' }; }); }
+function plainLines() { return lines.map(function (l) { var lab = lineLabel(l); return { t: l.t, s: l.s, x: l.x, who: lab ? lab.t : '', sd: lab ? lab.side || '' : '' }; }); }
+/* Replay log: everything that appears on screen during a call, with the second it appeared. Saved with the call. */
+var evts = [];
+function secs() { return startedAt ? Math.max(0, Math.round((Date.now() - startedAt) / 100) / 10) : 0; }
+function ev(k, o) { if (!liveOpen) return; o = o || {}; o.k = k; o.s = secs(); evts.push(o); if (evts.length > 2500) evts.shift(); }
 function popCard(c, how) {
   var now = Date.now();
   lastShown[c.id] = now; lastAnyCard = now;
-  popped.push({ title: c.title, at: stamp(), how: how });
+  popped.push({ title: c.title, at: stamp(), how: how }); ev('card', { id: c.id, title: c.title, how: how || '' });
   showCard(c, how);
   fxCard(c, how);
   aiAfterCard(c);
@@ -1976,7 +2073,7 @@ $('pBg').onclick = function (e) {
   if (t === this || (a && a.getAttribute('data-a') === 'close')) { this.classList.remove('open'); return; }
   if (!a) return;
   var act = a.getAttribute('data-a');
-  if (act === 'flow') { var fi = +a.getAttribute('data-i'); if (flowState[fi]) delete flowState[fi]; else flowState[fi] = { ev: 'Ticked by hand', at: stamp() }; renderFlow(); openFlow(fi); return; }
+  if (act === 'flow') { var fi = +a.getAttribute('data-i'); if (flowState[fi]) { delete flowState[fi]; ev('unflow', { i: fi }); } else { flowState[fi] = { ev: 'Ticked by hand', at: stamp() }; ev('flow', { i: fi, e: 'Ticked by hand' }); } renderFlow(); openFlow(fi); return; }
   if (act === 'qual') { var qi = +a.getAttribute('data-i'); qualState[qi] = +a.getAttribute('data-s'); renderQual(); openQual(qi); return; }
   if (act === 'why') { var wk = a.getAttribute('data-w'); whyState[wk] = +a.getAttribute('data-s'); renderQual(); openWhy(wk); return; }
   if (act === 'pb') { requestPlayback(); return; }
@@ -2095,7 +2192,7 @@ function requestPlayback() {
   }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
     .then(function (res) {
       var txt = (res.content || []).filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join('');
-      var pb = JSON.parse(txt); pb.at = stamp(); lastPlayback = pb;
+      var pb = JSON.parse(txt); pb.at = stamp(); lastPlayback = pb; ev('pb', { x: pb.opening || '' });
       if ($('pBg').classList.contains('open') && $('pSheet').querySelector('[data-a=pb]')) showPlayback(pb, false);
     }).catch(function (e) {
       if ($('pBg').classList.contains('open') && $('pSheet').querySelector('[data-a=pb]')) { showPlayback(lastPlayback, false); toast('Playback failed: ' + ((e && e.error && e.error.message) || 'network problem')); }
@@ -2112,7 +2209,7 @@ function aiKey() { return lsGet(AN_KEY) || ''; }
 function resetCall() {
   finals.innerHTML = ''; interim.textContent = ''; lines = []; spkMap = {}; spkSeen = {}; spkLock = {}; shownThisCall = []; popped = []; lastShown = {}; lastAnyCard = 0;
   qualState = {}; whyState = {}; qualEvidence = {}; whySummary = {}; flowState = {}; bminv = []; lastPlayback = null; renderFlow();
-  ai.summary = ''; ai.notes = []; ai.asked = []; ai.qs = []; ai.cur = null; clearTimeout(ai.qTimer); ai.lastSentLine = 0; ai.lastQ = 0; ai.calls = 0; ai.pendingCard = null; ai.justPopped = null; renderQual();
+  ai.summary = ''; ai.notes = []; ai.asked = []; ai.qs = []; ai.cur = null; clearTimeout(ai.qTimer); ai.lastSentLine = 0; ai.lastQ = 0; ai.calls = 0; ai.pendingCard = null; ai.justPopped = null; renderQual(); evts = [];
   Array.prototype.forEach.call($('feed').querySelectorAll('.card'), function (c) { c.remove(); }); recentCards = []; renderRecent();
   setQuestion(null); $('aiPrev').textContent = ''; aiIdle(); fxReset();
 }
@@ -2125,7 +2222,8 @@ var Q_SHOW_MS = 30000;
 function setQuestion(q, replay) {
   var el = $('aiQ'); clearTimeout(ai.qTimer);
   if (!q) { el.className = 'ai-q idle'; el.textContent = 'Your next best question will appear here.'; $('aiChips').innerHTML = ''; $('aiCoach').textContent = ''; ai.cur = null; renderQHist(); fxShowQ(null); return; }
-  if (!replay) { q = { text: q.text, type: q.type, why: q.why, coach: q.coach || '', label: q.label || '', priority: q.priority || 'now', asked: false, at: stamp() }; ai.qs.push(q); if (ai.qs.length > 12) ai.qs.shift(); }
+  if (!replay) { q = { text: q.text, type: q.type, why: q.why, coach: q.coach || '', label: q.label || '', priority: q.priority || 'now', asked: false, at: stamp() }; ai.qs.push(q); if (ai.qs.length > 12) ai.qs.shift();
+    ev('q', { text: q.text, type: q.type || '', why: q.why || '', coach: q.coach, label: q.label, pri: q.priority, quote: q.quote || '' }); }
   fxShowQ(q);
   var prevText = el.classList.contains('idle') ? '' : el.textContent;
   ai.cur = q; renderQHist();
@@ -2161,7 +2259,7 @@ function askedLike(q, said) {   // "asked, or something close to it"
 function checkAsked(said) {
   if (!ai.qs || !ai.qs.length || !said) return;
   var changed = false;
-  ai.qs.forEach(function (q) { if (!q.asked && askedLike(q.text, said)) { q.asked = true; changed = true; } });
+  ai.qs.forEach(function (q) { if (!q.asked && askedLike(q.text, said)) { q.asked = true; changed = true; ev('asked', { text: q.text }); } });
   if (!changed) return;
   if (ai.cur && ai.cur.asked) { $('aiQ').classList.add('asked'); clearTimeout(ai.qTimer); ai.qTimer = setTimeout(collapseQ, 5000); }
   renderQHist(); fxAsked();
@@ -2400,30 +2498,30 @@ function applySpeakers(list) {
 function applyAI(out, afterCard) {
   if (out.summary) ai.summary = out.summary;
   applySpeakers(out.speakers);
-  (out.notes || []).forEach(function (n) { if (n && !ai.notes.some(function (x) { return similar(x, n); })) ai.notes.push(n); });
+  (out.notes || []).forEach(function (n) { if (n && !ai.notes.some(function (x) { return similar(x, n); })) { ai.notes.push(n); ev('note', { x: n }); } });
   if (ai.notes.length > 40) ai.notes = ai.notes.slice(-40);
   (out.qualification || []).forEach(function (q) {
     var st = Math.max(0, Math.min(2, q.status | 0));
-    if (q.index >= 0 && q.index < db.framework.items.length && st > (qualState[q.index] || 0)) { qualState[q.index] = st; qualEvidence[q.index] = q.evidence; }
+    if (q.index >= 0 && q.index < db.framework.items.length && st > (qualState[q.index] || 0)) { qualState[q.index] = st; qualEvidence[q.index] = q.evidence; ev('qual', { i: q.index, st: st, e: q.evidence || '' }); }
   });
   ['change', 'now', 'us'].forEach(function (k) {
     var w = out.whys && out.whys[k], st = w ? Math.max(0, Math.min(2, w.status | 0)) : 0;
-    if (w && st > (whyState[k] || 0)) { whyState[k] = st; if (w.summary) whySummary[k] = w.summary; }
+    if (w && st > (whyState[k] || 0)) { whyState[k] = st; if (w.summary) whySummary[k] = w.summary; ev('why', { w: k, st: st, e: w.summary || '' }); }
     else if (w && st && st === whyState[k] && w.summary) whySummary[k] = w.summary;
   });
-  (out.flow || []).forEach(function (f) { if (f.index >= 0 && f.index < flowItems().length && !flowState[f.index]) flowState[f.index] = { ev: f.evidence || '', at: stamp() }; });
+  (out.flow || []).forEach(function (f) { if (f.index >= 0 && f.index < flowItems().length && !flowState[f.index]) { flowState[f.index] = { ev: f.evidence || '', at: stamp() }; ev('flow', { i: f.index, e: f.evidence || '' }); } });
   (out.seller_questions || []).forEach(function (q) {
     if (!q || !q.text) return;
     checkAsked(q.text);
     for (var i = 0; i < bminv.length; i++) if (similar(bminv[i].text, q.text)) return;
-    bminv.push({ text: q.text, type: q.type, at: stamp() });
+    bminv.push({ text: q.text, type: q.type, at: stamp() }); ev('bm', { text: q.text, type: q.type || '' });
   });
   renderFlow();
   renderQual();
   var chat = db.settings.chat || 'normal';
   var bc = findCard(out.battle_card);
   if (bc && cardInScope(bc) && !isBrief(bc) && !(lastShown[bc.id] && Date.now() - lastShown[bc.id] < COOLDOWN[chat])) {
-    lastShown[bc.id] = Date.now(); lastAnyCard = Date.now(); popped.push({ title: bc.title, at: stamp(), how: 'copilot' });
+    lastShown[bc.id] = Date.now(); lastAnyCard = Date.now(); popped.push({ title: bc.title, at: stamp(), how: 'copilot' }); ev('card', { id: bc.id, title: bc.title, how: 'picked by the copilot' });
     showCard(bc, 'picked by the copilot'); fxCard(bc, 'picked by the copilot');
   }
   var q = out.question;
@@ -2558,7 +2656,7 @@ function addFinal(text, spk) {
   var p = document.createElement('p'), t = document.createElement('span');
   t.className = 'tm'; t.textContent = stamp(); p.appendChild(t); p.appendChild(document.createTextNode(text)); finals.appendChild(p);
   if (spk != null) spkSeen[spk] = 1;
-  var ln = { t: stamp(), x: text, spk: spk == null ? null : spk, el: p }, rule = introSide(text);
+  var ln = { t: stamp(), s: secs(), x: text, spk: spk == null ? null : spk, el: p }, rule = introSide(text);
   if (typeof spk === 'string') {   // practice transcripts: "Tom: ..." / "John: ..."
     var sl = spk.toLowerCase(); if (myName() && sl === myName().toLowerCase() || sl === 'me' || sl === 'seller') { ln.who = spk; ln.side = 'seller'; ln.locked = true; }
     else if (buyerNames().some(function (n) { return n.toLowerCase() === sl; }) || sl === 'buyer' || sl === 'prospect') { ln.who = spk; ln.side = 'buyer'; ln.locked = true; }
@@ -2728,7 +2826,7 @@ function startAudio() {
 }
 /* A call stays open from Start listening until End call. Pause (or a dropped connection) keeps it open, so Resume
    carries on the same call. End call saves it to Calls, clears the screen and the prep, ready for the next call. */
-var liveOpen = false, pausedAt = 0, curCallId = '', curPractice = false, lastEnded = null;
+var liveOpen = false, pausedAt = 0, curCallId = '', curPractice = false, lastEnded = null, curRerun = null;
 function stop() {   // pause: mic off, call stays open
   running = false; aiStopTimer();
   if (ws && ws.readyState === 1) { try { ws.send(JSON.stringify({ type: 'CloseStream' })); } catch (e) {} }
@@ -2738,8 +2836,11 @@ function stop() {   // pause: mic off, call stays open
 }
 function buildRecord() {
   var pr = db.current ? JSON.parse(JSON.stringify(db.current)) : null;
-  return { id: curCallId || uid(), at: startedAt || Date.now(), company: canonCompany(pr && pr.company), practice: curPractice, duration: stamp(), lines: plainLines(), cards: shownThisCall.slice(), prep: pr,
-    summary: ai.summary, notes: ai.notes.slice(), quals: qualState, whys: whyState, qualEv: qualEvidence, whySum: whySummary, flow: flowState, questions: bminv.slice(), playback: lastPlayback };
+  var rec = { id: curCallId || uid(), at: startedAt || Date.now(), company: canonCompany(pr && pr.company), practice: curPractice, duration: stamp(), lines: plainLines(), cards: shownThisCall.slice(), prep: pr,
+    summary: ai.summary, notes: ai.notes.slice(), quals: qualState, whys: whyState, qualEv: qualEvidence, whySum: whySummary, flow: flowState, questions: bminv.slice(), playback: lastPlayback,
+    evts: evts.slice(), rerunOf: curRerun ? curRerun.id : undefined };
+  if (!rec.company && curRerun) rec.company = curRerun.company || '';
+  return rec;
 }
 function snapshot() { if (liveOpen && lines.length) lsSet(OPEN_KEY, JSON.stringify(buildRecord())); }
 setInterval(snapshot, 20000);
@@ -2752,7 +2853,7 @@ function endCall(opt) {
   if (lines.length) { if (pausedAt && startedAt) { startedAt += Date.now() - pausedAt; pausedAt = Date.now(); } rec = buildRecord(); db.calls.unshift(rec); db.calls = db.calls.slice(0, 60); }
   try { localStorage.removeItem(OPEN_KEY); } catch (e) {}
   liveOpen = false; startedAt = 0; pausedAt = 0; curCallId = ''; curPractice = false;
-  db.current = null; save();
+  db.current = null; if (curRerun) { db.current = curRerun.prepBefore || null; curRerun = null; } save();
   resetCall(); $('timer').textContent = '0:00'; setBtn(false); renderLiveHeader();
   if (!rec) { log('Call ended. Nothing was said, so nothing was saved.'); return null; }
   lastEnded = rec; log('Call saved to Calls' + (rec.company ? ' under ' + rec.company : '') + '. Ready for the next call.');
@@ -2995,6 +3096,7 @@ function fxCard(c, how) {
 /* an idea that can wait: float it as an outlined bubble */
 function addIdea(item) {
   var q = { text: item.text, type: item.type, why: item.why, coach: item.coach || '', label: item.label || '', priority: 'later', asked: false, at: stamp() };
+  ev('idea', { text: q.text, type: q.type || '', why: q.why || '', coach: q.coach, label: q.label, quote: item.quote || '' });
   ai.qs.push(q); if (ai.qs.length > 12) ai.qs.shift();
   renderQHist();
   if (fxSet().ideas) fxIdea(q); else renderFxHist();
@@ -3227,7 +3329,168 @@ if (window.MutationObserver) { var capObs = new MutationObserver(fxCaption); cap
 applyView();
 
 show(lsGet('callCopilot.view') || 'prep');
-if (location.hash === '#test') window.__t = { importData: importData, applyAI: applyAI, show: show, applyView: applyView, fxTap: fxTap, fxCloseCard: fxCloseCard, fxAsked: fxAsked, matchCards: matchCards, addFinal: addFinal,
+/* ---------------- CALL REPLAY ----------------
+   Open a saved call, drag the slider to any moment and press play: the transcript, battle cards, Copilot
+   suggestions and tracker ticks appear when they did on the call. Built from the call's replay log (evts).
+   Calls saved before the log existed replay the transcript and call-structure ticks only. */
+var rp = { c: null, t: 0, dur: 0, ev: [], lines: [], playing: false, timer: null, speed: 1, cardKey: '', lineIdx: -2 };
+var RP_SPEEDS = [1, 2, 4, 8];
+function mmss(s) { s = Math.max(0, Math.floor(s || 0)); var m = Math.floor(s / 60); s %= 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+function parseT(t) { var m = String(t || '').match(/^(\d+):(\d{1,2})$/); return m ? +m[1] * 60 + +m[2] : 0; }
+function cardById(e) { var c = null; if (e.id) db.cards.forEach(function (x) { if (!c && x.id === e.id) c = x; }); return c || findCard(e.title); }
+function rpPrep(c) {
+  var lines = (c.lines || []).map(function (l, i) { return { s: l.s != null ? l.s : parseT(l.t), t: l.t, x: l.x, who: l.who, sd: l.sd || '', i: i }; });
+  var ev = (c.evts || []).slice();
+  if (!c.evts) {   // saved before replay: rebuild what has times
+    Object.keys(c.flow || {}).forEach(function (i) { var f = c.flow[i]; ev.push({ k: 'flow', i: +i, e: f.ev || '', s: parseT(f.at) }); });
+    (c.questions || []).forEach(function (q) { ev.push({ k: 'bm', text: q.text, type: q.type, s: parseT(q.at) }); });
+  }
+  ev.sort(function (a, b) { return a.s - b.s; });
+  var dur = parseT(c.duration);
+  lines.forEach(function (l) { dur = Math.max(dur, l.s + 2); }); ev.forEach(function (e) { dur = Math.max(dur, e.s + 2); });
+  return { lines: lines, ev: ev, dur: Math.max(5, Math.ceil(dur)) };
+}
+function openReplay(c) {
+  var p = rpPrep(c);
+  rp.c = c; rp.lines = p.lines; rp.ev = p.ev; rp.dur = p.dur; rp.t = 0; rp.cardKey = ''; rp.lineIdx = -2; rpPause();
+  $('pBg').classList.remove('open'); hideSugg();
+  $('rpWho').innerHTML = '<span class="rp-badge">Replay</span>' + esc(normCo(c.company) || 'No company yet') +
+    '<small>' + esc(fmtDate(c.at)) + ' · ' + esc(c.duration || mmss(p.dur)) + (c.practice ? ' · Practice' : '') + (c.rerunOf ? ' · Re-run of an earlier call' : '') + '</small>';
+  var pops = p.ev.filter(function (e) { return e.k === 'card'; }).length;
+  $('rpNote').textContent = c.evts ? (pops || p.ev.length ? '' : 'Nothing popped up on this call. The transcript still plays.') :
+    'This call was saved before replay was added, so only the transcript and call-structure ticks have times.' + ((c.cards || []).length ? ' Cards that came up: ' + c.cards.join(', ') + '.' : '');
+  $('rpTx').innerHTML = '<h3>Transcript</h3>' + (p.lines.length ? p.lines.map(function (l) {
+    return '<p class="fut" data-s="' + l.s + '"><span class="tm">' + esc(l.t || mmss(l.s)) + '</span>' + (l.who ? '<span class="spk' + (l.sd === 'buyer' ? ' b' : '') + '">' + esc(l.who) + '</span>' : '') + esc(l.x) + '</p>'; }).join('') : '<p>No transcript.</p>');
+  var r = $('rpRange'); r.max = p.dur; r.value = 0;
+  $('rpMarks').innerHTML = p.ev.filter(function (e) { return e.k === 'card' || e.k === 'q'; }).map(function (e) {
+    var c2 = e.k === 'card' ? cardById(e) : null;
+    return '<i class="' + (e.k === 'q' ? 'q' : '') + '" style="left:' + (100 * e.s / p.dur).toFixed(2) + '%' + (c2 ? ';--cc:' + cardCol(c2) : '') + '"></i>'; }).join('');
+  $('rpSpeed').textContent = rp.speed + '×';
+  $('rpRerun').style.display = (c.lines || []).length ? '' : 'none';
+  $('rp').classList.add('on');
+  rpSeek(0);
+}
+function closeReplay() { rpPause(); $('rp').classList.remove('on'); rp.c = null; }
+function rpState(T) {   // what was on screen at second T
+  var st = { qual: {}, why: {}, flow: {}, card: null, q: null, asked: {}, log: [] };
+  rp.ev.forEach(function (e) {
+    if (e.s > T) return;
+    if (e.k === 'qual') st.qual[e.i] = { st: e.st, e: e.e };
+    else if (e.k === 'why') st.why[e.w] = { st: e.st, e: e.e };
+    else if (e.k === 'flow') st.flow[e.i] = 1;
+    else if (e.k === 'unflow') delete st.flow[e.i];
+    else if (e.k === 'card') st.card = e;
+    else if (e.k === 'q') st.q = e;
+    else if (e.k === 'asked') st.asked[e.text] = e.s;
+    st.log.push(e);
+  });
+  return st;
+}
+function rpLogItem(e, T) {
+  var fw = (db.framework && db.framework.items) || [], W = { change: 'Why change', now: 'Why now', us: 'Why us' };
+  var col = '', title = '', sub = '';
+  if (e.k === 'card') { var c = cardById(e); col = c ? cardCol(c) : 'var(--volt)'; title = 'Card: ' + e.title; sub = /^heard /.test(e.how) ? 'Heard ' + e.how.replace(/^heard /, '') : (e.how ? 'Picked by the copilot' : ''); }
+  else if (e.k === 'q') { col = 'var(--violet)'; title = 'Copilot: ' + cleanQ(e.text); sub = [e.pri === 'now' ? 'Key question' : '', e.type && e.type !== 'None' ? e.type : '', e.quote ? 'After: “' + e.quote + '”' : ''].filter(Boolean).join(' · '); }
+  else if (e.k === 'idea') { col = 'rgba(157,140,255,.5)'; title = 'Idea (later): ' + cleanQ(e.text); sub = e.type && e.type !== 'None' ? e.type : ''; }
+  else if (e.k === 'asked') { col = 'var(--good)'; title = '✓ You asked: ' + cleanQ(e.text); }
+  else if (e.k === 'qual') { col = e.st === 2 ? 'var(--volt)' : 'var(--warn)'; title = ((fw[e.i] || {}).label || 'Qualification') + (e.st === 2 ? ' confirmed' : ' partly'); sub = e.e; }
+  else if (e.k === 'why') { col = e.st === 2 ? 'var(--volt)' : 'var(--warn)'; title = (W[e.w] || 'Why') + (e.st === 2 ? ' clearly heard' : ' hinted at'); sub = e.e; }
+  else if (e.k === 'flow') { col = 'var(--volt)'; title = 'Call step: ' + ((flowItems()[e.i] || {}).label || 'step ' + (e.i + 1)); sub = e.e; }
+  else if (e.k === 'unflow') { col = 'var(--muted)'; title = 'Call step unticked: ' + ((flowItems()[e.i] || {}).label || ''); }
+  else if (e.k === 'note') { col = 'var(--c-vertical)'; title = 'Noted: ' + e.x; }
+  else if (e.k === 'bm') { col = 'var(--muted)'; title = 'You asked (' + (e.type || 'question') + '): ' + e.text; }
+  else if (e.k === 'pb') { col = 'var(--volt)'; title = 'Playback'; sub = e.x; }
+  else return '';
+  return '<div class="it' + (T - e.s < 6 ? ' new' : '') + '" data-s="' + e.s + '" style="--cc:' + col + '"><span class="tm">' + mmss(e.s) + '</span><span class="dot"></span><span><b>' + esc(title) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></div>';
+}
+function rpRender() {
+  var T = rp.t, st = rpState(T), fw = (db.framework && db.framework.items) || [];
+  $('rpTime').innerHTML = mmss(T) + ' <small>/ ' + mmss(rp.dur) + '</small>';
+  var r = $('rpRange'); if (+r.value !== Math.floor(T)) r.value = Math.floor(T); r.style.setProperty('--p', (100 * T / rp.dur).toFixed(2) + '%');
+  // tracker
+  $('rpQual').innerHTML = fw.map(function (x, i) { var q = st.qual[i] || {}; return '<div class="q s' + (q.st || 0) + '" title="' + esc(q.e || '') + '"><b>' + esc(x.k) + '</b><span class="ql">' + esc(x.label) + '</span></div>'; }).join('');
+  $('rpWhy').innerHTML = [['change', 'Why change'], ['now', 'Why now'], ['us', 'Why us']].map(function (w) { var q = st.why[w[0]] || {};
+    return '<div class="q s' + (q.st || 0) + '"><b>' + w[1] + '</b><span class="ws">' + esc(q.e || (q.st ? (q.st === 2 ? 'Clearly heard' : 'Hinted at') : 'Not yet heard')) + '</span></div>'; }).join('');
+  $('rpFlow').innerHTML = flowItems().map(function (x, i) { return '<span class="' + (st.flow[i] ? 'done' : '') + '">' + esc(x.label) + '</span>'; }).join('');
+  // transcript
+  var ps = $('rpTx').querySelectorAll('p[data-s]'), last = -1;
+  for (var i = 0; i < ps.length; i++) { var on = +ps[i].getAttribute('data-s') <= T; ps[i].classList.toggle('fut', !on); ps[i].classList.remove('now'); if (on) last = i; }
+  if (last >= 0) ps[last].classList.add('now');
+  if (last !== rp.lineIdx) { rp.lineIdx = last; var box = $('rpTx'); if (last >= 0) { var el = ps[last]; box.scrollTop = Math.max(0, el.offsetTop + el.offsetHeight - box.clientHeight + 16); } else box.scrollTop = 0; }
+  // battle card
+  var key = st.card ? st.card.s + '|' + st.card.title : '';
+  if (key !== rp.cardKey) {
+    rp.cardKey = key; var feed = $('rpFeed');
+    if (!st.card) feed.innerHTML = '<div class="rp-empty">' + (rp.c && !rp.c.evts && (rp.c.cards || []).length ? 'Card times weren\'t saved for this call.' : 'No battle card yet.') + '</div>';
+    else {
+      var c = cardById(st.card);
+      if (!c) feed.innerHTML = '<div class="rp-empty"><span><b>' + esc(st.card.title) + '</b><br>This card is no longer in your battle cards.</span></div>';
+      else { feed.innerHTML = '<span class="rp-when">Popped at ' + mmss(st.card.s) + '</span>'; var el2 = document.createElement('div'); el2.className = 'card' + (isBrief(c) ? ' brief' : ''); el2.style.setProperty('--cc', cardCol(c)); el2.innerHTML = cardHTML(c, st.card.how); feed.appendChild(el2); fitCard(el2); setTimeout(function () { fitCard(el2); }, 300); }
+    }
+  }
+  // copilot
+  var q = st.q, ai2 = $('rpAi');
+  if (!q) ai2.innerHTML = '<div class="lb">Copilot</div><div class="idle">' + (rp.c && rp.c.evts ? 'No suggestion yet.' : 'Copilot suggestions weren\'t saved for this call.') + '</div>';
+  else {
+    var age = T - q.s, asked = st.asked[q.text] != null;
+    ai2.innerHTML = '<div class="lb">Copilot · ' + mmss(q.s) + (q.pri === 'now' ? ' · Key question' : '') + (q.type && q.type !== 'None' ? '<span class="ai-chip">' + esc(q.type) + '</span>' : '') + (q.why && q.why !== 'none' ? '<span class="ai-chip cw">Why ' + esc(q.why) + '</span>' : '') + (asked ? '<span class="ai-chip" style="color:var(--good)">✓ Asked</span>' : '') + '</div>' +
+      '<div class="qq' + (age > 30 ? ' old' : '') + (asked ? ' asked' : '') + '">' + esc(cleanQ(q.text)) + '</div>' + (q.coach ? '<div class="cc"><b>Advice</b>' + esc(q.coach) + '</div>' : '');
+  }
+  // what appeared, newest first
+  var items = st.log.slice().reverse().map(function (e) { return rpLogItem(e, T); }).filter(Boolean);
+  $('rpLog').innerHTML = '<h3>What appeared</h3>' + (items.join('') || '<div class="none">Nothing yet. Press play or drag the slider.</div>');
+}
+function rpSeek(t) { rp.t = Math.max(0, Math.min(rp.dur, t)); rpRender(); }
+function rpPlay() {
+  if (rp.t >= rp.dur) rp.t = 0;
+  rp.playing = true; $('rpPlay').textContent = '❚❚'; $('rpPlay').setAttribute('aria-label', 'Pause');
+  var lastTs = Date.now();
+  rp.timer = setInterval(function () { var now = Date.now(); rp.t += (now - lastTs) / 1000 * rp.speed; lastTs = now;
+    if (rp.t >= rp.dur) { rp.t = rp.dur; rpPause(); } rpRender(); }, 250);
+}
+function rpPause() { rp.playing = false; clearInterval(rp.timer); rp.timer = null; var b = $('rpPlay'); if (b) { b.textContent = '▶'; b.setAttribute('aria-label', 'Play'); } }
+function rpJump(dir) {   // previous / next card or copilot suggestion
+  var pts = rp.ev.filter(function (e) { return e.k === 'card' || e.k === 'q' || e.k === 'idea'; }).map(function (e) { return e.s; });
+  var t = null;
+  if (dir > 0) { for (var i = 0; i < pts.length; i++) if (pts[i] > rp.t + 0.5) { t = pts[i]; break; } }
+  else { for (var j = pts.length - 1; j >= 0; j--) if (pts[j] < rp.t - 0.5) { t = pts[j]; break; } }
+  if (t == null) { toast(dir > 0 ? 'No more pop-ups after this' : 'No pop-ups before this'); return; }
+  rpSeek(t);
+}
+$('rpPlay').onclick = function () { if (rp.playing) rpPause(); else rpPlay(); };
+$('rpRange').addEventListener('input', function () { rpSeek(+this.value); });
+$('rpPrev').onclick = function () { rpJump(-1); };
+$('rpNext').onclick = function () { rpJump(1); };
+$('rpSpeed').onclick = function () { rp.speed = RP_SPEEDS[(RP_SPEEDS.indexOf(rp.speed) + 1) % RP_SPEEDS.length]; this.textContent = rp.speed + '×'; };
+$('rpClose').onclick = closeReplay;
+window.addEventListener('resize', function () { if (!rp.c) return; clearTimeout(rp.rz); rp.rz = setTimeout(function () { rp.lineIdx = -2; rp.cardKey = ''; rpRender(); }, 150); });
+$('rpTx').onclick = function (e) { var p = e.target.closest('p[data-s]'); if (p) rpSeek(+p.getAttribute('data-s')); };
+$('rpLog').onclick = function (e) { var it = e.target.closest('[data-s]'); if (it) rpSeek(+it.getAttribute('data-s')); };
+document.addEventListener('keydown', function (e) { if (!$('rp').classList.contains('on')) return;
+  if (e.key === 'Escape') closeReplay(); else if (e.key === ' ' && e.target.tagName !== 'INPUT') { e.preventDefault(); $('rpPlay').onclick(); } });
+/* Re-run: play the same call's words through today's cards, triggers and instructions (as a practice run),
+   so a fix can be checked without another real call. End call saves it as a Practice call next to the original. */
+$('rpRerun').onclick = function () {
+  var c = rp.c; if (!c) return;
+  if (running || liveOpen) { toast('End the call on the Live screen first'); return; }
+  var me = myName() || 'Seller';
+  var prepBefore = db.current;
+  db.current = c.prep ? JSON.parse(JSON.stringify(c.prep)) : null;
+  var buyers = buyerNames().map(function (n) { return n.toLowerCase(); });
+  var txt = (c.lines || []).map(function (l) {
+    var who = l.sd === 'seller' ? me : l.sd === 'buyer' ? (l.who && buyers.indexOf(String(l.who).toLowerCase()) >= 0 ? l.who : 'Buyer') : '';
+    return (who && /^[A-Z][\w .'-]{0,30}$/.test(who) ? who + ': ' : '') + String(l.x).replace(/\n+/g, ' ');
+  }).join('\n');
+  closeReplay(); show('live'); renderLiveHeader();
+  $('practiceText').value = txt;
+  $('practiceGo').onclick();
+  if (!liveOpen) { db.current = prepBefore; return; }
+  curRerun = { id: c.id, company: c.company || '', prepBefore: prepBefore };
+  save();
+  toast('Re-running the call with today\'s settings. Tap End call when it finishes to save it.');
+};
+
+if (location.hash === '#test') window.__t = { importData: importData, applyAI: applyAI, show: show, applyView: applyView, fxTap: fxTap, fxCloseCard: fxCloseCard, fxAsked: fxAsked, matchCards: matchCards, addFinal: addFinal, openReplay: openReplay, endCall: endCall, rp: rp,
   get db() { return db; }, get fx() { return fx; }, save: save, save2: function (f) { f(db); save(); } };
 
 /* ---------------- update check (Safari caches the page) ---------------- */
