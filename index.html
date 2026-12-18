@@ -252,6 +252,45 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 .why .q{text-align:left;font-size:11.5px;padding:7px 10px;display:block}
 .why .q b{font-size:12.5px;opacity:1;color:var(--text);display:block;font-family:var(--disp);font-weight:650;margin-bottom:1px}
 .why .q.s2 b{color:var(--volt-ink)}
+.q.g1{border-color:rgba(255,214,90,.4);background:rgba(255,214,90,.08);color:#ffe7a8}.q.g1 b{opacity:1;color:#ffd65a}
+.q.g2{border-color:rgba(214,236,90,.6);background:rgba(214,236,90,.16);color:#eef7c4}.q.g2 b{opacity:1;color:#e2f26a}
+.q.g3{border-color:rgba(98,230,164,.75);background:rgba(98,230,164,.26);color:#dcffec}.q.g3 b{opacity:1;color:#8ff0bf}
+.q.g4{border-color:var(--good);background:var(--good);color:#04210f}.q.g4 b{opacity:1;color:#04210f}
+.why .q.g4 b{color:#04210f}
+.q .gn{position:absolute;top:3px;right:4px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;font-size:9.5px;line-height:15px;font-weight:800;background:rgba(157,140,255,.22);color:#cfc7ff}
+.q.g3 .gn,.q.g4 .gn{background:rgba(21,26,0,.2);color:inherit}
+#live.tslim .q .gn{display:none}
+.gd{display:flex;flex-direction:column;gap:14px}
+.gd-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}
+.gd-top b{font-family:var(--disp);color:var(--text)}
+.gd-hint{color:var(--dim);font-size:14px;flex:1 1 220px}
+.gd-lv{display:inline-flex;gap:3px}.gd-lv i{width:18px;height:8px;border-radius:3px;background:var(--s3)}
+.gd-lv.g1 i:nth-child(-n+1){background:#ffd65a}.gd-lv.g2 i:nth-child(-n+2){background:#d6ec5a}
+.gd-lv.g3 i:nth-child(-n+3){background:rgba(98,230,164,.7)}.gd-lv.g4 i{background:var(--good)}
+.gd-sum{margin:0;font-size:16px;color:var(--text);font-style:italic}
+.gd-sec h3{margin:0 0 8px;font-family:var(--disp);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:750}
+.gd-sec h3 small{margin-left:6px;font-size:12px;color:var(--dim);letter-spacing:0}
+.gd-sec.c h3{color:var(--good)}.gd-sec.h h3{color:#ffd65a}.gd-sec.m h3{color:#b9adff}
+.gd-it{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--s2);border-left:3px solid var(--s3);margin-bottom:6px;font-size:15px;line-height:1.45;color:var(--text2)}
+.gd-it>div{flex:1;min-width:0}
+.gd-it b{color:var(--text);font-weight:600}
+.gd-it.c{border-left-color:var(--good)}.gd-it.h{border-left-color:#ffd65a}.gd-it.m{border-left-color:rgba(157,140,255,.6)}
+.gd-it.next{background:rgba(157,140,255,.1);border-left-color:var(--violet)}
+.gd-it.x{opacity:.6}.gd-it.x b{text-decoration:line-through}
+.gd-it q{display:block;color:var(--dim);font-size:13.5px;margin-top:2px}
+.gd-q{margin-top:4px;color:#cfc7ff;font-size:15px}
+.gd-q.asked{text-decoration:line-through;opacity:.7}
+.gd-k{display:inline-block;margin-right:7px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);text-decoration:none}
+.gd-t{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:6px;font-size:10.5px;font-weight:750;color:#0a0a0d;vertical-align:1px}
+.gd-next{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:6px;background:var(--violet);color:#0a0a0d;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:1px}
+.gd-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}.gd-meta:empty{display:none}
+.gd-src{font-size:11.5px;color:var(--dim);background:var(--s3);border-radius:6px;padding:1px 7px}
+.gd-ops{display:flex;gap:4px;flex:none}
+.gd-ops button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);background:var(--s1);color:var(--muted);font-size:15px;font-weight:700}
+.gd-ops button:hover{color:var(--text)}
+.gd-none{margin:0;color:var(--dim);font-size:14.5px}
+.gd-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--dim);font-size:13.5px}
+.gd-foot .orb{animation:pulse 1s ease-in-out infinite;display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:-1px}
 .why .q .ws{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:1px}
 .live-main{flex:1;display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,2.2fr);gap:12px;min-height:0}
 .live-main.notx{grid-template-columns:minmax(0,1fr)}
@@ -875,7 +914,7 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.27</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
+    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.28</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button><button class="btn voice" id="vStart"><span class="mini-orb"></span>Talk it through</button></div>
   </div>
   <div class="panel starter" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -1318,7 +1357,7 @@ function show(v) {
   if (v === 'history') renderHistory();
   if (v === 'settings') renderSettings();
   if (v === 'prep') renderPrep();
-  if (v === 'live') renderLiveHeader();
+  if (v === 'live') { renderLiveHeader(); guidePrepMaybe(); }
   if (v === 'live' && typeof fxKick === 'function') { fxMeasure(); fxKick(); }
   lsSet('callCopilot.view', v);
 }
@@ -2084,6 +2123,8 @@ function openCall(c) {
 
 /* ---------------- LIVE: header, qualification ---------------- */
 var qualState = {}, whyState = {}, qualEvidence = {}, whySummary = {}, flowState = {}, bminv = [], lastPlayback = null;
+var guide = {}, guideGone = [], gdMeta = { busy: false, at: '', lastLine: 0, lastReq: 0, err: '', soon: null };
+var WHY_KEYS = ['change', 'now', 'us'];
 function renderLiveHeader() {
   var c = db.current;
   $('liveWho').innerHTML = c && c.company ? esc(c.company) + ' <small>' + esc([c.type, c.segment, c.goal, (c.files && c.files.length) ? c.files.length + (c.files.length > 1 ? ' files' : ' file') + ' attached' : '', acctLabel(c)].filter(Boolean).join(' · ')) + '</small>'
@@ -2094,12 +2135,13 @@ function renderLiveHeader() {
 }
 function renderQual() {
   $('qual').innerHTML = db.framework.items.map(function (x, i) {
-    var s = qualState[i] || 0;
-    return '<button class="q s' + s + '" data-i="' + i + '" title="' + esc(qualEvidence[i] || x.hint) + '"><b>' + esc(x.k) + '</b><span class="ql">' + esc(x.label) + '</span></button>';
+    var k = 'q' + i, lv = gLevel(k), n = gOpenGaps(k);
+    return '<button class="q g' + lv + '" data-i="' + i + '" title="' + esc(x.hint) + '"><b>' + esc(x.k) + '</b><span class="ql">' + esc(x.label) + '</span>' + (n ? '<span class="gn">' + n + '</span>' : '') + '</button>';
   }).join('');
   var W = [['change', 'Why change'], ['now', 'Why now'], ['us', 'Why us']];
-  $('why').innerHTML = W.map(function (w) { var s = whyState[w[0]] || 0;
-    return '<button class="q s' + s + '" data-w="' + w[0] + '" title="' + esc(whySummary[w[0]] || '') + '"><b>' + w[1] + '</b><span class="ws">' + esc(whySummary[w[0]] || (s ? (s === 2 ? 'Clearly heard' : 'Hinted at') : 'Not yet heard')) + '</span></button>'; }).join('');
+  $('why').innerHTML = W.map(function (w) { var lv = gLevel(w[0]), g = guide[w[0]] || {}, f = gLive(g.facts)[0], n = gOpenGaps(w[0]);
+    var sub = whySummary[w[0]] || (f && f.x) || (lv ? 'Hinted at' : n ? n + ' to find out' : 'Not yet heard');
+    return '<button class="q g' + lv + '" data-w="' + w[0] + '" title="' + esc(sub) + '"><b>' + w[1] + '</b><span class="ws">' + esc(sub) + '</span></button>'; }).join('');
 }
 $('qual').onclick = function (e) { var b = e.target.closest('[data-i]'); if (!b) return; openQual(+b.getAttribute('data-i')); };
 $('why').onclick = function (e) { var b = e.target.closest('[data-w]'); if (!b) return; openWhy(b.getAttribute('data-w')); };
@@ -2427,8 +2469,8 @@ $('pBg').onclick = function (e) {
   if (!a) return;
   var act = a.getAttribute('data-a');
   if (act === 'flow') { var fi = +a.getAttribute('data-i'); if (flowState[fi]) { delete flowState[fi]; ev('unflow', { i: fi }); } else { flowState[fi] = { ev: 'Ticked by hand', at: stamp() }; ev('flow', { i: fi, e: 'Ticked by hand' }); } renderFlow(); openFlow(fi); return; }
-  if (act === 'qual') { var qi = +a.getAttribute('data-i'); qualState[qi] = +a.getAttribute('data-s'); renderQual(); openQual(qi); return; }
-  if (act === 'why') { var wk = a.getAttribute('data-w'); whyState[wk] = +a.getAttribute('data-s'); renderQual(); openWhy(wk); return; }
+  if (act === 'gd') { guideOp(a); return; }
+  if (act === 'gdref') { guideRequest(lines.length ? 'live' : 'prep'); return; }
   if (act === 'pb') { requestPlayback(); return; }
   if (act === 'endfirst') { var md = a.getAttribute('data-m'), np = md === 'start' ? readPrep() : null; endCall({ quiet: true });
     db.current = np; if (np) np.company = canonCompany(np.company); save(); this.classList.remove('open');
@@ -2484,19 +2526,193 @@ function openFlow(i) {
     (st ? '<div class="ev ok"><span class="lbl">Heard' + (st.at ? ' at ' + esc(st.at) : '') + '</span>' + esc(st.ev || 'Marked as done') + '</div>' : '<div class="ev"><span class="lbl">Not done yet</span>The copilot ticks this when it hears you do it. You can also tick it yourself.</div>') +
     '<div class="row" style="justify-content:flex-end"><button class="btn ' + (st ? 'ghost' : 'pri') + ' sm" data-a="flow" data-i="' + i + '">' + (st ? 'Mark as not done' : 'Mark as done') + '</button></div>');
 }
-function openQual(i) {
-  var x = db.framework.items[i], st = qualState[i] || 0, names = ['Not yet', 'Hinted', 'Confirmed'];
-  openSheet(sheetHead(db.framework.name || 'Qualification', x.k + ' · ' + x.label) +
-    '<p class="hint" style="font-size:15px">' + esc(x.hint) + '</p>' +
-    '<div class="ev' + (st ? ' ok' : '') + '"><span class="lbl">' + names[st] + '</span>' + esc(qualEvidence[i] || (st ? 'Set by hand' : 'Nothing heard yet.')) + '</div>' +
-    '<div class="row seg">' + names.map(function (n, k) { return '<button class="chip' + (k === st ? ' on' : '') + '" data-a="qual" data-i="' + i + '" data-s="' + k + '">' + n + '</button>'; }).join('') + '</div>');
+/* ---------------- LIVE: qualification guide (MEDDICC + 3 whys tiles) ----------------
+   Each tile keeps lists, not one line: confirmed facts, hinted points (with a question to dig), and what is still
+   missing (with a question each, ranked). Built from prep before the call, then refreshed from the whole call. */
+function gKeys() { return db.framework.items.map(function (x, i) { return 'q' + i; }).concat(WHY_KEYS); }
+function gInfo(key) {
+  if (WHY_KEYS.indexOf(key) >= 0) return { k: WHY_NAME[key], label: WHY_NAME[key], hint: { change: 'What is wrong or at risk today, what it costs, who feels it', now: 'A dated event, deadline or growing cost that forces a decision', us: 'Their decision criteria, and which of our strengths meet needs they have stated' }[key], why: true };
+  var x = db.framework.items[+key.slice(1)] || {}; return { k: x.k, label: x.label, hint: x.hint };
 }
-function openWhy(w) {
-  var st = whyState[w] || 0, names = ['Not yet', 'Hinted', 'Clear'];
-  openSheet(sheetHead('The three whys', WHY_NAME[w]) +
-    '<div class="ev' + (st ? ' ok' : '') + '"><span class="lbl">' + names[st] + '</span>' + esc(whySummary[w] || (st ? 'Set by hand' : 'Nothing heard yet.')) + '</div>' +
-    '<div class="row seg">' + names.map(function (n, k) { return '<button class="chip' + (k === st ? ' on' : '') + '" data-a="why" data-w="' + w + '" data-s="' + k + '">' + n + '</button>'; }).join('') + '</div>');
+function gGet(key) { return guide[key] || (guide[key] = { facts: [], hinted: [], gaps: [] }); }
+function gLive(arr) { return (arr || []).filter(function (x) { return !x.gone; }); }
+function hstr(s) { var h = 0; s = String(s); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); }
+function prepSig() { return hstr(prepPrompt() + '|' + gKeys().map(function (k) { return gInfo(k).label; }).join(',')); }
+function guideInit() {   // a new call starts from the questions planned from prep, if the prep has not changed since
+  guide = {}; guideGone = []; gdMeta.at = ''; gdMeta.lastLine = 0; gdMeta.err = '';
+  var pg = db.prepGuide;
+  if (pg && db.current && pg.sig === prepSig()) { guide = JSON.parse(JSON.stringify(pg.items || {})); gdMeta.at = 'before the call';
+    Object.keys(guide).forEach(function (k) { ['facts', 'hinted', 'gaps'].forEach(function (l) { (guide[k][l] || []).forEach(function (x) { if (x.gone) { guideGone.push(x.x); if (x.q) guideGone.push(x.q); } }); }); }); }
 }
+function gLevel(key) {   // 0 blank, 1 pale yellow, 2 yellow-green, 3 light green, 4 bold green
+  var g = guide[key] || {}, c = gLive(g.facts).length + gLive(g.gaps).filter(function (x) { return x.done; }).length,
+    h = gLive(g.hinted).length, open = gLive(g.gaps).filter(function (x) { return !x.done && !x.asked; }).length;
+  var lv = c >= 4 || (c >= 3 && open <= 1) ? 4 : c >= 2 ? 3 : c === 1 ? 2 : h ? 1 : 0;
+  var st = WHY_KEYS.indexOf(key) >= 0 ? whyState[key] || 0 : qualState[+key.slice(1)] || 0;
+  return Math.max(lv, st === 2 ? 2 : st);
+}
+function gOpenGaps(key) { return gLive((guide[key] || {}).gaps).filter(function (x) { return !x.done && !x.asked; }).length; }
+function liveFact(key, text, st) {   // instant fill from the copilot's per-turn check, before the next full refresh
+  if (!text) return; var g = gGet(key);
+  if (gLive(g.facts).concat(gLive(g.hinted)).some(function (x) { return similar(x.x, text); })) return;
+  if (st === 2) { g.facts.push({ id: uid(), x: text, at: stamp(), src: 'call' }); g.hinted = g.hinted.filter(function (x) { return !similar(x.x, text); }); }
+  else g.hinted.push({ id: uid(), x: text, dig: '', src: 'call', at: stamp() });
+  guideSoon();
+}
+function guideAsked(said) {   // a planned question the seller has now asked (or close to it) gets crossed out
+  var hit = false;
+  Object.keys(guide).forEach(function (k) { var g = guide[k];
+    (g.gaps || []).forEach(function (x) { if (!x.asked && !x.done && x.q && askedLike(x.q, said)) { x.asked = stamp(); hit = true; ev('gask', { key: k, text: x.q }); } });
+    (g.hinted || []).forEach(function (x) { if (!x.asked && x.dig && askedLike(x.dig, said)) { x.asked = stamp(); hit = true; } }); });
+  if (hit) { renderQual(); gRefreshSheet(); }
+}
+var GD_T = { type: 'string', enum: ['Background', 'Motivation', 'Impact', 'Need', 'Value'] };
+var GUIDE_SCHEMA = { type: 'object', additionalProperties: false, required: ['items'], properties: { items: { type: 'array', items: { type: 'object', additionalProperties: false,
+  required: ['key', 'confirmed', 'hinted', 'missing'], properties: { key: { type: 'string' },
+    confirmed: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['fact', 'quote', 'source'], properties: { fact: { type: 'string' }, quote: { type: 'string' }, source: { type: 'string', enum: ['call', 'prep', 'history'] } } } },
+    hinted: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['fact', 'dig', 'type', 'source'], properties: { fact: { type: 'string' }, dig: { type: 'string' }, type: GD_T, source: { type: 'string', enum: ['call', 'prep', 'history'] } } } },
+    missing: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['gap', 'question', 'type', 'source'], properties: { gap: { type: 'string' }, question: { type: 'string' }, type: GD_T, source: { type: 'string', enum: ['call', 'prep', 'history', 'copilot'] } } } } } } } } };
+function guideState() {   // what the tiles hold now, so a refresh keeps wording stable and respects the seller's ticks
+  return gKeys().map(function (k) { var g = guide[k]; if (!g) return ''; var o = [];
+    gLive(g.facts).forEach(function (x) { o.push('  confirmed' + (x.src === 'hand' ? ' (ticked by seller)' : '') + ': ' + x.x); });
+    gLive(g.hinted).forEach(function (x) { o.push('  hinted: ' + x.x); });
+    gLive(g.gaps).forEach(function (x) { o.push('  ' + (x.done ? 'covered (ticked by seller)' : x.asked ? 'asked at ' + x.asked : 'missing') + ': ' + x.x + (x.q ? ' / Q: ' + x.q : '')); });
+    return o.length ? k + ':\n' + o.join('\n') : ''; }).filter(Boolean).join('\n');
+}
+function unusedIdeas() {
+  var asked = (ai.qs || []).filter(function (q) { return q.asked; }).map(function (q) { return q.text; });
+  return (ai.asked || []).filter(function (t) { return !asked.some(function (a) { return similar(a, t); }); }).slice(-12);
+}
+function guideRequest(mode, done) {
+  var key = aiKey(); if (!key || gdMeta.busy) return;
+  if (mode === 'live' && pz.on && pz.set && !pz.set.coach) return;
+  var sig = mode === 'prep' ? prepSig() : '', lineAt = lines.length;
+  gdMeta.busy = true; gdMeta.lastReq = Date.now(); gdMeta.err = ''; gRefreshSheet();
+  var items = gKeys().map(function (k) { var x = gInfo(k); return k + ' = ' + (x.why ? x.label : x.k + ' ' + x.label) + ' (' + x.hint + ')'; }).join('\n');
+  var msg = [
+    'TASK: build the QUALIFICATION GUIDE the seller opens when they wonder "what am I missing?". Return one entry for EVERY key below.',
+    mode === 'prep' ? 'The call has NOT started. Use only the call prep, attached files and account history in the system prompt. Everything known comes from there (source prep or history), and "missing" is the plan of what to find out on this call.'
+      : 'The call is under way (call time ' + stamp() + '). Use the whole transcript below, plus the prep, files and account history.',
+    '', '<items>', items, '</items>', '',
+    'For each key:',
+    '- confirmed: specific facts that are clearly established, max 12 words each, with the numbers, names and dates actually given. quote = the buyer\'s exact words (or a short snippet from prep/history). Max 6. Never invent a fact or a number.',
+    '- hinted: things touched on but vague, unquantified or unconfirmed (e.g. "onboarding is slow", "the board is keen"). dig = ONE natural open question that pins it down, reusing their words. Max 4.',
+    '- missing: the specific pieces of information a strong seller still needs for THIS deal and this item, ranked most important first. 3 to 5 per key. gap = what is unknown, max 8 words, concrete (e.g. "drop-off % at the ID check", "who signs off spend over £100k", "date the current contract ends"). question = one open question to uncover it, short enough to say in one breath, British English, tailored to this company, segment and what has been said. Never list as missing something already confirmed.',
+    '- type: the question type (Background, Motivation, Impact, Need or Value). Prefer Motivation, Impact, Need and Value; use Background only for hard facts like volumes.',
+    '- For why change / why now / why us: confirmed = the reason in the buyer\'s own terms; missing = what would make that why undeniable.',
+    mode === 'live' ? '- Questions the copilot suggested but the seller has not asked yet: where one still fits a gap, use it (lightly reworded) with source "copilot".\n- If the seller asked a missing question and the buyer answered, move what they said to confirmed or hinted. If asked and not answered, keep it missing.' : '',
+    '- Keep wording stable for items that are still true. Anything ticked by the seller stays as they marked it.',
+    '',
+    'Current guide:', guideState() || '(empty)',
+    guideGone.length ? 'The seller REMOVED these, never return them or anything like them: ' + guideGone.slice(-30).join(' | ') : '',
+    mode === 'live' ? 'Copilot questions not asked yet: ' + (unusedIdeas().join(' | ') || 'none') : '',
+    mode === 'live' ? 'What the buyer has told us (copilot notes): ' + (ai.notes.join(' | ') || 'nothing yet') : '',
+    mode === 'live' ? '\nTranscript:\n' + (recentTranscript(null, 24000) || '(nothing yet)') : ''
+  ].filter(function (l) { return l !== ''; }).join('\n');
+  var body = { model: coachModel(), max_tokens: 6000, output_config: { effort: 'low', format: { type: 'json_schema', schema: GUIDE_SCHEMA } },
+    system: [{ type: 'text', text: staticPrompt(), cache_control: { type: 'ephemeral' } }, { type: 'text', text: prepPrompt(), cache_control: { type: 'ephemeral' } }],
+    messages: [{ role: 'user', content: msg }] };
+  fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify(body)
+  }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw { status: r.status, j: j }; return j; }); })
+  .then(function (res) {
+    if (res.stop_reason === 'refusal' || res.stop_reason === 'max_tokens') throw { message: 'the answer was cut short' };
+    var out = JSON.parse((res.content || []).filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join(''));
+    if (mode === 'prep' && lines.length) return;   // the call started meanwhile: the live refresh covers it
+    guideMerge(out.items || [], mode);
+    gdMeta.at = mode === 'prep' ? 'before the call' : stamp(); gdMeta.lastLine = lineAt;
+    if (mode === 'prep') { db.prepGuide = { sig: sig, at: Date.now(), items: JSON.parse(JSON.stringify(guide)) }; save(); }
+    ev('guide', { mode: mode });
+  }).catch(function (e) { gdMeta.err = (e && e.j && e.j.error && e.j.error.message) || (e && e.message) || 'network problem'; })
+  .then(function () { gdMeta.busy = false; renderQual(); gRefreshSheet(); if (done) done(); });
+}
+function guideMerge(items, mode) {
+  var src = function (s) { return mode === 'prep' && s === 'call' ? 'prep' : s; };
+  var isGone = function (t) { return guideGone.some(function (g) { return similar(g, t); }); };
+  items.forEach(function (it) {
+    if (gKeys().indexOf(it.key) < 0) return;
+    var old = gGet(it.key), g = { facts: [], hinted: [], gaps: [] };
+    old.facts.forEach(function (x) { if (x.src === 'hand' || x.gone) g.facts.push(x); });
+    (it.confirmed || []).forEach(function (c) { if (!c.fact || isGone(c.fact) || g.facts.some(function (x) { return similar(x.x, c.fact); })) return;
+      var was = old.facts.concat(old.hinted).filter(function (x) { return similar(x.x, c.fact); })[0];
+      g.facts.push({ id: was ? was.id : uid(), x: c.fact, quote: c.quote || '', at: was && was.at ? was.at : (mode === 'live' && src(c.source) === 'call' ? stamp() : ''), src: src(c.source) }); });
+    old.hinted.forEach(function (x) { if (x.gone) g.hinted.push(x); });
+    (it.hinted || []).forEach(function (h) { if (!h.fact || isGone(h.fact) || g.facts.some(function (x) { return similar(x.x, h.fact); })) return;
+      var was = old.hinted.filter(function (x) { return similar(x.x, h.fact); })[0];
+      g.hinted.push({ id: was ? was.id : uid(), x: h.fact, dig: h.dig || '', type: h.type, src: src(h.source), at: was ? was.at : '', asked: was && was.dig && similar(was.dig, h.dig || '') ? was.asked : '' }); });
+    var kept = old.gaps.filter(function (x) { return x.gone || x.done || x.asked; });
+    (it.missing || []).forEach(function (m, r) { if (!m.gap || isGone(m.gap) || isGone(m.question || '')) return;
+      var was = kept.filter(function (x) { return !x.gone && (similar(x.x, m.gap) || (x.q && m.question && similar(x.q, m.question))); })[0];
+      if (was) { was.rank = r; return; }
+      var prev = old.gaps.filter(function (x) { return similar(x.x, m.gap); })[0];
+      g.gaps.push({ id: prev ? prev.id : uid(), x: m.gap, q: m.question || '', type: m.type, src: src(m.source), rank: r }); });
+    kept.forEach(function (x) { if (!x.gone && !x.done && x.asked && g.facts.some(function (f) { return similar(f.x, x.x); })) x.done = true; });   // asked and now answered
+    g.gaps = g.gaps.concat(kept);
+    guide[it.key] = g;
+  });
+}
+function guideSoon() {   // something new was heard: refresh soon, not on every line
+  if (gdMeta.soon || !liveOpen) return;
+  var wait = Math.max(8000, 45000 - (Date.now() - gdMeta.lastReq));
+  gdMeta.soon = setTimeout(function () { gdMeta.soon = null; if (liveOpen && lines.length > gdMeta.lastLine) guideRequest('live'); }, wait / timeScale);
+}
+setInterval(function () { if (liveOpen && aiKey() && !gdMeta.busy && lines.length - gdMeta.lastLine >= 4 && Date.now() - gdMeta.lastReq > 75000 / timeScale) guideRequest('live'); }, 15000);
+function guidePrepMaybe() {   // plan each tile's questions from prep as soon as there is prep to read
+  if (!aiKey() || !db.current || lines.length || liveOpen || gdMeta.busy) return;
+  var c = db.current; if (!(c.company || c.notes || (c.files && c.files.length) || c.goal)) return;
+  var sig = prepSig();
+  if (db.prepGuide && db.prepGuide.sig === sig) { if (!Object.keys(guide).length) guideInit(); renderQual(); return; }
+  guide = {}; guideRequest('prep');
+}
+function gTypeTag(t) { return t ? '<span class="gd-t" style="background:' + (BMC[t] || 'var(--s3)') + '">' + esc(t) + '</span>' : ''; }
+var GD_SRC = { prep: 'From prep', history: 'From past calls', copilot: 'Copilot idea', call: '' };
+function gSrc(x) { var s = GD_SRC[x.src] || ''; return (s ? '<span class="gd-src">' + s + '</span>' : '') + (x.at ? '<span class="gd-src">' + esc(x.at) + '</span>' : ''); }
+function gBtns(key, list, x, ops) { return '<span class="gd-ops">' + ops.map(function (o) { return '<button data-a="gd" data-k="' + key + '" data-l="' + list + '" data-id="' + x.id + '" data-op="' + o[0] + '" aria-label="' + o[2] + '" title="' + o[2] + '">' + o[1] + '</button>'; }).join('') + '</span>'; }
+function openGuide(key) {
+  var x = gInfo(key), g = guide[key] || { facts: [], hinted: [], gaps: [] }, lv = gLevel(key);
+  var facts = gLive(g.facts), hinted = gLive(g.hinted), gaps = gLive(g.gaps);
+  var open = gaps.filter(function (y) { return !y.done && !y.asked; }).sort(function (a, b) { return (a.rank || 0) - (b.rank || 0); });
+  var crossed = gaps.filter(function (y) { return y.done || y.asked; });
+  var covered = gaps.filter(function (y) { return y.done; });
+  var ok = '✓', no = '✕';
+  var lvName = ['Nothing yet', 'Hinted at', 'Some evidence', 'Good evidence', 'Well covered'][lv];
+  var why = WHY_KEYS.indexOf(key) >= 0;
+  var html = sheetHead((why ? 'The three whys' : (db.framework.name || 'Qualification') + ' · ' + x.k), x.label) +
+    '<div class="gd" data-gk="' + key + '">' +
+    '<div class="gd-top"><span class="gd-lv g' + lv + '"><i></i><i></i><i></i><i></i></span><b>' + lvName + '</b><span class="gd-hint">' + esc(x.hint || '') + '</span></div>' +
+    (why && whySummary[key] ? '<p class="gd-sum">“' + esc(whySummary[key]) + '”</p>' : '') +
+    '<div class="gd-sec c"><h3>Confirmed <small>' + (facts.length + covered.length) + '</small></h3>' +
+      (facts.length || covered.length ? facts.map(function (y) { return '<div class="gd-it c"><div><b>' + esc(y.x) + '</b>' + (y.quote && y.src === 'call' ? '<q>' + esc(y.quote) + '</q>' : '') + '<div class="gd-meta">' + gSrc(y) + (y.src === 'hand' ? '<span class="gd-src">Ticked by you</span>' : '') + '</div></div>' + gBtns(key, 'facts', y, [['gone', no, 'Remove: this is wrong']]) + '</div>'; }).join('') +
+        covered.map(function (y) { return '<div class="gd-it c"><div><b>' + esc(y.x) + '</b><div class="gd-meta"><span class="gd-src">Ticked as covered</span></div></div>' + gBtns(key, 'gaps', y, [['undo', '↺', 'Undo']]) + '</div>'; }).join('')
+        : '<p class="gd-none">Nothing confirmed yet.</p>') + '</div>' +
+    '<div class="gd-sec h"><h3>Hinted <small>' + hinted.length + '</small></h3>' +
+      (hinted.length ? hinted.map(function (y) { return '<div class="gd-it h"><div><b>' + esc(y.x) + '</b>' + (y.dig ? '<div class="gd-q' + (y.asked ? ' asked' : '') + '"><span class="gd-k">Dig</span>' + esc(y.dig) + gTypeTag(y.type) + (y.asked ? '<span class="gd-src">Asked ' + esc(y.asked) + '</span>' : '') + '</div>' : '<div class="gd-meta"><span class="gd-src">A question to dig is on its way</span></div>') + '<div class="gd-meta">' + gSrc(y) + '</div></div>' + gBtns(key, 'hinted', y, [['got', ok, 'They confirmed it'], ['gone', no, 'Remove']]) + '</div>'; }).join('')
+        : '<p class="gd-none">Nothing half-heard.</p>') + '</div>' +
+    '<div class="gd-sec m"><h3>Still to find out <small>' + open.length + '</small></h3>' +
+      (open.length ? open.map(function (y, r) { return '<div class="gd-it m' + (r === 0 ? ' next' : '') + '"><div>' + (r === 0 ? '<span class="gd-next">Ask next</span>' : '') + '<b>' + esc(y.x) + '</b>' + (y.q ? '<div class="gd-q"><span class="gd-k">Ask</span>' + esc(y.q) + gTypeTag(y.type) + '</div>' : '') + '<div class="gd-meta">' + gSrc(y) + '</div></div>' + gBtns(key, 'gaps', y, [['done', ok, 'Covered'], ['gone', no, 'Not relevant']]) + '</div>'; }).join('')
+        : '<p class="gd-none">' + (gdMeta.busy ? 'Working out what to ask…' : aiKey() ? 'Nothing listed yet. Tap Refresh, or add prep notes so I can plan questions before the call.' : 'Add your Anthropic key in Settings and I\'ll plan questions for this from your prep and the call.') + '</p>') +
+      crossed.filter(function (y) { return !y.done; }).map(function (y) { return '<div class="gd-it m x"><div><b>' + esc(y.x) + '</b>' + (y.q ? '<div class="gd-q asked"><span class="gd-k">Asked ' + esc(y.asked) + '</span>' + esc(y.q) + '</div>' : '') + '</div>' + gBtns(key, 'gaps', y, [['done', ok, 'Covered'], ['undo', '↺', 'Not asked yet']]) + '</div>'; }).join('') + '</div>' +
+    '<div class="gd-foot"><span>' + (gdMeta.busy ? '<span class="orb"></span>Updating from ' + (lines.length ? 'the call' : 'your prep') + '…' : gdMeta.err ? 'Last update failed: ' + esc(gdMeta.err) : gdMeta.at ? 'Updated ' + (gdMeta.at === 'before the call' ? 'from prep, before the call' : 'at ' + esc(gdMeta.at)) : '') + '</span>' +
+      (aiKey() ? '<button class="btn ghost sm" data-a="gdref"' + (gdMeta.busy ? ' disabled' : '') + '>Refresh</button>' : '') + '</div></div>';
+  var sh = $('pSheet'), keep = $('pBg').classList.contains('open') && sh.querySelector('[data-gk="' + key + '"]') ? sh.scrollTop : 0;
+  openSheet(html); if (keep) sh.scrollTop = keep;
+  if (!gdMeta.busy && aiKey() && (lines.length > gdMeta.lastLine + 1 && Date.now() - gdMeta.lastReq > 20000)) guideRequest(liveOpen ? 'live' : 'prep');
+}
+function gRefreshSheet() { var el = $('pBg').classList.contains('open') && $('pSheet').querySelector('[data-gk]'); if (el) openGuide(el.getAttribute('data-gk')); }
+function guideOp(a) {
+  var key = a.getAttribute('data-k'), list = a.getAttribute('data-l'), id = a.getAttribute('data-id'), op = a.getAttribute('data-op'), g = gGet(key);
+  var x = (g[list] || []).filter(function (y) { return y.id === id; })[0]; if (!x) return;
+  if (op === 'gone') { x.gone = true; guideGone.push(x.x); if (x.q) guideGone.push(x.q); }
+  else if (op === 'done') { x.done = true; x.asked = x.asked || stamp(); }
+  else if (op === 'undo') { x.done = false; x.asked = ''; }
+  else if (op === 'got') { x.gone = true; g.facts.push({ id: uid(), x: x.x, at: stamp(), src: 'hand' }); }
+  ev('gop', { key: key, op: op, x: x.x });
+  if (!lines.length && db.prepGuide && db.current) { db.prepGuide.items = JSON.parse(JSON.stringify(guide)); save(); }
+  renderQual(); openGuide(key);
+}
+function openQual(i) { openGuide('q' + i); }
+function openWhy(w) { openGuide(w); }
 $('bmBtn').onclick = function () {
   var m = bmCounts(), tip = '';
   if (!m.n) tip = aiKey() ? 'No questions counted yet. The copilot sorts each question you ask as you go.' : 'Add your Anthropic key in Settings: the copilot sorts each question you ask.';
@@ -2525,7 +2741,7 @@ function requestPlayback() {
   if (!key) { openSheet(sheetHead('Read it back to them', 'Playback') + '<p class="hint" style="font-size:15px">Add your Anthropic key in Settings and the copilot writes a playback of the call on demand.</p>'); return; }
   if (!lines.length) { openSheet(sheetHead('Read it back to them', 'Playback') + '<p class="hint" style="font-size:15px">Nothing has been said yet. Start listening, or run a practice transcript.</p>'); return; }
   showPlayback(lastPlayback, true);
-  var ev = db.framework.items.map(function (x, i) { return qualEvidence[i] ? x.label + ': ' + qualEvidence[i] : ''; }).filter(Boolean).join('; ');
+  var ev = db.framework.items.map(function (x, i) { var f = gLive((guide['q' + i] || {}).facts).map(function (y) { return y.x; }); if (!f.length && qualEvidence[i]) f = [qualEvidence[i]]; return f.length ? x.label + ': ' + f.join(', ') : ''; }).filter(Boolean).join('; ');
   var msg = [
     'Write the PLAYBACK the salesperson will read out to the buyer now, to show they have listened.',
     'Use the buyer\'s own words and specifics (numbers, dates, names, systems) from the transcript. 3 to 6 points, most important first. Each point: a short issue in "point" (max 10 words) and the specifics that support it in "detail" (max 25 words). Link issues where the buyer linked them (this is causing that).',
@@ -2562,7 +2778,7 @@ function aiKey() { return lsGet(AN_KEY) || ''; }
 function resetCall() {
   finals.innerHTML = ''; interim.textContent = ''; lines = []; spkMap = {}; spkSeen = {}; spkLock = {}; shownThisCall = []; popped = []; lastShown = {}; lastAnyCard = 0;
   qualState = {}; whyState = {}; qualEvidence = {}; whySummary = {}; flowState = {}; bminv = []; lastPlayback = null; renderFlow();
-  ai.summary = ''; ai.notes = []; ai.asked = []; ai.qs = []; ai.cur = null; clearTimeout(ai.qTimer); ai.lastSentLine = 0; ai.lastQ = 0; ai.calls = 0; ai.pendingCard = null; ai.justPopped = null; renderQual(); evts = [];
+  ai.summary = ''; ai.notes = []; ai.asked = []; ai.qs = []; ai.cur = null; clearTimeout(ai.qTimer); ai.lastSentLine = 0; ai.lastQ = 0; ai.calls = 0; ai.pendingCard = null; ai.justPopped = null; guideInit(); renderQual(); evts = [];
   Array.prototype.forEach.call($('feed').querySelectorAll('.card'), function (c) { c.remove(); }); recentCards = []; renderRecent();
   setQuestion(null); $('aiPrev').textContent = ''; aiIdle(); fxReset();
 }
@@ -2610,6 +2826,7 @@ function askedLike(q, said) {   // "asked, or something close to it"
   return hit / a.length >= 0.55 && hit >= 2;
 }
 function checkAsked(said) {
+  if (said) guideAsked(said);
   if (!ai.qs || !ai.qs.length || !said) return;
   var changed = false;
   ai.qs.forEach(function (q) { if (!q.asked && askedLike(q.text, said)) { q.asked = true; changed = true; ev('asked', { text: q.text }); } });
@@ -2856,10 +3073,11 @@ function applyAI(out, afterCard) {
   (out.qualification || []).forEach(function (q) {
     var st = Math.max(0, Math.min(2, q.status | 0));
     if (q.index >= 0 && q.index < db.framework.items.length && st > (qualState[q.index] || 0)) { qualState[q.index] = st; qualEvidence[q.index] = q.evidence; ev('qual', { i: q.index, st: st, e: q.evidence || '' }); }
+    if (q.index >= 0 && q.index < db.framework.items.length && st && q.evidence) liveFact('q' + q.index, q.evidence, st);
   });
   ['change', 'now', 'us'].forEach(function (k) {
     var w = out.whys && out.whys[k], st = w ? Math.max(0, Math.min(2, w.status | 0)) : 0;
-    if (w && st > (whyState[k] || 0)) { whyState[k] = st; if (w.summary) whySummary[k] = w.summary; ev('why', { w: k, st: st, e: w.summary || '' }); }
+    if (w && st > (whyState[k] || 0)) { whyState[k] = st; if (w.summary) whySummary[k] = w.summary; ev('why', { w: k, st: st, e: w.summary || '' }); guideSoon(); }
     else if (w && st && st === whyState[k] && w.summary) whySummary[k] = w.summary;
   });
   (out.flow || []).forEach(function (f) { if (f.index >= 0 && f.index < flowItems().length && !flowState[f.index]) { flowState[f.index] = { ev: f.evidence || '', at: stamp() }; ev('flow', { i: f.index, e: f.evidence || '' }); } });
@@ -3730,7 +3948,7 @@ function buildRecord() {
     if (t && f.id) db.fileStore[f.id] = { name: f.name, kind: f.kind, text: t, chars: f.chars, trimmed: f.trimmed };
     return { id: f.id, name: f.name, kind: f.kind, chars: f.chars }; });
   var rec = { id: curCallId || uid(), at: startedAt || Date.now(), company: canonCompany(pr && pr.company), practice: curPractice, duration: stamp(), lines: plainLines(), cards: shownThisCall.slice(), prep: pr,
-    summary: ai.summary, notes: ai.notes.slice(), quals: qualState, whys: whyState, qualEv: qualEvidence, whySum: whySummary, flow: flowState, questions: bminv.slice(), playback: lastPlayback,
+    summary: ai.summary, notes: ai.notes.slice(), quals: qualState, whys: whyState, qualEv: qualEvidence, whySum: whySummary, flow: flowState, questions: bminv.slice(), playback: lastPlayback, guide: guide,
     evts: evts.slice(), rerunOf: curRerun ? curRerun.id : undefined, pz: curPractice ? pzRecord() : undefined };
   if (!rec.company && curRerun) rec.company = curRerun.company || '';
   return rec;
