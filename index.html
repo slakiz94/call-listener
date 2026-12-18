@@ -818,6 +818,54 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
 .fx-layers hr{border:0;border-top:1px solid var(--line2);margin:4px 8px}
 @media(max-width:900px){.fx-q{font-size:calc(28px*var(--fs))}.fo-title{font-size:calc(36px*var(--fs)*var(--ofs))}}
 @media(max-width:620px){.fx-coach{padding:14px 18px}.fl{max-width:230px}.fl .fl-t{font-size:16px}}
+/* AI role-play practice */
+.pz-bar{display:none;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-radius:18px;background:var(--s1);border:1px solid var(--line2)}
+#live.pz-on .pz-bar{display:flex}
+#live.pz-on #toggle,#live.pz-on #practiceBtn,#live.pz-on #pzBtn,#live.pz-on #practice{display:none!important}
+.pz-av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:17px;background:#ff9a3d;color:#1a0d00;position:relative}
+.pz-av::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #ff9a3d;opacity:0}
+.pz-bar.speaking .pz-av::after{animation:ripple 1.2s ease-out infinite}
+.pz-bar.thinking .pz-av{background:var(--violet);animation:breathe 1s ease-in-out infinite}
+.pz-who{flex:1 1 150px;min-width:0}
+.pz-who b{display:block;font-family:var(--disp);font-size:18px;letter-spacing:-.02em}
+.pz-who span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pz-st{font-size:13.5px;font-weight:650;color:var(--volt);display:flex;align-items:center;gap:8px;min-width:150px}
+.pz-st i{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.pz-bar.listening .pz-st i{animation:breathe 1.4s ease-in-out infinite}
+.pz-bar.thinking .pz-st{color:var(--violet)}
+.pz-bar.speaking .pz-st{color:#ff9a3d}
+.pz-bar.holding .pz-st{color:var(--text)}
+.pz-hold{min-width:190px}
+.pz-hold.on{background:var(--text);color:#0a0a0d;border-color:var(--text)}
+.pz-pat{display:flex;gap:4px;background:var(--s0);border:1px solid var(--line2);border-radius:12px;padding:3px}
+.pz-pat button{border:none;background:none;color:var(--muted);font-weight:650;font-size:13px;padding:7px 11px;border-radius:9px}
+.pz-pat button.on{background:var(--s2,#1c1c22);color:var(--text)}
+.pz-opts{display:flex;flex-direction:column;gap:14px}
+.pz-opts .f>span{font-size:14px;color:var(--muted)}
+.pz-note{font-size:13.5px;color:var(--muted);line-height:1.5;margin:0}
+.pz-prog{display:flex;align-items:center;gap:12px;font-weight:650;color:var(--violet)}
+.pz-prog i{width:14px;height:14px;border-radius:50%;background:var(--violet);animation:breathe 1s ease-in-out infinite}
+.sc-top{display:flex;gap:20px;align-items:center}
+.sc-ring{--p:0;width:104px;height:104px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--volt) calc(var(--p)*1%),var(--s0) 0)}
+.sc-ring b{width:84px;height:84px;border-radius:50%;background:var(--s1);display:grid;place-items:center;font-family:var(--disp);font-size:30px;letter-spacing:-.03em}
+.sc-head{font-family:var(--disp);font-size:19px;line-height:1.35;letter-spacing:-.015em}
+.sc-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.sc-stats span{font-size:13px;color:var(--muted);background:var(--s0);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.sc-stats span b{color:var(--text)}
+.sc-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.sc-list li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45}
+.sc-list li .m{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--s0);color:var(--muted);border:1px solid var(--line2)}
+.sc-list li .m.y{background:var(--volt);color:var(--volt-ink);border-color:var(--volt)}
+.sc-list li .m.p{background:#ff9a3d;color:#1a0d00;border-color:#ff9a3d}
+.sc-list li small{display:block;color:var(--muted);font-size:13px}
+.sc-bm{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--s0)}
+.sc-bm i{display:block;height:100%}
+.sc-bml{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:6px}
+.sc-bml b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.sc-q{border-left:3px solid var(--volt);padding:4px 0 4px 12px;font-size:14.5px;line-height:1.5}
+.sc-q.miss{border-color:#ff9a3d}
+.sc-q i{display:block;color:var(--text2);margin-bottom:3px}
+#finals p.pz-cut{opacity:.55;text-decoration:line-through}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
@@ -827,7 +875,7 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.26</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
+    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.27</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button><button class="btn voice" id="vStart"><span class="mini-orb"></span>Talk it through</button></div>
   </div>
   <div class="panel starter" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -863,7 +911,7 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
   <div class="open-call" id="prepOpen"></div>
   <div class="hs-tip" id="hsTip"></div>
   <div class="consent">Reminder: tell everyone on the call that you're using a note-taking assistant.</div>
-  <div class="prep-foot"><span class="hint">Saved on this device. You can change it any time before the call.</span><button class="btn go" id="prepStart" style="min-width:230px">Save and go to Live →</button></div>
+  <div class="prep-foot"><span class="hint">Saved on this device. You can change it any time before the call.</span><span class="row"><button class="btn ghost" id="prepPractice" title="Role-play this call with an AI buyer">Practise this call</button><button class="btn go" id="prepStart" style="min-width:230px">Save and go to Live →</button></span></div>
 </section>
 
 <!-- ================= LIVE ================= -->
@@ -875,8 +923,16 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
     <div class="vseg" id="viewSeg" role="group" aria-label="Screen layout"><button data-m="classic">Classic</button><button data-m="focus">Focus</button></div>
     <button class="btn ghost sm" id="layersBtn" aria-label="Choose what Focus shows"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/></svg>Show</button>
     <button class="btn ghost sm" id="txToggle">Hide transcript</button>
-    <button class="btn go" id="toggle" style="min-width:170px">Start listening</button>
+    <button class="btn ghost" id="pzBtn" title="Role-play this call with an AI buyer who talks back">Practice</button><button class="btn go" id="toggle" style="min-width:170px">Start listening</button>
     <button class="btn stop" id="endBtn" style="display:none;min-width:130px">End call</button>
+  </div>
+  <div class="pz-bar listening" id="pzBar">
+    <div class="pz-av" id="pzAv">?</div>
+    <div class="pz-who"><b id="pzName">AI buyer</b><span id="pzRole"></span></div>
+    <div class="pz-st" id="pzSt"><i></i><span id="pzStT">Getting ready…</span></div>
+    <button class="btn ghost pz-hold" id="pzHold">Hold on, I'm thinking</button>
+    <div class="pz-pat" id="pzPat" role="group" aria-label="How patient the buyer is"><button data-p="quick">Quick</button><button data-p="natural">Natural</button><button data-p="patient">Patient</button></div>
+    <button class="btn ghost sm" id="pzCut" title="Tap when the buyer starts talking before you have finished">They cut me off</button>
   </div>
   <div id="people"></div>
   <div id="flow"><span class="pl">Call flow</span><div class="fl-steps" id="flSteps"></div><div class="strips"><div class="qual" id="qual"></div><div class="why" id="why"></div></div><button class="fl-chip" id="bmBtn"></button><button class="btn pri sm" id="pbBtn">Playback</button><button class="trk-btn" id="trkBtn" aria-label="Show more of the call tracker"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
@@ -2004,6 +2060,7 @@ function openCall(c) {
   var whys = [['change', 'Why change'], ['now', 'Why now'], ['us', 'Why us']].map(function (w) { var st = (c.whys || {})[w[0]]; if (!st && !ws[w[0]]) return ''; return '<b>' + w[1] + '</b><span>' + esc(ws[w[0]] || (st === 2 ? 'Clearly heard' : 'Hinted at')) + '</span>'; }).filter(Boolean).join('');
   var pr = c.prep || {}, pb = c.playback;
   openSheet(sheetHead(fmtDate(c.at) + ' · ' + (c.duration || '0:00') + (c.practice ? ' · Practice' : ''), normCo(c.company) || 'No company yet') +
+    (c.pz ? '<div class="row"><button class="btn go" id="ccScore">' + (c.score ? 'Scorecard: ' + c.score.score + '/100' : 'Score this practice') + '</button><span class="co-status">Role-play with ' + esc((c.pz.brief || {}).name || 'the AI buyer') + '.</span></div>' : '') +
     ((c.lines || []).length ? '<div class="row"><button class="btn pri" id="ccReplay">▶ Replay this call</button><span class="co-status">' + (c.evts ? 'Drag through the call and see what popped up, and when.' : 'Saved before replay was added: the transcript plays, but pop-up times weren\'t kept.') + '</span></div>' : '') +
     '<label class="f">Company<input type="text" id="ccCo" value="' + esc(c.company || '') + '" placeholder="Type the company: past ones appear" autocomplete="off" autocorrect="off" spellcheck="false"></label>' +
     '<div class="co-status" id="ccSt">' + (c.companyAuto ? 'Picked up from the call. Change it if it\'s wrong.' : (c.company ? '' : 'Add the company so this call is grouped with the others.')) + '</div>' +
@@ -2018,6 +2075,7 @@ function openCall(c) {
   var inp = $('ccCo');
   function upd() { commitTag(c, inp); $('pSheet').querySelector('.head h1').textContent = c.company || 'No company yet'; $('ccSt').textContent = ''; if ($('history').classList.contains('active')) renderHistory(); }
   attachSuggest(inp, upd); inp.addEventListener('change', upd); inp.addEventListener('blur', upd);
+  if ($('ccScore')) $('ccScore').onclick = function () { lastEnded = c; pzScoreSheet(c); };
   if ($('ccReplay')) $('ccReplay').onclick = function () { commitTag(c, inp); openReplay(c); };
   $('ccCopy').onclick = function () { var txt = (c.lines || []).map(function (l) { return l.t + ' ' + (l.who ? l.who + ': ' : '') + l.x; }).join('\n');
     if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast('Copied'); }); };
@@ -2874,6 +2932,542 @@ $('practiceGo').onclick = function () {
   })();
 };
 
+/* ================= AI ROLE-PLAY PRACTICE =================
+   You talk, an AI buyer talks back out loud. Deepgram Flux listens and judges when you've finished (from your words,
+   not just silence), Claude plays the buyer from a hidden brief built from your prep, and a Deepgram Aura voice speaks.
+   Runs on the Live screen, so the cards and copilot work as on a real call (or stay off for a cold run). */
+var PZ_PAT = {   // Flux: how sure it must be you've finished, and the longest silence before she speaks anyway; then a little app-side wait
+  quick: { eot: 0.7, to: 3000, wait: 0, think: 1200 },
+  natural: { eot: 0.8, to: 5000, wait: 250, think: 2500 },
+  patient: { eot: 0.9, to: 8000, wait: 900, think: 4000 }
+};
+var PZ_VOICES = [['auto', 'Match the buyer'], ['aura-2-pandora-en', 'British woman'], ['aura-2-draco-en', 'British man'], ['aura-2-electra-en', 'American woman'], ['aura-2-neptune-en', 'American man']];
+var PZ_DIFF = { friendly: 'Friendly', realistic: 'Realistic', tough: 'Tough' };
+var PZ_BACKCH = /^(?:yeah|yes|yep|yup|right|ok|okay|sure|mm+|mhm|mm-?hmm|uh-?huh|ah|oh|i see|great|cool|got it|lovely|nice|fine|exactly|absolutely|no|nope|true|fair)(?:[ ,.!]+(?:yeah|yes|right|ok|okay|sure|mm+|great|cool|got it))*[ .,!?]*$/i;
+var PZ_THINK_END = /(?:\b(?:um+|uh+|erm+|er|hmm+|so|and|but|because|cos|or|like|the|a|an|to|of|with|for|if|that|which|when|is|are|was|we|i|our|your|my|let me think|let me see|i mean|you know|kind of|sort of))[\s.,…-]*$/i;
+var pz = { on: false, set: null, brief: null, sys: '', hist: [], state: 'idle', buf: '', respondT: null, holding: false, ws: null, tts: null, ttsOpen: false, ttsQ: [], ttsMode: 'deepgram',
+  ctx: null, stream: null, src: null, proc: null, sq: [], srcs: [], nextT: 0, turn: null, line: null, ctrl: null, check: null, lastSpeakEnd: 0, cutoffs: 0, interrupts: 0, bonus: 0, voice: '', errs: 0 };
+function pzSettings() { var s = db.settings.pz || {}; return { diff: PZ_DIFF[s.diff] ? s.diff : 'realistic', pat: PZ_PAT[s.pat] ? s.pat : 'natural', voice: s.voice || 'auto', coach: s.coach !== false, interrupt: s.interrupt !== false, who: s.who || '' }; }
+function pzWords(t) { return (String(t || '').toLowerCase().replace(/[‘’]/g, "'").match(/[a-z0-9']+/g) || []); }
+function pzEcho(t, ref) {   // share of the words heard that she has just said herself
+  var w = pzWords(t); if (!w.length) return 0; var r = {}; pzWords(ref).forEach(function (x) { r[x] = 1; });
+  return w.filter(function (x) { return r[x]; }).length / w.length;
+}
+function pzStripEcho(t, ref) {   // drop a run of her own words picked up at the start of what you said
+  var w = String(t || '').trim().split(/\s+/), rw = pzWords(ref).join(' '); if (!rw || w.length < 3) return String(t || '').trim();
+  var cut = 0;
+  for (var n = w.length; n >= 3; n--) { var head = pzWords(w.slice(0, n).join(' ')).join(' '); if (head && rw.indexOf(head) >= 0) { cut = n; break; } }
+  return w.slice(cut).join(' ').trim();
+}
+function pzDefaultWho() {
+  var c = db.current || {}, first = String(c.attendees || '').split('\n')[0].trim();
+  return [first, c.company ? 'at ' + c.company : ''].filter(Boolean).join(' ');
+}
+
+/* ---- setup sheet ---- */
+function pzSetup() {
+  if (liveOpen || running) { log('End the current call before starting a practice.'); toast('End the current call first'); return; }
+  if (!aiKey()) { toast('Add your Anthropic key in Settings first'); show('settings'); return; }
+  if (!lsGet(DG_KEY)) { askDeepgramKey(); return; }
+  var s = pzSettings(), c = db.current || {}, who = pzDefaultWho();
+  function chips(name, opts, cur) { return '<div class="chips" data-pz="' + name + '">' + opts.map(function (o) { return '<button class="chip' + (o[0] === cur ? ' on' : '') + '" data-v="' + o[0] + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>'; }
+  var ctx = [c.company ? 'company' : '', c.notes ? 'notes' : '', (c.files || []).length ? (c.files.length + ' attached file' + (c.files.length > 1 ? 's' : '')) : '', acctLabel(c) || ''].filter(Boolean);
+  openSheet(sheetHead('Role-play', 'Practise this call') +
+    '<div class="pz-opts" id="pzOpts">' +
+    '<p class="pz-note">An AI buyer picks up and talks back out loud. They know your prep and have things to hide: pains, who signs, objections. Ask good questions to earn them. ' +
+      (ctx.length ? 'Built from your prep: ' + esc(ctx.join(', ')) + '.' : 'Your prep is empty, so I\'ll invent a realistic buyer. Add notes in Prep for a closer match.') + '</p>' +
+    '<label class="f"><span>Who should they be?</span><input type="text" id="pzWho" value="' + esc(s.who && !who ? s.who : who) + '" placeholder="e.g. Head of KYC at Monzo. Leave blank and I\'ll pick from your prep." autocomplete="off"></label>' +
+    '<div class="f"><span>Difficulty</span>' + chips('diff', [['friendly', 'Friendly'], ['realistic', 'Realistic'], ['tough', 'Tough']], s.diff) + '</div>' +
+    '<div class="f"><span>How patient when you pause</span>' + chips('pat', [['quick', 'Quick'], ['natural', 'Natural'], ['patient', 'Patient']], s.pat) + '</div>' +
+    '<div class="f"><span>Voice</span>' + chips('voice', PZ_VOICES, s.voice) + '</div>' +
+    '<div class="f"><span>Coaching during the call</span>' + chips('coach', [['on', 'Cards and copilot on'], ['off', 'Off: a cold run']], s.coach ? 'on' : 'off') + '</div>' +
+    '<div class="f"><span>If you talk over them</span>' + chips('interrupt', [['on', 'They stop and listen'], ['off', 'They finish first']], s.interrupt ? 'on' : 'off') + '</div>' +
+    '<p class="pz-note">Works on the iPad speaker. If they keep stopping mid-sentence as if you interrupted, turn the volume down a little or use headphones.</p>' +
+    '<div id="pzMsg"></div>' +
+    '<div class="row" style="justify-content:flex-end"><button class="btn ghost" data-a="close">Cancel</button><button class="btn go" id="pzGo" style="min-width:190px">Start practice</button></div>' +
+    '</div>');
+  $('pzOpts').onclick = function (e) {
+    var b = e.target.closest('[data-v]'); if (!b) return; var g = b.parentNode;
+    Array.prototype.forEach.call(g.children, function (x) { x.classList.toggle('on', x === b); });
+  };
+  $('pzGo').onclick = pzBegin;
+}
+function pzReadSetup() {
+  var o = {}; Array.prototype.forEach.call(document.querySelectorAll('#pzOpts [data-pz]'), function (g) { var on = g.querySelector('.on'); o[g.getAttribute('data-pz')] = on ? on.getAttribute('data-v') : ''; });
+  return { diff: o.diff || 'realistic', pat: o.pat || 'natural', voice: o.voice || 'auto', coach: o.coach !== 'off', interrupt: o.interrupt !== 'off', who: ($('pzWho').value || '').trim() };
+}
+
+/* ---- start: mic + audio first (needs the tap), then the brief, then the voices ---- */
+function pzBegin() {
+  var set = pzReadSetup(); db.settings.pz = set; save(); pz.set = set;
+  $('pzGo').disabled = true; $('pzMsg').innerHTML = '<div class="pz-prog"><i></i>Building your buyer from the prep (about 10 seconds)…</div>';
+  var AC = window.AudioContext || window.webkitAudioContext; pz.ctx = new AC(); if (pz.ctx.resume) pz.ctx.resume();
+  try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; window.speechSynthesis && speechSynthesis.speak(u); } catch (e) {}   // unlocks the backup voice on iPad
+  var micP = navigator.mediaDevices && navigator.mediaDevices.getUserMedia ? navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }) : Promise.reject(new Error('This page needs https:// for the mic'));
+  Promise.all([micP, pzMakeBrief(set)]).then(function (r) {
+    pz.stream = r[0]; pz.brief = r[1];
+    $('pBg').classList.remove('open'); pzStart();
+  }).catch(function (err) {
+    if (pz.stream) { pz.stream.getTracks().forEach(function (t) { t.stop(); }); pz.stream = null; }
+    if (pz.ctx) { try { pz.ctx.close(); } catch (e) {} pz.ctx = null; }
+    var m = err && err.name === 'NotAllowedError' ? 'The microphone was blocked. Allow it for this site and try again.' : 'Couldn\'t set up the buyer: ' + ((err && err.j && err.j.error && err.j.error.message) || (err && err.message) || 'network problem');
+    if ($('pzMsg')) { $('pzMsg').innerHTML = '<p class="pz-note" style="color:#ff9a3d">' + esc(m) + '</p>'; $('pzGo').disabled = false; }
+  });
+}
+function pzStart() {
+  var b = pz.brief, set = pz.set;
+  resetCall(); liveOpen = true; curCallId = uid(); curPractice = true; startedAt = Date.now(); pausedAt = 0;
+  pz.on = true; pz.hist = []; pz.buf = ''; pz.holding = false; pz.cutoffs = 0; pz.interrupts = 0; pz.bonus = 0; pz.errs = 0; pz.sq = []; pz.srcs = []; pz.nextT = 0; pz.turn = null; pz.line = null;
+  pz.voice = set.voice !== 'auto' ? set.voice : (/^m/i.test(b.gender) ? (/americ/i.test(b.accent) ? 'aura-2-neptune-en' : 'aura-2-draco-en') : (/americ/i.test(b.accent) ? 'aura-2-electra-en' : 'aura-2-pandora-en'));
+  pz.sys = pzSystem(b);
+  $('live').classList.add('pz-on'); show('live');
+  $('pzName').textContent = b.name || 'AI buyer'; $('pzRole').textContent = [b.title, b.company].filter(Boolean).join(' · ') + ' · ' + PZ_DIFF[set.diff] + ' · practice';
+  $('pzAv').textContent = String(b.name || '?').split(/\s+/).map(function (x) { return x[0] || ''; }).join('').slice(0, 2).toUpperCase();
+  pzRenderPat(); pzHoldBtn();
+  db.current = db.current || {}; if (!db.current.attendees && b.name) db.current.attendees = b.name + ', ' + (b.title || ''); if (!db.current.company && b.company) db.current.company = b.company;
+  renderLiveHeader(); renderPeople && renderPeople();
+  tick = tick || setInterval(function () { if (startedAt) $('timer').textContent = stamp(); }, 1000); setBtn(false);
+  if (set.coach) aiStartTimer(); else aiStatus('Coaching is off for this practice');
+  lockScreenOn(); pzMic(); pzFlux(); pzTtsOpen();
+  pz.check = setInterval(pzTickCheck, 100);
+  log('Practice with ' + (b.name || 'the buyer') + '. They\'ll pick up first. Tap End call when you\'re done to get your scorecard.');
+  ev('pz', { name: b.name });
+  setTimeout(function () { if (pz.on) pzSpeakWhole(b.opening_line || 'Hello?', '(The call connects. The buyer picks up.)'); }, 400);
+}
+function pzStop() {   // ends the practice audio; the call itself is saved by endCall
+  pz.on = false; clearTimeout(pz.respondT); pz.respondT = null; clearInterval(pz.check); pz.check = null;
+  pzSilence(); if (pz.ctrl) { try { pz.ctrl.abort(); } catch (e) {} pz.ctrl = null; }
+  if (pz.proc) { try { pz.proc.disconnect(); } catch (e) {} pz.proc.onaudioprocess = null; pz.proc = null; }
+  if (pz.src) { try { pz.src.disconnect(); } catch (e) {} pz.src = null; }
+  if (pz.stream) { pz.stream.getTracks().forEach(function (t) { t.stop(); }); pz.stream = null; }
+  var w = pz.ws; pz.ws = null; if (w) { try { w.send(JSON.stringify({ type: 'CloseStream' })); } catch (e) {} setTimeout(function () { try { w.close(); } catch (e) {} }, 500); }
+  var t = pz.tts; pz.tts = null; pz.ttsOpen = false; if (t) { try { t.send(JSON.stringify({ type: 'Close' })); t.close(); } catch (e) {} }
+  if (pz.ctx) { var c = pz.ctx; pz.ctx = null; setTimeout(function () { try { c.close(); } catch (e) {} }, 300); }
+  $('live').classList.remove('pz-on'); levelBar.style.width = '0%'; releaseScreen(); interim.textContent = '';
+}
+
+/* ---- the buyer's hidden brief (Claude, once per practice) ---- */
+var PZ_BRIEF = { type: 'object', additionalProperties: false,
+  required: ['name', 'gender', 'accent', 'title', 'company', 'personality', 'situation', 'current_setup', 'history', 'pains', 'meddicc', 'objections', 'why_change', 'why_now', 'opening_line', 'how_to_win'],
+  properties: { name: { type: 'string' }, gender: { type: 'string', enum: ['female', 'male'] }, accent: { type: 'string', enum: ['British', 'American'] }, title: { type: 'string' }, company: { type: 'string' },
+    personality: { type: 'string' }, situation: { type: 'string' }, current_setup: { type: 'string' }, history: { type: 'string' },
+    pains: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['pain', 'detail', 'reveal_when'], properties: { pain: { type: 'string' }, detail: { type: 'string' }, reveal_when: { type: 'string' } } } },
+    meddicc: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['item', 'fact'], properties: { item: { type: 'string' }, fact: { type: 'string' } } } },
+    objections: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['objection', 'when'], properties: { objection: { type: 'string' }, when: { type: 'string' } } } },
+    why_change: { type: 'string' }, why_now: { type: 'string' }, opening_line: { type: 'string' }, how_to_win: { type: 'string' } } };
+function pzClaude(body) {
+  return fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': aiKey(), 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify(body) }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw { status: r.status, j: j }; return j; }); })
+    .then(function (res) { if (res.stop_reason === 'refusal') throw new Error('Claude declined this one'); var t = (res.content || []).filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join(''); return JSON.parse(t); });
+}
+function pzMakeBrief(set) {
+  var p = db.profile || {}, c = db.current || {};
+  var comps = db.cards.filter(function (x) { return x.cat === 'competitor'; }).map(function (x) { return x.title; }).slice(0, 30).join(', ');
+  var personas = db.cards.filter(isBrief).map(cardForPrompt).join('\n');
+  var msg = [
+    'Create a realistic BUYER for a sales role-play. The seller (' + (db.settings.myName || 'the seller') + (db.settings.myRole ? ', ' + db.settings.myRole : '') + ' at ' + (sellerCo() || 'the seller\'s company') + ') will practise a ' + (c.type || 'Discovery') + ' call with them by voice.',
+    'Who to play: ' + (set.who || 'pick the most likely buyer from the prep below; if the prep is empty, invent a plausible buyer in one of the seller\'s segments'),
+    'Difficulty: ' + PZ_DIFF[set.diff] + (set.diff === 'friendly' ? ' (open and warm, shares fairly easily, 1 mild objection)' : set.diff === 'tough' ? ' (busy, sceptical, guards information, happy with the status quo, 3 firm objections, will push back on vague or pitchy talk)' : ' (polite but busy, answers what is asked and no more, 2 objections)') + '.',
+    '',
+    'Rules for the brief:',
+    '- Use every real fact in the prep, attached files and past calls: names, systems, providers, numbers, what was already discussed and agreed. The buyer remembers earlier calls and contact.',
+    '- Fill gaps with plausible, specific, internally consistent details for this kind of organisation (volumes, team sizes, systems, deadlines, regulators). Never contradict the prep.',
+    '- The buyer knows their own business, not the seller\'s product details. Their current setup may be a competitor (' + (comps || 'any') + ') or an in-house process.',
+    '- pains: 3 to 5 real problems, each with the specific detail (numbers, an example) and what kind of question earns it (reveal_when), e.g. "only when asked about the impact on onboarding times".',
+    '- meddicc: the hidden facts for Metrics, Economic buyer, Decision criteria, Decision process, Paper process, Identify pain, Champion, Competition. Short and specific.',
+    '- objections: what they will push back with and when (e.g. "if the seller pitches before understanding the problem").',
+    '- opening_line: how they answer the call, natural and short, e.g. "Hi, Priya speaking." or, if a meeting was booked, a short greeting.',
+    '- how_to_win: one or two sentences on what would make this buyer agree to a next step.',
+    '- accent: British for UK and European organisations unless the prep says otherwise. Use British spelling.',
+    '',
+    '<seller_company>', 'Company: ' + (p.company || ''), 'Offer: ' + (p.offer || ''), 'Segments: ' + (p.segments || []).join(', '), '</seller_company>',
+    '<company_knowledge>', db.knowledge || '(none)', '</company_knowledge>',
+    personas ? '<buyer_personas>\n' + personas + '\n</buyer_personas>' : '',
+    prepPrompt()
+  ].filter(Boolean).join('\n');
+  return pzClaude({ model: 'claude-sonnet-5-5', max_tokens: 6000, output_config: { effort: 'low', format: { type: 'json_schema', schema: PZ_BRIEF } }, messages: [{ role: 'user', content: msg }] });
+}
+function pzSystem(b) {
+  var set = pz.set, me = db.settings.myName || 'the seller', co = sellerCo() || 'a supplier';
+  return ['You are ' + b.name + ', ' + b.title + ' at ' + b.company + '. You are on a ' + ((db.current && db.current.type) || 'discovery') + ' call with ' + me + ' from ' + co + '. This is a voice role-play that a salesperson uses to practise, so play a real human buyer, fully in character, the whole time.',
+    '',
+    'HOW YOU TALK',
+    '- Like a real person on a call: usually one to three short sentences, sometimes just a few words. Contractions, the odd "um", "to be honest", "yeah, so". ' + (/brit/i.test(b.accent) ? 'British English.' : 'American English.'),
+    '- Spoken words only: no lists, no headings, no stage directions, no asterisks, no emojis. Say numbers the way people say them.',
+    '- Never volunteer your hidden pains or facts. Answer what was asked and no more. Background questions (facts, how things work) get short factual answers. A good Motivation, Impact, Need or Value question that earns it gets a fuller, more open answer and can reveal a pain.',
+    '- React like a human: if they pitch before understanding your problem, talk for too long, or ask something generic, get a bit shorter and less patient. If they play back your situation well, warm up.',
+    '- Raise your objections naturally when the moment fits. If they handle one well, let it go; if not, hold your ground.',
+    '- If you are asked something you would not know, say so like a person would ("I\'d have to check with finance").',
+    '- What the seller says comes from live speech recognition and can have small errors: read it charitably. If their last words look cut off or unfinished, just say something short like "Sorry, go on." and let them finish.',
+    '- If your previous reply ends with "—", they talked over you there: do not repeat it all, respond to what they said.',
+    '- If they wrap up, agree a next step only if they earned it, then say goodbye.',
+    '- Never coach the seller, never mention this brief, never break character, never say you are an AI.',
+    '',
+    'DIFFICULTY: ' + PZ_DIFF[set.diff] + '. ' + (set.diff === 'friendly' ? 'Open and warm. Share fairly easily when asked.' : set.diff === 'tough' ? 'Busy, sceptical and guarded. Make them work for every fact. Push back on vague claims and early pitching. You are fairly happy with what you have.' : 'Polite, busy, realistic. Share when the question is good.'),
+    '',
+    '<your_brief>', JSON.stringify(b, null, 1), '</your_brief>'].join('\n');
+}
+
+/* ---- mic -> Flux ---- */
+function pzMic() {
+  var ctx = pz.ctx; if (!ctx || !pz.stream) return;
+  pz.src = ctx.createMediaStreamSource(pz.stream);
+  pz.proc = ctx.createScriptProcessor(4096, 1, 1);
+  pz.proc.onaudioprocess = function (e) {
+    var input = e.inputBuffer.getChannelData(0), peak = 0;
+    for (var i = 0; i < input.length; i += 16) { var a = Math.abs(input[i]); if (a > peak) peak = a; }
+    levelBar.style.width = Math.min(100, Math.round(peak * 140)) + '%';
+    if (pz.ws && pz.ws.readyState === 1) pz.ws.send(toPCM16(input, ctx.sampleRate));
+  };
+  pz.src.connect(pz.proc); pz.proc.connect(ctx.destination);
+}
+function pzFlux() {
+  var key = lsGet(DG_KEY), pt = PZ_PAT[pz.set.pat];
+  var old = pz.ws; pz.ws = null; if (old) { try { old.send(JSON.stringify({ type: 'CloseStream' })); old.close(); } catch (e) {} }
+  var params = ['model=flux-general-en', 'encoding=linear16', 'sample_rate=' + TARGET_RATE, 'eot_threshold=' + pt.eot, 'eot_timeout_ms=' + pt.to].join('&');
+  var sock; try { sock = new WebSocket('wss://api.deepgram.com/v2/listen?' + params, ['token', key]); } catch (e) { log('Couldn\'t start listening: ' + e); return; }
+  pz.ws = sock; sock.binaryType = 'arraybuffer';
+  sock.onopen = function () { if (pz.ws === sock) pz.errs = 0; };
+  sock.onmessage = function (m) { if (pz.ws !== sock) return; var d; try { d = JSON.parse(m.data); } catch (e) { return; } if (d.type === 'TurnInfo') pzHeard(d); else if (d.type === 'Error') log('Listening error: ' + (d.description || d.message || '')); };
+  sock.onclose = function (e) {
+    if (pz.ws !== sock || !pz.on) return;
+    pz.errs++;
+    if (pz.errs > 6) { log('Lost the listening connection (code ' + e.code + '). Tap End call to save the practice.'); pzState('idle', 'Connection lost'); return; }
+    log(e.code === 1008 || e.code === 4001 ? 'Deepgram refused the connection (code ' + e.code + '): check the key in Settings.' : 'Listening connection dropped, reconnecting…');
+    setTimeout(function () { if (pz.on && pz.ws === sock) pzFlux(); }, Math.min(4000, 500 * pz.errs));
+  };
+}
+
+/* ---- what you said: Flux turn events ---- */
+function pzHeard(d) {
+  if (!pz.on) return;
+  var evn = d.event, tx = String(d.transcript || '').trim();
+  var busy = pz.state === 'speaking' || pz.state === 'thinking';
+  var ref = (pz.turn && pz.turn.reply) || pz.lastReply || '';
+  if (busy) {
+    if (!tx) return;
+    var clean = pzStripEcho(tx, ref);
+    if (!clean || pzEcho(clean, ref) >= 0.6) return;            // her own voice coming back through the mic
+    if (!pz.set.interrupt) { if (evn === 'EndOfTurn') { pz.buf = (pz.buf ? pz.buf + ' ' : '') + clean; pzLine(clean, 'seller'); } return; }
+    if (pzWords(clean).length < 3 || PZ_BACKCH.test(clean)) return;   // "yeah", "right", "mm-hmm": she carries on
+    pzBargeIn();
+    if (evn !== 'EndOfTurn') { interim.textContent = clean; return; }
+    tx = clean;
+  }
+  if (evn === 'StartOfTurn' || evn === 'Update' || evn === 'TurnResumed') {
+    if (!tx) return;
+    var c2 = Date.now() - pz.lastSpeakEnd < 2500 ? pzStripEcho(tx, ref) : tx;
+    if (!c2 || (Date.now() - pz.lastSpeakEnd < 2500 && pzEcho(c2, ref) >= 0.6)) return;
+    if (pz.respondT) { clearTimeout(pz.respondT); pz.respondT = null; pzState('listening'); }   // you carried on: she keeps waiting
+    interim.textContent = c2; return;
+  }
+  if (evn === 'EndOfTurn') {
+    var t = Date.now() - pz.lastSpeakEnd < 2500 ? pzStripEcho(tx, ref) : tx;
+    interim.textContent = '';
+    if (!t || (Date.now() - pz.lastSpeakEnd < 2500 && pzEcho(t, ref) >= 0.6)) return;
+    pzLine(t, 'seller');
+    pz.buf = (pz.buf ? pz.buf + ' ' : '') + t;
+    pzSchedule(t);
+  }
+}
+function pzSchedule(last) {
+  clearTimeout(pz.respondT); pz.respondT = null;
+  if (pz.holding) { pzState('holding'); return; }
+  var pt = PZ_PAT[pz.set.pat], wait = pt.wait + pz.bonus + (PZ_THINK_END.test(String(last || pz.buf)) ? pt.think : 0);
+  pzState('listening', wait > 900 ? 'Waiting in case you\'re still going…' : null);
+  pz.respondT = setTimeout(function () { pz.respondT = null; pzRespond(); }, wait);
+}
+function pzRespond() {
+  var text = pz.buf.trim(); pz.buf = ''; if (!text || !pz.on) return;
+  var last = pz.hist[pz.hist.length - 1];
+  if (last && last.role === 'user') last.content += ' ' + text; else pz.hist.push({ role: 'user', content: text });
+  if (pz.set.coach) setTimeout(function () { aiPause(); }, 50);
+  pzAsk();
+}
+
+/* ---- her reply: Claude streams, each sentence goes to the voice as soon as it's written ---- */
+function pzAsk() {
+  var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null; pz.ctrl = ctrl;
+  var turn = { reply: '', said: [], done: false, aborted: false, pend: '' }; pz.turn = turn; pz.line = null;
+  pzState('thinking');
+  var model = coachModel(), body = { model: model, max_tokens: 400, stream: true, output_config: { effort: 'low' },
+    thinking: model === 'claude-sonnet-5-5' ? { type: 'between_tools' } : { type: 'disabled' },
+    system: [{ type: 'text', text: pz.sys, cache_control: { type: 'ephemeral' } }], messages: pz.hist.slice() };
+  function go(b, retried) {
+    return fetch('https://api.anthropic.com/v1/messages', { method: 'POST', signal: ctrl ? ctrl.signal : undefined,
+      headers: { 'content-type': 'application/json', 'x-api-key': aiKey(), 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify(b) }).then(function (r) {
+      if (!r.ok) return r.json().then(function (j) { if (r.status === 400 && !retried) { delete b.thinking; return go(b, true); } throw { status: r.status, j: j }; }, function () { throw { status: r.status }; });
+      return pzReadStream(r, turn);
+    });
+  }
+  go(body).then(function () {
+    if (turn.aborted) return;
+    if (turn.pend.trim()) pzSayPart(turn, turn.pend); turn.pend = '';
+    turn.done = true;
+    if (!turn.said.length) { pzState('listening'); return; }
+    pz.hist.push({ role: 'assistant', content: turn.reply.trim() || '…' });
+  }).catch(function (err) {
+    if (turn.aborted || (err && err.name === 'AbortError')) return;
+    turn.done = true; pz.turn = null;
+    var st = err && err.status;
+    log('The buyer couldn\'t answer' + (st ? ' (' + st + ')' : '') + ': ' + ((err && err.j && err.j.error && err.j.error.message) || (err && err.message) || 'network problem') + '. Say that again.');
+    var u = pz.hist[pz.hist.length - 1]; if (u && u.role === 'user') { pz.hist.pop(); pz.buf = u.content; }
+    pzState('listening');
+  });
+}
+function pzReadStream(r, turn) {
+  if (!r.body || !r.body.getReader) return r.text().then(function (all) { pzSse(all, turn); });
+  var rd = r.body.getReader(), dec = new TextDecoder(), buf = '';
+  return (function pump() {
+    return rd.read().then(function (x) {
+      if (turn.aborted) { try { rd.cancel(); } catch (e) {} return; }
+      if (x.done) { if (buf) pzSse(buf, turn); return; }
+      buf += dec.decode(x.value, { stream: true });
+      var cut = buf.lastIndexOf('\n\n'); if (cut >= 0) { pzSse(buf.slice(0, cut), turn); buf = buf.slice(cut + 2); }
+      return pump();
+    });
+  })();
+}
+function pzSse(chunk, turn) {
+  chunk.split('\n').forEach(function (ln) {
+    if (ln.indexOf('data:') !== 0) return; var d; try { d = JSON.parse(ln.slice(5)); } catch (e) { return; }
+    if (d.type === 'content_block_delta' && d.delta && d.delta.type === 'text_delta') pzDelta(turn, d.delta.text || '');
+    else if (d.type === 'error') throw { status: 500, j: d };
+  });
+}
+function pzDelta(turn, t) {
+  if (turn.aborted) return;
+  turn.reply += t; turn.pend += t;
+  var m; while ((m = /^([\s\S]*?[.!?…]+["')\]]?)\s+([\s\S]*)$/.exec(turn.pend))) { pzSayPart(turn, m[1]); turn.pend = m[2]; }
+}
+function pzClean(s) { return String(s || '').replace(/\*[^*]*\*/g, ' ').replace(/\[[^\]]*\]|\([^)]*(?:pause|laughs|sighs)[^)]*\)/gi, ' ').replace(/[#_`>]/g, '').replace(/\s+/g, ' ').trim(); }
+function pzSayPart(turn, s) {
+  s = pzClean(s); if (!s || turn.aborted) return;
+  turn.said.push(s);
+  if (pz.state !== 'speaking') pzState('speaking');
+  if (!pz.line) { pz.line = pzLine(s, 'buyer'); } else pzLineSet(pz.line, turn.said.join(' '));
+  pzSpeak(s);
+  if (pz.set.coach) matchCards(s, false, { final: true, line: lines.indexOf(pz.line) });
+}
+function pzSpeakWhole(text, userCue) {   // the opening line (no Claude call)
+  pz.hist = [{ role: 'user', content: userCue }, { role: 'assistant', content: text }];
+  var turn = { reply: text, said: [], done: false, aborted: false, pend: '' }; pz.turn = turn; pz.line = null;
+  (text.match(/[^.!?…]+[.!?…]*/g) || [text]).forEach(function (s) { pzSayPart(turn, s); });
+  turn.done = true;
+}
+
+/* ---- transcript lines ---- */
+function pzLine(text, side) {
+  var b = pz.brief || {};
+  addFinal(text, null);
+  var ln = lines[lines.length - 1]; ln.side = side; ln.locked = true;
+  ln.who = side === 'buyer' ? (String(b.name || 'Buyer').split(/\s+/)[0]) : (myName() || 'Seller');
+  relabelFrom(Math.max(0, lines.length - 2));
+  if (side === 'seller' && pz.set.coach) matchCards(text, false, { final: true, line: lines.length - 1 });
+  return ln;
+}
+function pzLineSet(ln, text) {
+  if (!ln) return; ln.x = text;
+  if (ln.el) { var n = ln.el.lastChild; if (n && n.nodeType === 3) n.nodeValue = text; else ln.el.appendChild(document.createTextNode(text)); }
+}
+
+/* ---- her voice: Deepgram Aura over a websocket (streams audio back), with the iPad's own voice as a backup ---- */
+function pzTtsOpen() {
+  if (pz.ttsMode === 'browser') return;
+  var sock; try { sock = new WebSocket('wss://api.deepgram.com/v1/speak?model=' + pz.voice + '&encoding=linear16&sample_rate=24000', ['token', lsGet(DG_KEY)]); }
+  catch (e) { pz.ttsMode = 'browser'; return; }
+  pz.tts = sock; pz.ttsOpen = false; sock.binaryType = 'arraybuffer';
+  var opened = false;
+  sock.onopen = function () { opened = true; if (pz.tts !== sock) return; pz.ttsOpen = true; var q = pz.ttsQ; pz.ttsQ = []; q.forEach(function (m) { sock.send(m); }); };
+  sock.onmessage = function (m) {
+    if (pz.tts !== sock) return;
+    if (typeof m.data !== 'string') { pzPlayPcm(m.data); return; }
+    var d; try { d = JSON.parse(m.data); } catch (e) { return; }
+    if (d.type === 'Flushed') { for (var i = 0; i < pz.sq.length; i++) if (pz.sq[i].endT == null) { pz.sq[i].endT = Math.max(pz.nextT, pz.ctx ? pz.ctx.currentTime : 0); break; } }
+  };
+  sock.onclose = function () {
+    if (pz.tts !== sock) return; pz.tts = null; pz.ttsOpen = false;
+    if (opened && pz.on) {   // dropped after working (e.g. idle): resend anything not yet spoken on a fresh connection
+      pz.sq.forEach(function (x) { if (x.endT == null && !x.done) pz.ttsQ.push(JSON.stringify({ type: 'Speak', text: x.text }), JSON.stringify({ type: 'Flush' })); });
+      if (pz.ttsQ.length) pzTtsOpen(); return;
+    }
+    if (!opened) {   // never connected: use the iPad's voice instead, and say whatever was waiting
+      pz.ttsMode = 'browser'; log('Using the iPad\'s built-in voice (the Deepgram voice didn\'t connect).');
+      var waiting = pz.sq.filter(function (x) { return x.endT == null; }); pz.ttsQ = []; waiting.forEach(function (x) { pz.sq.splice(pz.sq.indexOf(x), 1); pzSpeak(x.text); });
+    }
+  };
+}
+function pzSpeak(s) {
+  var item = { text: s, endT: null, done: false, at: Date.now() }; pz.sq.push(item);
+  if (pz.ttsMode === 'browser' || !window.WebSocket) {
+    if (!window.speechSynthesis) { item.done = true; return; }
+    var u = new SpeechSynthesisUtterance(s); u.lang = /americ/i.test((pz.brief || {}).accent) ? 'en-US' : 'en-GB'; u.rate = 1.03;
+    u.onstart = function () { item.started = true; }; u.onend = u.onerror = function () { item.done = true; };
+    speechSynthesis.speak(u); return;
+  }
+  var msgs = [JSON.stringify({ type: 'Speak', text: s }), JSON.stringify({ type: 'Flush' })];
+  if (pz.tts && pz.ttsOpen && pz.tts.readyState === 1) msgs.forEach(function (m) { pz.tts.send(m); });
+  else { pz.ttsQ = pz.ttsQ.concat(msgs); if (!pz.tts) pzTtsOpen(); }
+}
+function pzPlayPcm(ab) {
+  var ctx = pz.ctx; if (!ctx || !pz.on) return;
+  var i16 = new Int16Array(ab.byteLength % 2 ? ab.slice(0, ab.byteLength - 1) : ab); if (!i16.length) return;
+  var buf = ctx.createBuffer(1, i16.length, 24000), ch = buf.getChannelData(0);
+  for (var i = 0; i < i16.length; i++) ch[i] = i16[i] / 32768;
+  var src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+  var at = Math.max(ctx.currentTime + 0.03, pz.nextT); src.start(at); pz.nextT = at + buf.duration;
+  pz.srcs.push(src); src.onended = function () { var k = pz.srcs.indexOf(src); if (k >= 0) pz.srcs.splice(k, 1); };
+}
+function pzSilence() {   // stop her voice now
+  pz.srcs.forEach(function (s) { try { s.stop(); } catch (e) {} }); pz.srcs = [];
+  if (pz.tts && pz.ttsOpen) { try { pz.tts.send(JSON.stringify({ type: 'Clear' })); } catch (e) {} }
+  pz.ttsQ = []; if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {}
+  pz.nextT = 0;
+}
+function pzItemDone(x, now) {
+  if (!x.done && x.endT == null && Date.now() - x.at > 12000) x.done = true;   // the voice never came back: don't get stuck
+  return pz.ttsMode === 'browser' ? x.done : (x.done || (x.endT != null && now >= x.endT && now >= pz.nextT - 0.02));
+}
+function pzTickCheck() {   // has she finished speaking?
+  if (!pz.on || pz.state !== 'speaking' || !pz.turn || !pz.turn.done) return;
+  var now = pz.ctx ? pz.ctx.currentTime : 0;
+  if (pz.sq.length && !pz.sq.every(function (x) { return pzItemDone(x, now); })) return;
+  pz.lastReply = pz.turn.reply; pz.sq = []; pz.lastSpeakEnd = Date.now(); pz.turn = null; pz.line = null;
+  if (pz.repat) { pz.repat = false; pzFlux(); }
+  if (pz.set.coach) setTimeout(function () { aiPause(true); }, 50);
+  if (pz.buf.trim()) pzSchedule(pz.buf); else pzState(pz.holding ? 'holding' : 'listening');
+}
+
+/* ---- interruptions, both ways ---- */
+function pzStopTurn(mark) {   // stop her mid-reply; returns what she actually got out
+  var turn = pz.turn; if (!turn) return '';
+  var now = pz.ctx ? pz.ctx.currentTime : 0, said = [];
+  if (pz.ttsMode === 'browser') pz.sq.forEach(function (x) { if (x.done || x.started) said.push(x.text); });
+  else { var part = false; pz.sq.forEach(function (x) { if (x.endT != null && x.endT <= now) said.push(x.text); else if (!part && pz.srcs.length) { said.push(x.text); part = true; } }); }
+  turn.aborted = true; if (pz.ctrl) { try { pz.ctrl.abort(); } catch (e) {} pz.ctrl = null; }
+  pzSilence(); pz.sq = []; pz.lastReply = turn.reply; pz.lastSpeakEnd = Date.now();
+  var spoken = said.join(' ').trim();
+  if (pz.line) pzLineSet(pz.line, (spoken || turn.said[0] || '') + (mark || ''));
+  pz.turn = null; pz.line = null;
+  return spoken;
+}
+function pzBargeIn() {   // you talked over her
+  var line = pz.line, opening = pz.hist.length <= 2, spoken = pzStopTurn(' —'), last = pz.hist[pz.hist.length - 1];
+  pz.interrupts++; ev('bargein');
+  if (spoken) { if (last && last.role === 'assistant') last.content = spoken + ' —'; else pz.hist.push({ role: 'assistant', content: spoken + ' —' }); }
+  else {   // nothing came out yet: as if she never started
+    if (line) { var k = lines.indexOf(line); if (k >= 0) lines.splice(k, 1); if (line.el) line.el.remove(); }
+    if (last && last.role === 'assistant' && !opening) pz.hist.pop();
+    last = pz.hist[pz.hist.length - 1]; if (last && last.role === 'user' && !opening) { pz.hist.pop(); pz.buf = last.content + (pz.buf ? ' ' + pz.buf : ''); }
+  }
+  pzState('listening');
+}
+function pzCutOff() {   // "She cut me off": stop her, log it, give you the floor back and make her more patient
+  if (!pz.on) return;
+  pz.cutoffs++; pz.bonus = Math.min(2000, pz.bonus + 500); ev('cut', { p: pz.set.pat });
+  if (pz.state === 'speaking' || pz.state === 'thinking') {
+    var line = pz.line; pzStopTurn('');
+    if (line) { pzLineSet(line, line.x + ' (cut you off)'); if (line.el) line.el.classList.add('pz-cut'); }
+    var last = pz.hist[pz.hist.length - 1]; if (last && last.role === 'assistant' && pz.hist.length > 2) pz.hist.pop();
+    last = pz.hist[pz.hist.length - 1]; if (last && last.role === 'user') { pz.hist.pop(); pz.buf = last.content + (pz.buf ? ' ' + pz.buf : ''); }
+  }
+  clearTimeout(pz.respondT); pz.respondT = null; pzState('listening', 'Sorry! Carry on, they\'ll wait.');
+  toast('Logged. Carry on: they\'ll be more patient now.');
+}
+function pzState(st, text) {
+  pz.state = st; var bar = $('pzBar'); if (!bar) return;
+  bar.className = 'pz-bar ' + st;
+  var nm = String((pz.brief && pz.brief.name) || 'They').split(/\s+/)[0];
+  $('pzStT').textContent = text || ({ listening: 'Listening to you', thinking: nm + ' is thinking…', speaking: nm + ' is talking', holding: 'Holding: take your time', idle: 'Paused' })[st] || '';
+}
+function pzHoldBtn() { var b = $('pzHold'); b.classList.toggle('on', pz.holding); b.textContent = pz.holding ? 'Done: your turn to answer' : 'Hold on, I\'m thinking'; }
+function pzRenderPat() { Array.prototype.forEach.call($('pzPat').children, function (b) { b.classList.toggle('on', b.getAttribute('data-p') === pz.set.pat); }); }
+$('pzHold').onclick = function () {
+  if (!pz.on) return; pz.holding = !pz.holding; pzHoldBtn(); ev(pz.holding ? 'hold' : 'unhold');
+  if (pz.holding) { clearTimeout(pz.respondT); pz.respondT = null; if (pz.state === 'listening') pzState('holding'); }
+  else if (pz.state === 'holding' || pz.state === 'listening') { if (pz.buf.trim()) { pzState('listening'); pzRespond(); } else pzState('listening'); }
+};
+$('pzPat').onclick = function (e) {
+  var b = e.target.closest('[data-p]'); if (!b || !pz.on) return; var v = b.getAttribute('data-p'); if (v === pz.set.pat) return;
+  pz.set.pat = v; db.settings.pz = Object.assign({}, db.settings.pz || {}, { pat: v }); save(); pzRenderPat(); ev('pat', { p: v });
+  if (pz.state === 'listening' || pz.state === 'holding') pzFlux(); else pz.repat = true;   // reconnect with the new setting between turns
+  toast(v === 'quick' ? 'Quicker replies' : v === 'patient' ? 'More patient: longer pauses are fine' : 'Natural pauses');
+};
+$('pzCut').onclick = pzCutOff;
+$('pzBtn').onclick = pzSetup;
+$('prepPractice').onclick = function () {
+  if (liveOpen) { askEndFirst('start'); return; }
+  if (lines.length) resetCall();
+  db.current = readPrep(); db.current.company = canonCompany(db.current.company); save(); show('live'); pzSetup();
+};
+
+/* ---- scorecard after End call ---- */
+var PZ_SCORE = { type: 'object', additionalProperties: false,
+  required: ['score', 'headline', 'structure', 'questions', 'whys', 'pains', 'meddicc', 'objections', 'best', 'miss', 'tips'],
+  properties: { score: { type: 'integer' }, headline: { type: 'string' },
+    structure: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['step', 'done', 'note'], properties: { step: { type: 'string' }, done: { type: 'string', enum: ['yes', 'partly', 'no'] }, note: { type: 'string' } } } },
+    questions: { type: 'object', additionalProperties: false, required: ['Background', 'Motivation', 'Impact', 'Need', 'Value'], properties: { Background: { type: 'integer' }, Motivation: { type: 'integer' }, Impact: { type: 'integer' }, Need: { type: 'integer' }, Value: { type: 'integer' } } },
+    whys: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['why', 'found', 'evidence'], properties: { why: { type: 'string', enum: ['Why change', 'Why now', 'Why us'] }, found: { type: 'string', enum: ['yes', 'partly', 'no'] }, evidence: { type: 'string' } } } },
+    pains: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['pain', 'found', 'note'], properties: { pain: { type: 'string' }, found: { type: 'string', enum: ['yes', 'partly', 'no'] }, note: { type: 'string' } } } },
+    meddicc: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['item', 'found', 'note'], properties: { item: { type: 'string' }, found: { type: 'string', enum: ['yes', 'partly', 'no'] }, note: { type: 'string' } } } },
+    objections: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['objection', 'handled', 'better'], properties: { objection: { type: 'string' }, handled: { type: 'string', enum: ['well', 'partly', 'missed', 'not raised'] }, better: { type: 'string' } } } },
+    best: { type: 'object', additionalProperties: false, required: ['quote', 'why'], properties: { quote: { type: 'string' }, why: { type: 'string' } } },
+    miss: { type: 'object', additionalProperties: false, required: ['quote', 'why'], properties: { quote: { type: 'string' }, why: { type: 'string' } } },
+    tips: { type: 'array', items: { type: 'string' } } } };
+function pzStats(rec) {
+  var me = 0, them = 0, run = 0, longest = 0;
+  (rec.lines || []).forEach(function (l) { var n = pzWords(l.x).length; if (l.sd === 'seller') { me += n; run += n; longest = Math.max(longest, run); } else { them += n; run = 0; } });
+  return { talk: me + them ? Math.round(me * 100 / (me + them)) : 0, longest: Math.round(longest / 2.5) };   // ~150 words a minute
+}
+function pzScore(rec) {
+  if (!aiKey() || !rec.pz) return Promise.reject(new Error('No key'));
+  var fl = flowItems().map(function (x, i) { return (i + 1) + '. ' + x.label + ' (' + x.hint + ')'; }).join('\n');
+  var tx = (rec.lines || []).map(function (l) { return '[' + l.t + '] ' + (l.sd === 'seller' ? 'SELLER' : 'BUYER') + ': ' + l.x; }).join('\n');
+  var msg = ['You are an expert sales coach. Grade this practice call: a salesperson (SELLER) role-played with an AI buyer whose hidden brief is below. Be specific, honest and encouraging; quote the call.',
+    '- score: 0 to 100 for how well the seller ran the call for its type (' + ((rec.prep && rec.prep.type) || 'Discovery') + ').',
+    '- headline: one sentence, the main thing to know.',
+    '- structure: one row per call-flow step below, in order: yes / partly / no and a few words why.',
+    '- questions: count of the SELLER\'s questions by type (Background, Motivation, Impact, Need, Value, as defined in the seller\'s method).',
+    '- whys: Why change, Why now, Why us: did the seller uncover it (in the buyer\'s words)?',
+    '- pains and meddicc: one row per hidden pain and MEDDICC fact in the brief: did the seller uncover it?',
+    '- objections: each objection in the brief, how it was handled, and a better reply (one sentence the seller could say).',
+    '- best and miss: the seller\'s best moment and biggest missed opportunity, each with a short quote from the call and why.',
+    '- tips: 3 short, specific things to do differently next time.',
+    '', '<seller_method>', db.instructions || '', '</seller_method>', '<call_flow>', fl, '</call_flow>',
+    '<buyer_brief>', JSON.stringify(rec.pz.brief), '</buyer_brief>', '<transcript>', tx, '</transcript>'].join('\n');
+  return pzClaude({ model: 'claude-sonnet-5-5', max_tokens: 8000, output_config: { effort: 'low', format: { type: 'json_schema', schema: PZ_SCORE } }, messages: [{ role: 'user', content: msg }] });
+}
+function pzScoreSheet(rec) {
+  var sc = rec.score, b = (rec.pz && rec.pz.brief) || {}, st = pzStats(rec);
+  var head = sheetHead('Practice · ' + (rec.duration || '') + ' · ' + (PZ_DIFF[(rec.pz.set || {}).diff] || ''), 'Scorecard: ' + (b.name || 'AI buyer'));
+  if (!sc) {
+    openSheet(head + '<div class="pz-prog"><i></i>Scoring your call against your method…</div><p class="pz-note">Takes about 20 seconds. It\'s also saved in Calls.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-a="close">Close</button></div>');
+    pzScore(rec).then(function (s) { rec.score = s; save(); if ($('pBg').classList.contains('open') && lastEnded === rec) pzScoreSheet(rec); })
+      .catch(function (e) { if ($('pBg').classList.contains('open') && lastEnded === rec) openSheet(head + '<p class="pz-note">Couldn\'t score this call: ' + esc((e && e.j && e.j.error && e.j.error.message) || (e && e.message) || 'network problem') + '. Open it from Calls and tap Score this practice to try again.</p><div class="row" style="justify-content:flex-end"><button class="btn pri" data-a="close">Close</button></div>'); });
+    return;
+  }
+  function mark(v) { return v === 'yes' || v === 'well' ? '<span class="m y">✓</span>' : v === 'partly' ? '<span class="m p">~</span>' : '<span class="m">–</span>'; }
+  function rows(a, f) { return '<ul class="sc-list">' + (a || []).map(f).join('') + '</ul>'; }
+  var q = sc.questions || {}, qn = BM.reduce(function (s, k) { return s + (q[k] || 0); }, 0);
+  var bm = qn ? '<div class="sc-bm">' + BM.map(function (k) { return q[k] ? '<i style="width:' + (q[k] * 100 / qn) + '%;background:' + BMC[k] + '"></i>' : ''; }).join('') + '</div><div class="sc-bml">' + BM.map(function (k) { return '<span><b style="background:' + BMC[k] + '"></b>' + k + ' ' + (q[k] || 0) + '</span>'; }).join('') + '</div>' : '<p class="pz-note">No questions counted.</p>';
+  openSheet(head +
+    '<div class="sc-top"><div class="sc-ring" style="--p:' + Math.max(0, Math.min(100, sc.score || 0)) + '"><b>' + (sc.score || 0) + '</b></div><div><div class="sc-head">' + esc(sc.headline) + '</div>' +
+      '<div class="sc-stats"><span>You talked <b>' + st.talk + '%</b></span><span>Longest stretch <b>' + mmss(st.longest) + '</b></span><span>Questions <b>' + qn + '</b></span>' + (rec.pz.cutoffs ? '<span>Cut you off <b>' + rec.pz.cutoffs + '×</b></span>' : '') + '</div></div></div>' +
+    '<div class="cs-sec">Next time</div><div class="cs-box"><ul>' + (sc.tips || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
+    '<div class="cs-sec">Best moment and biggest miss</div><div class="cs-box"><div class="sc-q"><i>“' + esc(sc.best.quote) + '”</i>' + esc(sc.best.why) + '</div><div class="sc-q miss" style="margin-top:10px"><i>“' + esc(sc.miss.quote) + '”</i>' + esc(sc.miss.why) + '</div></div>' +
+    '<div class="cs-sec">Question mix</div><div class="cs-box">' + bm + '</div>' +
+    '<div class="cs-sec">Call structure</div><div class="cs-box">' + rows(sc.structure, function (r) { return '<li>' + mark(r.done) + '<div>' + esc(r.step) + '<small>' + esc(r.note) + '</small></div></li>'; }) + '</div>' +
+    '<div class="cs-sec">The three whys</div><div class="cs-box">' + rows(sc.whys, function (r) { return '<li>' + mark(r.found) + '<div>' + esc(r.why) + '<small>' + esc(r.evidence) + '</small></div></li>'; }) + '</div>' +
+    '<div class="cs-sec">What they were hiding</div><div class="cs-box">' + rows((sc.pains || []).concat(sc.meddicc || []), function (r) { return '<li>' + mark(r.found) + '<div>' + esc(r.pain || r.item) + '<small>' + esc(r.note) + '</small></div></li>'; }) + '</div>' +
+    '<div class="cs-sec">Objections</div><div class="cs-box">' + rows(sc.objections, function (r) { return '<li>' + mark(r.handled) + '<div>' + esc(r.objection) + ' <small>' + esc(r.handled) + (r.better ? '. Try: “' + esc(r.better) + '”' : '') + '</small></div></li>'; }) + '</div>' +
+    '<details class="cs"><summary>The buyer\'s hidden brief</summary><div class="cs-box cs-ev"><b>Who</b><span>' + esc([b.name, b.title, b.company].filter(Boolean).join(', ')) + '</span><b>Situation</b><span>' + esc(b.situation) + '</span><b>Today</b><span>' + esc(b.current_setup) + '</span><b>Why change</b><span>' + esc(b.why_change) + '</span><b>Why now</b><span>' + esc(b.why_now) + '</span><b>How to win</b><span>' + esc(b.how_to_win) + '</span></div></details>' +
+    '<div class="row" style="justify-content:flex-end"><button class="btn ghost" id="pzAgain">Practise again</button><button class="btn pri" data-a="close">Done</button></div>');
+  $('pzAgain').onclick = function () { $('pBg').classList.remove('open'); if (rec.prep) { db.current = JSON.parse(JSON.stringify(rec.prep)); save(); } show('live'); pzSetup(); };
+}
+function pzRecord() { return pz.brief ? { brief: pz.brief, set: pz.set, voice: pz.voice, cutoffs: pz.cutoffs, interrupts: pz.interrupts } : undefined; }
+
 /* ---------------- LIVE: listener (from v0.2) ---------------- */
 var TARGET_RATE = 16000;
 var ws = null, ctx = null, stream = null, source = null, processor = null, keepAlive = null, wakeLock = null, tick = null;
@@ -3010,6 +3604,7 @@ function start() {
   if (!key) { askDeepgramKey(); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { log('This page needs https:// for the mic to work.'); return; }
   if (practice.timer) { log('A practice run is playing. Tap End call first.'); return; }
+  if (pz.on) return;
   var resume = liveOpen && lines.length > 0;
   if (!resume) { if (lines.length || liveOpen) resetCall(); liveOpen = true; curCallId = uid(); curPractice = false; startedAt = 0; pausedAt = 0; }
   rcReset(); netBanner('');
@@ -3136,7 +3731,7 @@ function buildRecord() {
     return { id: f.id, name: f.name, kind: f.kind, chars: f.chars }; });
   var rec = { id: curCallId || uid(), at: startedAt || Date.now(), company: canonCompany(pr && pr.company), practice: curPractice, duration: stamp(), lines: plainLines(), cards: shownThisCall.slice(), prep: pr,
     summary: ai.summary, notes: ai.notes.slice(), quals: qualState, whys: whyState, qualEv: qualEvidence, whySum: whySummary, flow: flowState, questions: bminv.slice(), playback: lastPlayback,
-    evts: evts.slice(), rerunOf: curRerun ? curRerun.id : undefined };
+    evts: evts.slice(), rerunOf: curRerun ? curRerun.id : undefined, pz: curPractice ? pzRecord() : undefined };
   if (!rec.company && curRerun) rec.company = curRerun.company || '';
   return rec;
 }
@@ -3144,6 +3739,7 @@ function snapshot() { if (liveOpen && lines.length) lsSet(OPEN_KEY, JSON.stringi
 setInterval(snapshot, 20000);
 function endCall(opt) {
   opt = opt || {};
+  if (pz.on) pzStop();
   if (running) { running = false; aiStopTimer(); if (ws && ws.readyState === 1) { try { ws.send(JSON.stringify({ type: 'CloseStream' })); } catch (e) {} } cleanup(); }
   if (practice.timer) stopPractice();
   aiStopTimer(); if (tick) { clearInterval(tick); tick = null; }
@@ -3155,6 +3751,7 @@ function endCall(opt) {
   resetCall(); $('timer').textContent = '0:00'; setBtn(false); renderLiveHeader();
   if (!rec) { log('Call ended. Nothing was said, so nothing was saved.'); return null; }
   lastEnded = rec; log('Call saved to Calls' + (rec.company ? ' under ' + rec.company : '') + '. Ready for the next call.');
+  if (rec.pz) { pz.brief = null; if (!opt.quiet) { pzScoreSheet(rec); return rec; } }
   if (!rec.company) detectCompany(rec);
   if (!opt.quiet) showEnded(rec);
   return rec;
@@ -3698,6 +4295,8 @@ function rpLogItem(e, T) {
   else if (e.k === 'note') { col = 'var(--c-vertical)'; title = 'Noted: ' + e.x; }
   else if (e.k === 'bm') { col = 'var(--muted)'; title = 'You asked (' + (e.type || 'question') + '): ' + e.text; }
   else if (e.k === 'pb') { col = 'var(--volt)'; title = 'Playback'; sub = e.x; }
+  else if (e.k === 'cut') { col = '#ff9a3d'; title = 'They cut you off'; sub = 'Patience: ' + (e.p || ''); }
+  else if (e.k === 'bargein') { col = 'var(--muted)'; title = 'You talked over them'; }
   else return '';
   return '<div class="it' + (T - e.s < 6 ? ' new' : '') + '" data-s="' + e.s + '" style="--cc:' + col + '"><span class="tm">' + mmss(e.s) + '</span><span class="dot"></span><span><b>' + esc(title) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></div>';
 }
@@ -3788,7 +4387,7 @@ $('rpRerun').onclick = function () {
   toast('Re-running the call with today\'s settings. Tap End call when it finishes to save it.');
 };
 
-if (location.hash === '#test') window.__t = { importData: importData, applyAI: applyAI, show: show, applyView: applyView, fxTap: fxTap, fxCloseCard: fxCloseCard, fxAsked: fxAsked, matchCards: matchCards, addFinal: addFinal, openReplay: openReplay, endCall: endCall, rp: rp,
+if (location.hash === '#test') window.__t = { pz: pz, pzHeard: pzHeard, pzSetup: pzSetup, pzScoreSheet: pzScoreSheet, pzCutOff: pzCutOff, importData: importData, applyAI: applyAI, show: show, applyView: applyView, fxTap: fxTap, fxCloseCard: fxCloseCard, fxAsked: fxAsked, matchCards: matchCards, addFinal: addFinal, openReplay: openReplay, endCall: endCall, rp: rp,
   get db() { return db; }, get fx() { return fx; }, save: save, save2: function (f) { f(db); save(); } };
 
 /* ---------------- update check (Safari caches the page) ---------------- */
