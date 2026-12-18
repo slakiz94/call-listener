@@ -72,15 +72,17 @@ nav .brand.listening .lv:nth-child(2),nav .brand.listening .lv:nth-child(4){anim
 nav .brand.listening .lv:nth-child(3){animation-delay:.36s;animation-duration:.9s}
 @keyframes tellLevel{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
 @media (prefers-reduced-motion: reduce){nav .brand.listening .lv{animation:none}}
-nav button{width:100%;background:none;border:0;color:var(--muted);padding:10px 2px 8px;border-radius:16px;
-  display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.01em;position:relative;line-height:1.15;text-align:center}
+nav button{width:100%;background:none;border:0;color:var(--muted);padding:12px 2px 8px;border-radius:16px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.01em;position:relative;line-height:1.15;text-align:center}
 nav button svg{width:24px;height:24px}
 nav button:hover{color:var(--text)}
 nav button span{display:block}
 nav button.on{color:var(--text)}
 nav button.on svg{color:var(--volt-ink)}
-nav button::before{content:"";position:absolute;top:6px;left:50%;width:48px;height:34px;margin-left:-24px;border-radius:12px;background:transparent;z-index:-1;transition:background .25s,transform .3s var(--ease);transform:scale(.8)}
-nav button.on::before{background:var(--volt);transform:none}
+nav button::before{content:"";position:absolute;top:8px;left:50%;width:52px;height:32px;margin-left:-26px;border-radius:16px;background:transparent;z-index:-1;transition:background .25s,transform .3s var(--ease);transform:scale(.6)}
+nav button:hover::before{background:rgba(255,255,255,.05);transform:none}
+nav button.on::before{background:var(--volt);transform:none;box-shadow:0 4px 16px -6px rgba(212,255,63,.55)}
+nav button.on span{color:var(--volt)}
 nav button[data-v=settings]{margin-top:auto}
 .live-dot{position:absolute;top:4px;right:calc(50% - 30px);width:9px;height:9px;border-radius:50%;background:var(--bad);border:2px solid #0c0c10;visibility:hidden}
 .live-dot.on{visibility:visible;animation:blink 1.4s ease-in-out infinite}
@@ -428,7 +430,12 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 #live.tslim #flow{gap:8px 10px}
 #live.tslim #flow .btn.sm{padding-top:7px;padding-bottom:7px}
 #live.tslim .trk-btn{width:32px;height:32px}
-#live.tslim .bm-bar{width:36px}
+#live.tslim #sumBtn{width:32px;height:32px;padding:0;border-radius:10px}
+#live.tslim #flow{gap:8px}
+#live.tslim .why{margin-right:auto}
+#live.tslim #flow .btn.sm{padding-left:13px;padding-right:13px}
+#live.tslim .bm-bar{width:28px}
+#live.tslim #bmBtn{padding-left:9px;padding-right:9px}
 #live.tslim .fl-step .fl-lb{display:none}
 #live.tslim #flow .strips{display:contents}
 #live.tslim .qual{display:flex;gap:4px;padding-left:10px;border-left:1px solid var(--line2)}
@@ -664,6 +671,52 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
 @media(max-width:700px){.rp-bar{flex-wrap:wrap}.rp-scrub{flex-basis:100%;order:-1}}
 
 /* ================= FOCUS VIEW ================= */
+
+/* Focus: quick tools in the coach header (Playback, qualification summary) */
+.fx-tools{display:flex;gap:6px;flex:none;margin-left:auto}
+.fx-tool{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border-radius:11px;border:1px solid var(--line3);background:rgba(255,255,255,.04);color:var(--text);font-size:13.5px;font-weight:650;white-space:nowrap}
+.fx-tool:hover{background:rgba(255,255,255,.08)}
+.fx-tool svg{width:16px;height:16px;flex:none}
+.fx-tool.pb{color:var(--volt);border-color:color-mix(in srgb,var(--volt) 45%,transparent)}
+.sm-dots{display:inline-flex;gap:2px}.sm-dots i{width:5px;height:12px;border-radius:2px;background:var(--s3)}
+.sm-dots i.g1{background:#ffd65a}.sm-dots i.g2{background:#d6ec5a}.sm-dots i.g3{background:rgba(98,230,164,.8)}.sm-dots i.g4{background:var(--good)}
+#sumBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none}
+#sumBtn svg{width:16px;height:16px}
+@media(max-width:1000px){.live-top{gap:8px}.live-top .btn{padding-left:14px;padding-right:14px}.live-top #toggle{min-width:0!important}}
+@media(max-width:700px){.fx-tool .tl{display:none}.fx-tool{padding:0 10px}}
+/* qualification summary sheet */
+.smy{display:flex;flex-direction:column;gap:16px}
+.sm-bar{display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--text2)}
+.sm-bar .sm-track{flex:1;height:10px;border-radius:6px;background:var(--s2);overflow:hidden;display:flex}
+.sm-bar .sm-track i{height:100%}
+.sm-bar b{font-family:var(--disp);font-size:20px;color:var(--text)}
+.smy h3{margin:0 0 8px;font-family:var(--disp);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:var(--dim)}
+.smy h3 small{margin-left:6px;letter-spacing:0;font-size:12px}
+.sm-next{display:flex;flex-direction:column;gap:6px}
+.sm-ask{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:11px 13px;border-radius:12px;background:rgba(157,140,255,.1);border:0;border-left:3px solid var(--violet);color:var(--text);font-size:16px;line-height:1.4}
+.sm-ask:first-child{background:rgba(157,140,255,.18)}
+.sm-ask .sm-n{flex:none;width:24px;height:24px;border-radius:8px;background:var(--violet);color:#0a0a0d;font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.sm-ask small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+.sm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.sm-t{display:flex;gap:11px;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:12px;background:var(--s2);border:1px solid var(--line);color:var(--text2);font-size:14px;line-height:1.35;min-height:0}
+.sm-t:hover{border-color:var(--line3)}
+.sm-t .q{flex:none;width:38px;height:38px;padding:0;display:grid;place-items:center;border-radius:10px;pointer-events:none}
+.sm-t .q b{margin:0;font-size:16px}
+.sm-t .q.w b{font-size:12px;letter-spacing:-.01em}
+.live-top .btn{white-space:nowrap}
+.sm-t>div{flex:1;min-width:0}
+.sm-t .sm-l{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:650;font-size:14.5px}
+.sm-t .sm-l .gd-lv i{width:11px;height:5px}
+.sm-t .sm-s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.sm-t .sm-s.ask{color:#cfc7ff}
+.sm-t .sm-s.ask::before{content:"Ask: ";font-weight:750;color:var(--violet)}
+.sm-sec.s4 h3{color:var(--good)}.sm-sec.s2 h3{color:#ffd65a}.sm-sec.s0 h3{color:#b9adff}
+.gd-back{align-self:flex-start;background:none;border:0;color:var(--muted);font-size:14px;font-weight:650;padding:4px 0;min-height:0}
+/* AI practice: make the feature easy to find */
+.ai-pz{display:inline-flex;align-items:center;gap:8px;position:relative;border-color:color-mix(in srgb,var(--violet) 55%,transparent)!important;
+  background:linear-gradient(135deg,rgba(157,140,255,.16),rgba(212,255,63,.06))!important}
+.ai-pz svg{width:17px;height:17px;color:#cfc7ff;flex:none}
+.ai-pz:hover{background:linear-gradient(135deg,rgba(157,140,255,.26),rgba(212,255,63,.1))!important}
 .vseg{display:inline-flex;background:var(--s1);border:1px solid var(--line2);border-radius:12px;padding:3px;gap:2px}
 .vseg button{border:0;background:none;color:var(--muted);font-weight:650;font-size:14px;padding:7px 14px;border-radius:9px;min-height:34px}
 .vseg button.on{background:var(--text);color:#0a0a0d}
@@ -914,7 +967,7 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.30</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
+    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.31</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button><button class="btn voice" id="vStart"><span class="mini-orb"></span>Talk it through</button></div>
   </div>
   <div class="panel starter" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -950,7 +1003,7 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
   <div class="open-call" id="prepOpen"></div>
   <div class="hs-tip" id="hsTip"></div>
   <div class="consent">Reminder: tell everyone on the call that you're using a note-taking assistant.</div>
-  <div class="prep-foot"><span class="hint">Saved on this device. You can change it any time before the call.</span><span class="row"><button class="btn ghost" id="prepPractice" title="Role-play this call with an AI buyer">Practise this call</button><button class="btn go" id="prepStart" style="min-width:230px">Save and go to Live →</button></span></div>
+  <div class="prep-foot"><span class="hint">Saved on this device. You can change it any time before the call.</span><span class="row"><button class="btn ghost ai-pz" id="prepPractice" title="Role-play this call with an AI buyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>AI practice this call</button><button class="btn go" id="prepStart" style="min-width:230px">Save and go to Live →</button></span></div>
 </section>
 
 <!-- ================= LIVE ================= -->
@@ -962,7 +1015,7 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
     <div class="vseg" id="viewSeg" role="group" aria-label="Screen layout"><button data-m="classic">Classic</button><button data-m="focus">Focus</button></div>
     <button class="btn ghost sm" id="layersBtn" aria-label="Choose what Focus shows"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/></svg>Show</button>
     <button class="btn ghost sm" id="txToggle">Hide transcript</button>
-    <button class="btn ghost" id="pzBtn" title="Role-play this call with an AI buyer who talks back">Practice</button><button class="btn go" id="toggle" style="min-width:170px">Start listening</button>
+    <button class="btn ghost ai-pz" id="pzBtn" title="Role-play this call with an AI buyer who talks back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>AI Practice</button><button class="btn go" id="toggle" style="min-width:170px">Start listening</button>
     <button class="btn stop" id="endBtn" style="display:none;min-width:130px">End call</button>
   </div>
   <div class="pz-bar listening" id="pzBar">
@@ -974,7 +1027,7 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
     <button class="btn ghost sm" id="pzCut" title="Tap when the buyer starts talking before you have finished">They cut me off</button>
   </div>
   <div id="people"></div>
-  <div id="flow"><span class="pl">Call flow</span><div class="fl-steps" id="flSteps"></div><div class="strips"><div class="qual" id="qual"></div><div class="why" id="why"></div></div><button class="fl-chip" id="bmBtn"></button><button class="btn pri sm" id="pbBtn">Playback</button><button class="trk-btn" id="trkBtn" aria-label="Show more of the call tracker"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  <div id="flow"><span class="pl">Call flow</span><div class="fl-steps" id="flSteps"></div><div class="strips"><div class="qual" id="qual"></div><div class="why" id="why"></div></div><button class="fl-chip" id="bmBtn"></button><button class="fl-chip" id="sumBtn"></button><button class="btn pri sm" id="pbBtn">Playback</button><button class="trk-btn" id="trkBtn" aria-label="Show more of the call tracker"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
   <div class="meter"><div id="level"></div></div>
   <div id="fxLayers" class="fx-layers" role="dialog" aria-label="What Focus shows"></div>
   <div id="fx">
@@ -984,7 +1037,7 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
       <div class="fx-cap" id="fxCap"></div>
     </div>
     <div id="fxCoach" class="fx-coach idle">
-      <div class="fx-ch"><span class="orb"></span><span class="fx-name">Coach</span><span class="fx-state" id="fxState">Standing by</span><span class="fx-chips" id="fxChips"></span></div>
+      <div class="fx-ch"><span class="orb"></span><span class="fx-name">Coach</span><span class="fx-state" id="fxState">Standing by</span><span class="fx-chips" id="fxChips"></span><span class="fx-tools"><button class="fx-tool pb" id="fxPb" title="Write a playback of the call to read back to them"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/><path d="M10 9l5 3-5 3z"/></svg><span class="tl">Playback</span></button><button class="fx-tool" id="fxSum" title="Where the call stands: what is strong, what is missing, what to ask next"></button></span></div>
       <div class="fx-q" id="fxQ">Listening for the right moment.</div>
       <div class="fx-why" id="fxWhy"></div>
       <div class="fx-hist" id="fxHist"></div>
@@ -2142,6 +2195,7 @@ function renderQual() {
   $('why').innerHTML = W.map(function (w) { var lv = gLevel(w[0]), g = guide[w[0]] || {}, f = gLive(g.facts)[0], n = gOpenGaps(w[0]);
     var sub = whySummary[w[0]] || (f && f.x) || (lv ? 'Hinted at' : n ? n + ' to find out' : 'Not yet heard');
     return '<button class="q g' + lv + '" data-w="' + w[0] + '" title="' + esc(sub) + '"><b>' + w[1] + '</b><span class="ws">' + esc(sub) + '</span></button>'; }).join('');
+  renderSumBtn();
 }
 $('qual').onclick = function (e) { var b = e.target.closest('[data-i]'); if (!b) return; openQual(+b.getAttribute('data-i')); };
 $('why').onclick = function (e) { var b = e.target.closest('[data-w]'); if (!b) return; openWhy(b.getAttribute('data-w')); };
@@ -2472,6 +2526,8 @@ $('pBg').onclick = function (e) {
   if (act === 'gd') { guideOp(a); return; }
   if (act === 'gdref') { guideRequest(lines.length ? 'live' : 'prep'); return; }
   if (act === 'pb') { requestPlayback(); return; }
+  if (act === 'sum') { openSummary(); return; }
+  if (act === 'smk') { gdFromSum = true; openGuide(a.getAttribute('data-k')); return; }
   if (act === 'endfirst') { var md = a.getAttribute('data-m'), np = md === 'start' ? readPrep() : null; endCall({ quiet: true });
     db.current = np; if (np) np.company = canonCompany(np.company); save(); this.classList.remove('open');
     if (np) { show('live'); toast('Last call saved to Calls. Ready for ' + (np.company || 'the new call')); } else { renderPrep(); toast('Last call saved to Calls'); } return; }
@@ -2679,7 +2735,7 @@ function openGuide(key) {
   var lvName = ['Nothing yet', 'Hinted at', 'Some evidence', 'Good evidence', 'Well covered'][lv];
   var why = WHY_KEYS.indexOf(key) >= 0;
   var html = sheetHead((why ? 'The three whys' : (db.framework.name || 'Qualification') + ' · ' + x.k), x.label) +
-    '<div class="gd" data-gk="' + key + '">' +
+    '<div class="gd" data-gk="' + key + '">' + (gdFromSum ? '<button class="gd-back" data-a="sum">‹ Back to the ' + esc(sumName()) + ' summary</button>' : '') +
     '<div class="gd-top"><span class="gd-lv g' + lv + '"><i></i><i></i><i></i><i></i></span><b>' + lvName + '</b><span class="gd-hint">' + esc(x.hint || '') + '</span></div>' +
     (why && whySummary[key] ? '<p class="gd-sum">“' + esc(whySummary[key]) + '”</p>' : '') +
     '<div class="gd-sec c"><h3>Confirmed <small>' + (facts.length + covered.length) + '</small></h3>' +
@@ -2699,7 +2755,7 @@ function openGuide(key) {
   openSheet(html); if (keep) sh.scrollTop = keep;
   if (!gdMeta.busy && aiKey() && (lines.length > gdMeta.lastLine + 1 && Date.now() - gdMeta.lastReq > 20000)) guideRequest(liveOpen ? 'live' : 'prep');
 }
-function gRefreshSheet() { var el = $('pBg').classList.contains('open') && $('pSheet').querySelector('[data-gk]'); if (el) openGuide(el.getAttribute('data-gk')); }
+function gRefreshSheet() { var op = $('pBg').classList.contains('open'), el = op && $('pSheet').querySelector('[data-gk]'); if (el) openGuide(el.getAttribute('data-gk')); else if (op && $('pSheet').querySelector('[data-sm]')) openSummary(); }
 function guideOp(a) {
   var key = a.getAttribute('data-k'), list = a.getAttribute('data-l'), id = a.getAttribute('data-id'), op = a.getAttribute('data-op'), g = gGet(key);
   var x = (g[list] || []).filter(function (y) { return y.id === id; })[0]; if (!x) return;
@@ -2711,8 +2767,63 @@ function guideOp(a) {
   if (!lines.length && db.prepGuide && db.current) { db.prepGuide.items = JSON.parse(JSON.stringify(guide)); save(); }
   renderQual(); openGuide(key);
 }
-function openQual(i) { openGuide('q' + i); }
-function openWhy(w) { openGuide(w); }
+function openQual(i) { gdFromSum = false; openGuide('q' + i); }
+function openWhy(w) { gdFromSum = false; openGuide(w); }
+/* ---------------- LIVE: qualification summary ----------------
+   One tap shows every MEDDICC and 3 whys tile on one screen: what is strong, what is partly there, what is missing,
+   and the few questions to ask next. Works with whatever framework is set in Settings, so another team's own
+   framework gets the same summary. */
+var gdFromSum = false;
+function gNext(key) {   // the top question still to ask for a tile: the highest ranked open gap, else a dig on a hinted point
+  var g = guide[key] || {};
+  var open = gLive(g.gaps).filter(function (y) { return !y.done && !y.asked && y.q; }).sort(function (a, b) { return (a.rank || 0) - (b.rank || 0); });
+  if (open.length) return { q: open[0].q, x: open[0].x, type: open[0].type };
+  var h = gLive(g.hinted).filter(function (y) { return y.dig && !y.asked; })[0];
+  return h ? { q: h.dig, x: h.x, type: h.type } : null;
+}
+function sumName() { return db.framework.name || 'Qualification'; }
+function sumLevels() { return gKeys().map(function (k) { return gLevel(k); }); }
+function renderSumBtn() {
+  var lv = sumLevels(), strong = lv.filter(function (v) { return v >= 3; }).length;
+  var dots = '<span class="sm-dots">' + lv.map(function (v) { return '<i class="g' + v + '"></i>'; }).join('') + '</span>';
+  var ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
+  var title = sumName() + ' summary: ' + strong + ' of ' + lv.length + ' strong';
+  if ($('sumBtn')) { $('sumBtn').innerHTML = ic; $('sumBtn').title = title; $('sumBtn').setAttribute('aria-label', title); }
+  if ($('fxSum')) { $('fxSum').innerHTML = ic + '<span class="tl">' + esc(sumName()) + '</span>' + dots; $('fxSum').title = title; }
+}
+function openSummary() {
+  var keys = gKeys(), rows = keys.map(function (k, i) { var x = gInfo(k), g = guide[k] || {}, lv = gLevel(k), f = gLive(g.facts)[0], h = gLive(g.hinted)[0];
+    return { k: k, i: i, x: x, lv: lv, fact: (WHY_KEYS.indexOf(k) >= 0 && whySummary[k]) || (f && f.x) || '', hint: h && h.x, next: gNext(k), open: gOpenGaps(k) }; });
+  var n = rows.length, cnt = [0, 0, 0, 0, 0]; rows.forEach(function (r) { cnt[r.lv]++; });
+  var strong = rows.filter(function (r) { return r.lv >= 3; }), part = rows.filter(function (r) { return r.lv === 1 || r.lv === 2; }), miss = rows.filter(function (r) { return !r.lv; });
+  // ask next: the weakest tiles first, one question each, the three whys before the framework letters when equally weak
+  var asks = rows.filter(function (r) { return r.next && r.lv < 4; }).sort(function (a, b) { return a.lv - b.lv || (WHY_KEYS.indexOf(b.k) >= 0) - (WHY_KEYS.indexOf(a.k) >= 0) || a.i - b.i; }).slice(0, 3);
+  var COL = ['var(--s3)', '#ffd65a', '#d6ec5a', 'rgba(98,230,164,.8)', 'var(--good)'];
+  var badge = function (r) { var why = r.x.why; return '<span class="q g' + r.lv + (why ? ' w' : '') + '"><b>' + esc(why ? ({ change: 'Chg', now: 'Now', us: 'Us' })[r.k] : r.x.k) + '</b></span>'; };
+  var tile = function (r) {
+    var line = r.lv >= 3 ? '<span class="sm-s">' + esc(r.fact || 'Covered') + '</span>'
+      : r.next ? '<span class="sm-s ask">' + esc(r.next.q) + '</span>'
+      : '<span class="sm-s">' + esc(r.fact || r.hint || (r.lv ? 'Hinted at' : 'Nothing heard yet')) + '</span>';
+    return '<button class="sm-t" data-a="smk" data-k="' + r.k + '">' + badge(r) + '<div><span class="sm-l">' + esc(r.x.label) + '<span class="gd-lv g' + r.lv + '"><i></i><i></i><i></i><i></i></span></span>' + line + '</div></button>';
+  };
+  var sec = function (cls, name, list) { return list.length ? '<div class="sm-sec ' + cls + '"><h3>' + name + ' <small>' + list.length + '</small></h3><div class="sm-grid">' + list.map(tile).join('') + '</div></div>' : ''; };
+  var when = liveOpen && lines.length ? 'At ' + stamp() + ' into the call' : 'Before the call';
+  var html = sheetHead(when, sumName() + ' + 3 whys') + '<div class="smy" data-sm="1">' +
+    '<div class="sm-bar"><b>' + strong.length + '/' + n + '</b><span>strong</span><span class="sm-track">' + [4, 3, 2, 1].map(function (v) { return cnt[v] ? '<i style="flex:' + cnt[v] + ';background:' + COL[v] + '"></i>' : ''; }).join('') + (cnt[0] ? '<i style="flex:' + cnt[0] + ';background:transparent"></i>' : '') + '</span><span>' + miss.length + ' missing</span></div>' +
+    (asks.length ? '<div><h3 style="color:var(--violet)">Ask next</h3><div class="sm-next">' + asks.map(function (r, j) {
+      return '<button class="sm-ask" data-a="smk" data-k="' + r.k + '"><span class="sm-n">' + (j + 1) + '</span><span>' + esc(r.next.q) + gTypeTag(r.next.type) + '<small>' + esc(r.x.label) + (r.next.x ? ' · ' + esc(r.next.x) : '') + '</small></span></button>'; }).join('') + '</div></div>'
+      : '<p class="gd-none">' + (gdMeta.busy ? 'Working out what to ask…' : aiKey() ? 'No questions planned yet. Tap Refresh, or add prep notes so I can plan them before the call.' : 'Add your Anthropic key in Settings and I\'ll plan what to ask for each of these.') + '</p>') +
+    sec('s0', 'Missing', miss) + sec('s2', 'Partly there', part) + sec('s4', 'Strong', strong) +
+    '<div class="gd-foot"><span>' + (gdMeta.busy ? '<span class="orb"></span>Updating…' : gdMeta.err ? 'Last update failed: ' + esc(gdMeta.err) : gdMeta.at ? 'Updated ' + (gdMeta.at === 'before the call' ? 'from prep, before the call' : 'at ' + esc(gdMeta.at)) : 'Tap any tile to see the detail.') + '</span>' +
+    (aiKey() ? '<button class="btn ghost sm" data-a="gdref"' + (gdMeta.busy ? ' disabled' : '') + '>Refresh</button>' : '') + '</div></div>';
+  var sh = $('pSheet'), keep = $('pBg').classList.contains('open') && sh.querySelector('[data-sm]') ? sh.scrollTop : 0;
+  openSheet(html); if (keep) sh.scrollTop = keep;
+  ev('sum', { x: strong.length + '/' + n });
+  if (!gdMeta.busy && aiKey() && (lines.length > gdMeta.lastLine + 1 && Date.now() - gdMeta.lastReq > 20000)) guideRequest(liveOpen ? 'live' : 'prep');
+}
+$('sumBtn').onclick = openSummary;
+$('fxSum').onclick = openSummary;
+$('fxPb').onclick = function () { requestPlayback(); };
 $('bmBtn').onclick = function () {
   var m = bmCounts(), tip = '';
   if (!m.n) tip = aiKey() ? 'No questions counted yet. The copilot sorts each question you ask as you go.' : 'Add your Anthropic key in Settings: the copilot sorts each question you ask.';
@@ -3198,7 +3309,7 @@ function pzSetup() {
   var s = pzSettings(), c = db.current || {}, who = pzDefaultWho();
   function chips(name, opts, cur) { return '<div class="chips" data-pz="' + name + '">' + opts.map(function (o) { return '<button class="chip' + (o[0] === cur ? ' on' : '') + '" data-v="' + o[0] + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>'; }
   var ctx = [c.company ? 'company' : '', c.notes ? 'notes' : '', (c.files || []).length ? (c.files.length + ' attached file' + (c.files.length > 1 ? 's' : '')) : '', acctLabel(c) || ''].filter(Boolean);
-  openSheet(sheetHead('Role-play', 'Practise this call') +
+  openSheet(sheetHead('AI Practice · role-play', 'Practise this call') +
     '<div class="pz-opts" id="pzOpts">' +
     '<p class="pz-note">An AI buyer picks up and talks back out loud. They know your prep and have things to hide: pains, who signs, objections. Ask good questions to earn them. ' +
       (ctx.length ? 'Built from your prep: ' + esc(ctx.join(', ')) + '.' : 'Your prep is empty, so I\'ll invent a realistic buyer. Add notes in Prep for a closer match.') + '</p>' +
@@ -4620,6 +4731,7 @@ $('rpRerun').onclick = function () {
 };
 
 if (location.hash === '#test') window.__t = { pz: pz, pzHeard: pzHeard, pzSetup: pzSetup, pzScoreSheet: pzScoreSheet, pzCutOff: pzCutOff, importData: importData, applyAI: applyAI, show: show, applyView: applyView, fxTap: fxTap, fxCloseCard: fxCloseCard, fxAsked: fxAsked, matchCards: matchCards, addFinal: addFinal, openReplay: openReplay, endCall: endCall, rp: rp,
+  openSummary: openSummary, setGuide: function (g) { guide = g; renderQual(); },
   get db() { return db; }, get fx() { return fx; }, save: save, save2: function (f) { f(db); save(); } };
 
 /* ---------------- update check (Safari caches the page) ---------------- */
