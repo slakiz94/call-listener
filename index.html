@@ -875,7 +875,7 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.27</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
+    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.28</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button><button class="btn voice" id="vStart"><span class="mini-orb"></span>Talk it through</button></div>
   </div>
   <div class="panel starter" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -2174,7 +2174,7 @@ function matchCards(text, test, o) {
   }
   for (var i = 0; i < db.cards.length; i++) {
     var c = db.cards[i];
-    if (!cardInScope(c) || isBrief(c) || (c.cat === 'vertical' && db.current && db.current.segment) || (gapBlocked && FAST_CATS.indexOf(c.cat) < 0)) continue;
+    if (!cardInScope(c) || isBrief(c) || c.cat === 'persona' || (c.cat === 'vertical' && db.current && db.current.segment) || (gapBlocked && FAST_CATS.indexOf(c.cat) < 0)) continue;
     if (o.final === false && !focus && FAST_CATS.indexOf(c.cat) < 0) continue;   // Focus pops every card the moment it's heard
     if (!test && lastShown[c.id] && now - lastShown[c.id] < cool) continue;
     if (c.not && c.not.length && c.not.some(function (n) { n = String(n).toLowerCase().trim(); return n && trigRe(n).test(low); })) continue;   // "Don't pop if" phrases
@@ -3017,7 +3017,7 @@ function pzBegin() {
 function pzStart() {
   var b = pz.brief, set = pz.set;
   resetCall(); liveOpen = true; curCallId = uid(); curPractice = true; startedAt = Date.now(); pausedAt = 0;
-  pz.on = true; pz.hist = []; pz.buf = ''; pz.holding = false; pz.cutoffs = 0; pz.interrupts = 0; pz.bonus = 0; pz.errs = 0; pz.sq = []; pz.srcs = []; pz.nextT = 0; pz.turn = null; pz.line = null;
+  pz.on = true; pz.noKt = false; pz.hist = []; pz.buf = ''; pz.holding = false; pz.cutoffs = 0; pz.interrupts = 0; pz.bonus = 0; pz.errs = 0; pz.sq = []; pz.srcs = []; pz.nextT = 0; pz.turn = null; pz.line = null;
   pz.voice = set.voice !== 'auto' ? set.voice : (/^m/i.test(b.gender) ? (/americ/i.test(b.accent) ? 'aura-2-neptune-en' : 'aura-2-draco-en') : (/americ/i.test(b.accent) ? 'aura-2-electra-en' : 'aura-2-pandora-en'));
   pz.sys = pzSystem(b);
   $('live').classList.add('pz-on'); show('live');
@@ -3093,7 +3093,8 @@ function pzSystem(b) {
   return ['You are ' + b.name + ', ' + b.title + ' at ' + b.company + '. You are on a ' + ((db.current && db.current.type) || 'discovery') + ' call with ' + me + ' from ' + co + '. This is a voice role-play that a salesperson uses to practise, so play a real human buyer, fully in character, the whole time.',
     '',
     'HOW YOU TALK',
-    '- Like a real person on a call: usually one to three short sentences, sometimes just a few words. Contractions, the odd "um", "to be honest", "yeah, so". ' + (/brit/i.test(b.accent) ? 'British English.' : 'American English.'),
+    '- Like a real person on a call: short. Usually one or two sentences, under 40 words, sometimes just a few words. Only a really good open question that earns it gets a longer answer, and never more than about 70 words. Contractions, the odd "um", "to be honest", "yeah, so". ' + (/brit/i.test(b.accent) ? 'British English.' : 'American English.'),
+    '- Answer only the question asked, then stop. Never bring up a pain, number, deadline, audit, incident or colleague from your brief that the seller has not asked about or clearly led you to. Give one fact at a time, not a list: make them ask the follow-up. Name other people involved (your boss, Head of Product, CTO, finance) only when asked who is involved or who decides.',
     '- Spoken words only: no lists, no headings, no stage directions, no asterisks, no emojis. Say numbers the way people say them.',
     '- Never volunteer your hidden pains or facts. Answer what was asked and no more. Background questions (facts, how things work) get short factual answers. A good Motivation, Impact, Need or Value question that earns it gets a fuller, more open answer and can reveal a pain.',
     '- React like a human: if they pitch before understanding your problem, talk for too long, or ask something generic, get a bit shorter and less patient. If they play back your situation well, warm up.',
@@ -3104,7 +3105,7 @@ function pzSystem(b) {
     '- If they wrap up, agree a next step only if they earned it, then say goodbye.',
     '- Never coach the seller, never mention this brief, never break character, never say you are an AI.',
     '',
-    'DIFFICULTY: ' + PZ_DIFF[set.diff] + '. ' + (set.diff === 'friendly' ? 'Open and warm. Share fairly easily when asked.' : set.diff === 'tough' ? 'Busy, sceptical and guarded. Make them work for every fact. Push back on vague claims and early pitching. You are fairly happy with what you have.' : 'Polite, busy, realistic. Share when the question is good.'),
+    'DIFFICULTY: ' + PZ_DIFF[set.diff] + '. ' + (set.diff === 'friendly' ? 'Open and warm. Share fairly easily when asked.' : set.diff === 'tough' ? 'Busy, sceptical and guarded. Make them work for every fact. Push back on vague claims and early pitching. You are fairly happy with what you have.' : 'Polite, busy, realistic. A good question gets one honest, specific fact; a vague or closed question gets a short, vague answer.'),
     '',
     '<your_brief>', JSON.stringify(b, null, 1), '</your_brief>'].join('\n');
 }
@@ -3125,13 +3126,15 @@ function pzMic() {
 function pzFlux() {
   var key = lsGet(DG_KEY), pt = PZ_PAT[pz.set.pat];
   var old = pz.ws; pz.ws = null; if (old) { try { old.send(JSON.stringify({ type: 'CloseStream' })); old.close(); } catch (e) {} }
-  var params = ['model=flux-general-en', 'encoding=linear16', 'sample_rate=' + TARGET_RATE, 'eot_threshold=' + pt.eot, 'eot_timeout_ms=' + pt.to].join('&');
+  var params = ['model=flux-general-en', 'encoding=linear16', 'sample_rate=' + TARGET_RATE, 'eot_threshold=' + pt.eot, 'eot_timeout_ms=' + pt.to].concat(pz.noKt ? [] : keytermParams()).join('&');   // your "Names to recognise" (Weatherbys, Onfido…)
   var sock; try { sock = new WebSocket('wss://api.deepgram.com/v2/listen?' + params, ['token', key]); } catch (e) { log('Couldn\'t start listening: ' + e); return; }
   pz.ws = sock; sock.binaryType = 'arraybuffer';
-  sock.onopen = function () { if (pz.ws === sock) pz.errs = 0; };
+  var opened = false;
+  sock.onopen = function () { opened = true; if (pz.ws === sock) pz.errs = 0; };
   sock.onmessage = function (m) { if (pz.ws !== sock) return; var d; try { d = JSON.parse(m.data); } catch (e) { return; } if (d.type === 'TurnInfo') pzHeard(d); else if (d.type === 'Error') log('Listening error: ' + (d.description || d.message || '')); };
   sock.onclose = function (e) {
     if (pz.ws !== sock || !pz.on) return;
+    if (!opened && !pz.noKt && keytermList().length) { pz.noKt = true; pzFlux(); return; }   // if the names list is refused, listen without it
     pz.errs++;
     if (pz.errs > 6) { log('Lost the listening connection (code ' + e.code + '). Tap End call to save the practice.'); pzState('idle', 'Connection lost'); return; }
     log(e.code === 1008 || e.code === 4001 ? 'Deepgram refused the connection (code ' + e.code + '): check the key in Settings.' : 'Listening connection dropped, reconnecting…');
@@ -3174,7 +3177,8 @@ function pzHeard(d) {
 function pzSchedule(last) {
   clearTimeout(pz.respondT); pz.respondT = null;
   if (pz.holding) { pzState('holding'); return; }
-  var pt = PZ_PAT[pz.set.pat], wait = pt.wait + pz.bonus + (PZ_THINK_END.test(String(last || pz.buf)) ? pt.think : 0);
+  var pt = PZ_PAT[pz.set.pat], lt = String(last || pz.buf).trim(), bare = pzWords(lt).length <= 2 || PZ_BACKCH.test(lt);   // a bare "Okay." or "Right." is you thinking, not a question
+  var wait = pt.wait + pz.bonus + (bare ? Math.max(pt.think, 2500) : PZ_THINK_END.test(lt) ? pt.think : 0);
   pzState('listening', wait > 900 ? 'Waiting in case you\'re still going…' : null);
   pz.respondT = setTimeout(function () { pz.respondT = null; pzRespond(); }, wait);
 }
@@ -3191,7 +3195,7 @@ function pzAsk() {
   var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null; pz.ctrl = ctrl;
   var turn = { reply: '', said: [], done: false, aborted: false, pend: '' }; pz.turn = turn; pz.line = null;
   pzState('thinking');
-  var model = coachModel(), body = { model: model, max_tokens: 400, stream: true, output_config: { effort: 'low' },
+  var model = coachModel(), body = { model: model, max_tokens: 260, stream: true, output_config: { effort: 'low' },
     thinking: model === 'claude-sonnet-5-5' ? { type: 'between_tools' } : { type: 'disabled' },
     system: [{ type: 'text', text: pz.sys, cache_control: { type: 'ephemeral' } }], messages: pz.hist.slice() };
   function go(b, retried) {
