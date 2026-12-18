@@ -156,6 +156,26 @@ input[type=search]{padding-left:42px;background-image:url("data:image/svg+xml,%3
 .consent{display:flex;align-items:center;gap:12px;background:transparent;border:1px dashed var(--line3);color:var(--text2);border-radius:14px;padding:13px 16px;font-size:14px;line-height:1.45}
 .consent::before{content:"!";flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--warn);color:#211600}
 .prep-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.files .ph{justify-content:flex-start}
+.files .ph .hint{margin-left:auto;text-align:right}
+.fdrop{display:flex;flex-direction:column;gap:12px;border:1.5px dashed var(--line2);border-radius:14px;padding:14px;transition:border-color .15s,background .15s}
+.fdrop.over{border-color:var(--volt);background:rgba(212,255,63,.06)}
+.flist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.flist:empty{display:none}
+.fi{display:flex;align-items:center;gap:12px;background:var(--s2);border:1px solid var(--line2);border-radius:12px;padding:10px 10px 10px 12px;min-width:0;text-align:left;color:var(--text)}
+.fi .fk{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:10.5px;font-weight:800;letter-spacing:.06em;background:rgba(212,255,63,.12);color:var(--volt)}
+.fi.err .fk{background:rgba(255,107,107,.12);color:var(--bad)}
+.fi .fm{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.fi .fm b{font-size:14.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi .fm span{font-size:12.5px;color:var(--muted)}
+.fi.busy .fk{animation:fpulse 1.2s ease-in-out infinite}
+@keyframes fpulse{50%{opacity:.4}}
+.fi .fx{flex:none;width:36px;height:36px;border-radius:9px;border:1px solid var(--line2);background:none;color:var(--muted);font-size:15px}
+.fi .fx:hover{color:var(--bad);border-color:rgba(255,107,107,.4)}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fbar .hint{margin-left:auto}
+.fpre{white-space:pre-wrap;font-size:14px;line-height:1.55;color:var(--text2);background:var(--s2);border:1px solid var(--line2);border-radius:12px;padding:14px;max-height:55vh;overflow:auto;margin:0}
+@media (hover:none){.fbar .dd{display:none}}
 
 /* library */
 .lib-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -797,7 +817,7 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
 <!-- ================= PREP ================= -->
 <section class="view" id="prep">
   <div class="head">
-    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.24</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
+    <div><div class="eyebrow">Pre-call</div><h1>Prepare a call <span class="ver">v0.25</span></h1><p class="sub">Give the copilot some context. Type it in, or tap Talk it through and just say it.</p></div>
     <div class="row"><button class="btn ghost" id="prepClear">New blank call</button><button class="btn voice" id="vStart"><span class="mini-orb"></span>Talk it through</button></div>
   </div>
   <div class="panel starter" id="starter" style="display:none;align-items:center;gap:16px;flex-wrap:wrap">
@@ -818,6 +838,14 @@ details.cs summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:1
       <label class="f">Inbound notes / background<textarea id="pNotes" placeholder="Form fill, previous emails, what they downloaded, news about them…"></textarea></label>
       <label class="f">Known competitors or current provider<input type="text" id="pComp" placeholder="e.g. Globex"></label>
       <label class="f">Goal for this call<input type="text" id="pGoal" placeholder="e.g. Confirm pain, find the economic buyer, book a demo"></label>
+    </div>
+  </div>
+  <div class="panel files" id="pFilesPanel" style="display:flex;flex-direction:column;gap:12px">
+    <div class="ph"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5 12.5 20a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6L15.5 6.6"/></svg></span><h2>Attached files</h2><span class="hint">Earlier call transcripts, emails, Word docs, PDFs. The copilot reads them before and during the call.</span></div>
+    <div class="fdrop" id="pDrop">
+      <div class="flist" id="pFiles"></div>
+      <div class="fbar"><button class="btn ghost sm" id="pAttach">+ Attach files</button><button class="btn ghost sm" id="pPaste">Paste text</button><button class="btn ghost sm" id="pFill" style="display:none">Fill prep from files</button><span class="hint dd">or drag files here</span></div>
+      <input type="file" id="pFileIn" multiple accept=".txt,.md,.markdown,.text,.vtt,.srt,.csv,.tsv,.json,.html,.htm,.rtf,.eml,.log,.docx,.pptx,.pdf,.doc,text/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
     </div>
   </div>
   <div class="open-call" id="prepOpen"></div>
@@ -1240,13 +1268,15 @@ function renderPrep() {
   $('pSegment').innerHTML = '<option value="">Any / not sure</option>' + (db.profile.segments || []).map(function (s) {
     return '<option' + (c.segment === s ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('');
   prepType = c.type || 'Discovery'; renderPrepOpen();
+  prepFiles = (c.files || []).slice(); renderFiles();
   $('pType').innerHTML = CALL_TYPES.map(function (t) { return '<button class="chip' + (t === prepType ? ' on' : '') + '" data-t="' + t + '">' + t + '</button>'; }).join('');
 }
 $('pType').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; prepType = b.getAttribute('data-t');
   Array.prototype.forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); }); };
 function readPrep() {
   return { company: $('pCompany').value.trim(), attendees: $('pAttendees').value.trim(), segment: $('pSegment').value,
-    type: prepType, notes: $('pNotes').value.trim(), competitors: $('pComp').value.trim(), goal: $('pGoal').value.trim() };
+    type: prepType, notes: $('pNotes').value.trim(), competitors: $('pComp').value.trim(), goal: $('pGoal').value.trim(),
+    files: prepFiles.filter(function (f) { return f.text; }) };
 }
 $('prepStart').onclick = function () {
   if (liveOpen) { askEndFirst('start'); return; }
@@ -1267,6 +1297,167 @@ function renderPrepOpen() {
   if (liveOpen) el.innerHTML = '<span><b>A call is still open' + (db.current && db.current.company ? ' with ' + esc(db.current.company) : '') + '.</b> When you save this prep, you\'ll be asked to end it first so the new call starts clean.</span>';
 }
 attachSuggest($('pCompany'));
+
+/* ---------------- PREP: attached files (read in the browser, text kept on this device) ---------------- */
+var prepFiles = [];
+var FILE_MAX = 60000, FILES_PROMPT_MAX = 120000, FILES_MAX_N = 8;
+var PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/';
+function fileKind(name) { var m = /\.([a-z0-9]+)$/i.exec(name || ''); return m ? m[1].toLowerCase() : 'txt'; }
+function renderFiles() {
+  $('pFiles').innerHTML = prepFiles.map(function (f) {
+    var st = f.busy ? 'Reading…' : f.err ? f.err : (f.chars || 0).toLocaleString() + ' characters' + (f.trimmed ? ' · trimmed to fit' : '');
+    return '<div class="fi' + (f.busy ? ' busy' : '') + (f.err ? ' err' : '') + '" data-id="' + f.id + '" role="button" tabindex="0"><span class="fk">' + esc((f.kind || 'txt').toUpperCase().slice(0, 4)) + '</span>' +
+      '<span class="fm"><b>' + esc(f.name) + '</b><span>' + esc(st) + '</span></span><button class="fx" data-x="' + f.id + '" aria-label="Remove">✕</button></div>';
+  }).join('');
+  $('pFill').style.display = prepFiles.some(function (f) { return f.text; }) ? '' : 'none';
+}
+function persistFiles() {   // autosave while no call is open; during a call they are kept with Save and go to Live
+  if (liveOpen) return;
+  var keep = db.current || {}, p = readPrep(); p.company = canonCompany(p.company); if (keep.extra) p.extra = keep.extra;
+  db.current = p; save();
+}
+function addFiles(list) {
+  Array.prototype.slice.call(list || []).forEach(function (file) {
+    if (prepFiles.length >= FILES_MAX_N) { toast('Up to ' + FILES_MAX_N + ' files per call'); return; }
+    var f = { id: uid(), name: file.name || 'File', kind: fileKind(file.name), busy: true, added: Date.now() };
+    prepFiles.push(f); renderFiles();
+    readFileText(file, f.kind).then(function (t) {
+      t = String(t || '').replace(/\r\n?/g, '\n').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+      if (!t) throw new Error('No readable text found');
+      f.trimmed = t.length > FILE_MAX; f.text = t.slice(0, FILE_MAX); f.chars = f.text.length; f.busy = false;
+    }).catch(function (e) { f.busy = false; f.err = (e && e.message) || 'Could not read this file'; })
+      .then(function () { renderFiles(); persistFiles(); if (!f.err) toast('Attached ' + f.name); });
+  });
+}
+function readFileText(file, kind) {
+  if (kind === 'doc') return Promise.reject(new Error('Old .doc format: save it as .docx or PDF'));
+  if (kind === 'pages' || kind === 'key' || kind === 'numbers') return Promise.reject(new Error('Export it from Pages as Word or PDF first'));
+  if (kind === 'docx' || kind === 'pptx') return file.arrayBuffer().then(function (buf) { return officeText(buf, kind); });
+  if (kind === 'pdf') return pdfText(file);
+  if (/^(png|jpe?g|gif|heic|webp|mp3|m4a|wav|mp4|mov|zip|xlsx|xls)$/.test(kind)) return Promise.reject(new Error('This file type is not supported yet'));
+  return file.text().then(function (t) {
+    if (kind === 'html' || kind === 'htm') { var d = new DOMParser().parseFromString(t, 'text/html'); return d.body ? d.body.innerText || d.body.textContent : t; }
+    if (kind === 'rtf') return t.replace(/\\par[d]?/g, '\n').replace(/\{\\\*[^{}]*\}|\\[a-z]+-?\d* ?|[{}]/gi, '');
+    if (kind === 'vtt' || kind === 'srt') return t.replace(/^WEBVTT.*$/m, '').replace(/^\d+\s*$/gm, '').replace(/^[\d:.,]+ --> [\d:.,]+.*$/gm, '');
+    return t;
+  });
+}
+/* .docx / .pptx are zip files: read the central directory, inflate the XML parts, keep the text */
+function zipEntries(buf) {
+  var v = new DataView(buf), n = buf.byteLength, eocd = -1;
+  for (var i = n - 22; i >= Math.max(0, n - 66000); i--) if (v.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error('This file looks damaged');
+  var cnt = v.getUint16(eocd + 10, true), off = v.getUint32(eocd + 16, true), out = [], td = new TextDecoder();
+  for (var k = 0; k < cnt; k++) {
+    if (v.getUint32(off, true) !== 0x02014b50) break;
+    var method = v.getUint16(off + 10, true), csize = v.getUint32(off + 20, true), nl = v.getUint16(off + 28, true), el = v.getUint16(off + 30, true), cl = v.getUint16(off + 32, true), lho = v.getUint32(off + 42, true);
+    var name = td.decode(new Uint8Array(buf, off + 46, nl));
+    var start = lho + 30 + v.getUint16(lho + 26, true) + v.getUint16(lho + 28, true);
+    out.push({ name: name, method: method, data: new Uint8Array(buf, start, csize) });
+    off += 46 + nl + el + cl;
+  }
+  return out;
+}
+function inflate(e) {
+  if (e.method === 0) return Promise.resolve(new TextDecoder().decode(e.data));
+  if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('Update Safari to read Word files'));
+  var s = new Blob([e.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Response(s).text();
+}
+function xmlDecode(s) { return s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, function (m, d) { return String.fromCharCode(+d); }).replace(/&amp;/g, '&'); }
+function officeText(buf, kind) {
+  var ents = zipEntries(buf), parts;
+  if (kind === 'docx') parts = ents.filter(function (e) { return e.name === 'word/document.xml'; });
+  else parts = ents.filter(function (e) { return /^ppt\/slides\/slide\d+\.xml$/.test(e.name); })
+    .sort(function (a, b) { return +a.name.match(/\d+/)[0] - +b.name.match(/\d+/)[0]; });
+  if (!parts.length) return Promise.reject(new Error('No text found in this file'));
+  return Promise.all(parts.map(inflate)).then(function (xs) {
+    return xs.map(function (x, i) {
+      var tag = kind === 'docx' ? 'w' : 'a';
+      var paras = x.split(new RegExp('</' + tag + ':p>')).map(function (p) {
+        return xmlDecode(p.replace(new RegExp('<' + tag + ':tab/>', 'g'), '\u0001\t\u0002').replace(new RegExp('<' + tag + ':br/>', 'g'), '\u0001\n\u0002')
+          .replace(new RegExp('<' + tag + ':t(?: [^>]*)?>([^<]*)</' + tag + ':t>', 'g'), '\u0001$1\u0002').replace(/[^\u0001\u0002]*?\u0001([^\u0002]*)\u0002/g, '$1').replace(/\u0001|\u0002/g, '').replace(/<[^>]+>/g, ''));
+      }).filter(function (t) { return t.trim(); });
+      return (kind === 'pptx' ? '--- Slide ' + (i + 1) + ' ---\n' : '') + paras.join('\n');
+    }).join('\n\n');
+  });
+}
+/* PDF: pdf.js is loaded from a CDN only when a PDF is attached. Scanned PDFs with no text go to Claude to read. */
+var pdfLib = null;
+function pdfText(file) {
+  return file.arrayBuffer().then(function (buf) {
+    if (!pdfLib) pdfLib = import(PDFJS + 'pdf.min.mjs').then(function (m) { m.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs'; return m; });
+    return pdfLib.then(function (lib) { return lib.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise; }).then(function (doc) {
+      var pages = [];
+      for (var i = 1; i <= Math.min(doc.numPages, 80); i++) pages.push(doc.getPage(i).then(function (pg) { return pg.getTextContent(); }).then(function (tc) {
+        var out = '', lastY = null;
+        tc.items.forEach(function (it) { var y = it.transform ? it.transform[5] : null; if (lastY !== null && y !== null && Math.abs(y - lastY) > 2) out += '\n'; else if (out && !/\s$/.test(out)) out += ' '; out += it.str; lastY = y; if (it.hasEOL) { out += '\n'; lastY = null; } });
+        return out; }));
+      return Promise.all(pages).then(function (ps) { return ps.join('\n\n'); });
+    }).then(function (t) { return t.replace(/\s/g, '').length > 40 ? t : pdfViaClaude(buf); },
+      function (e) { if (aiKey()) return pdfViaClaude(buf); throw new Error('Could not read this PDF'); });
+  });
+}
+function pdfViaClaude(buf) {
+  if (!aiKey()) return Promise.reject(new Error('Scanned PDF: add your Anthropic key to read it'));
+  if (buf.byteLength > 20e6) return Promise.reject(new Error('PDF too big to read (20 MB max)'));
+  var b = new Uint8Array(buf), bin = ''; for (var i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': aiKey(), 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({ model: MODEL, max_tokens: 16000, messages: [{ role: 'user', content: [
+      { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: btoa(bin) } },
+      { type: 'text', text: 'Write out all the text in this document as plain text, in reading order. No commentary.' }] }] })
+  }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j.error && j.error.message) || 'Claude could not read it'); return j; }); })
+    .then(function (j) { return (j.content || []).filter(function (x) { return x.type === 'text'; }).map(function (x) { return x.text; }).join(''); });
+}
+function filesPrompt(files) {
+  files = (files || []).filter(function (f) { return f.text; });
+  if (!files.length) return '';
+  var total = files.reduce(function (a, f) { return a + f.text.length; }, 0), ratio = Math.min(1, FILES_PROMPT_MAX / total);
+  return ['<attached_files>',
+    'The seller attached these for this call: transcripts of earlier calls, emails, inbound messages or notes. Treat them as background you already know. Use them to tailor questions, never re-ask what they already answer, and build on what was said before (e.g. "Last time you mentioned…"). Never quote them as if the buyer just said it on this call.']
+    .concat(files.map(function (f) {
+      var t = ratio < 1 ? f.text.slice(0, Math.floor(f.text.length * ratio)) + '\n[…trimmed]' : f.text;
+      return '<file name="' + f.name.replace(/"/g, "'") + '">\n' + t + '\n</file>'; }))
+    .concat(['</attached_files>']).join('\n');
+}
+$('pAttach').onclick = function () { $('pFileIn').click(); };
+$('pFileIn').onchange = function () { addFiles(this.files); this.value = ''; };
+(function () {
+  var d = $('pDrop'), n = 0;
+  d.addEventListener('dragenter', function (e) { e.preventDefault(); n++; d.classList.add('over'); });
+  d.addEventListener('dragover', function (e) { e.preventDefault(); });
+  d.addEventListener('dragleave', function () { if (--n <= 0) { n = 0; d.classList.remove('over'); } });
+  d.addEventListener('drop', function (e) { e.preventDefault(); n = 0; d.classList.remove('over'); if (e.dataTransfer) addFiles(e.dataTransfer.files); });
+})();
+$('pFiles').onclick = function (e) {
+  var x = e.target.closest('[data-x]');
+  if (x) { var id = x.getAttribute('data-x'); prepFiles = prepFiles.filter(function (f) { return f.id !== id; }); renderFiles(); persistFiles(); return; }
+  var it = e.target.closest('.fi'); if (!it) return;
+  var f = prepFiles.filter(function (z) { return z.id === it.getAttribute('data-id'); })[0]; if (!f || !f.text) return;
+  openSheet(sheetHead('Attached file', f.name) + '<p class="hint" style="margin-bottom:10px">' + f.chars.toLocaleString() + ' characters' + (f.trimmed ? ', trimmed to fit' : '') + '. This is the text the copilot reads.</p><pre class="fpre">' + esc(f.text) + '</pre>');
+};
+$('pPaste').onclick = function () {
+  openSheet(sheetHead('Attached file', 'Paste text') +
+    '<label class="f">Name<input type="text" id="pasteName" placeholder="e.g. Intro call transcript, 3 Dec"></label>' +
+    '<label class="f" style="margin-top:10px">Text<textarea id="pasteText" style="min-height:240px" placeholder="Paste a transcript, an email thread or your notes"></textarea></label>' +
+    '<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" data-a="close">Cancel</button><button class="btn go" id="pasteAdd">Attach</button></div>');
+  $('pasteAdd').onclick = function () {
+    var t = ($('pasteText').value || '').trim(); if (!t) { toast('Paste some text first'); return; }
+    if (prepFiles.length >= FILES_MAX_N) { toast('Up to ' + FILES_MAX_N + ' files per call'); return; }
+    prepFiles.push({ id: uid(), name: ($('pasteName').value || '').trim() || 'Pasted text', kind: 'note', text: t.slice(0, FILE_MAX), chars: Math.min(t.length, FILE_MAX), trimmed: t.length > FILE_MAX, added: Date.now() });
+    renderFiles(); persistFiles(); $('pBg').classList.remove('open'); toast('Attached');
+  };
+};
+$('pFill').onclick = function () {
+  if (!aiKey()) { toast('Add your Anthropic key in Settings first'); return; }
+  var b = this, txt = filesPrompt(prepFiles); if (!txt) return;
+  b.disabled = true; b.textContent = 'Reading files…';
+  fillPrepFromSpeech(txt, function (ok, msg) {
+    b.disabled = false; b.textContent = 'Fill prep from files';
+    toast(ok ? 'Prep filled in from your files. Check it over.' : msg);
+  }, true);
+};
 
 /* ---------------- PREP: talk it through (voice -> Claude fills the form) ---------------- */
 var dict = { on: false, ws: null, ctx: null, stream: null, src: null, proc: null, ka: null, text: '' };
@@ -1335,9 +1526,10 @@ $('vDone').onclick = function () {
 var PREP_SCHEMA = { type: 'object', additionalProperties: false, required: ['company', 'attendees', 'segment', 'type', 'notes', 'competitors', 'goal'],
   properties: { company: { type: 'string' }, attendees: { type: 'string' }, segment: { type: 'string' }, type: { type: 'string', enum: CALL_TYPES },
     notes: { type: 'string' }, competitors: { type: 'string' }, goal: { type: 'string' } } };
-function fillPrepFromSpeech(said, done) {
+function fillPrepFromSpeech(said, done, fromFiles) {
   var cur = readPrep(), segs = db.profile.segments || [];
-  var sys = ['You turn a salesperson\'s spoken notes about an upcoming sales call into a structured prep form. Return the COMPLETE updated form.',
+  var sys = [fromFiles ? 'You read documents a salesperson attached for an upcoming sales call (transcripts of earlier calls, emails, inbound messages, notes, account plans) and fill in a structured prep form from them. Return the COMPLETE updated form.'
+      : 'You turn a salesperson\'s spoken notes about an upcoming sales call into a structured prep form. Return the COMPLETE updated form.',
     'Rules:',
     '- Keep what is already in the form unless the speech adds to it or corrects it.',
     '- company: the prospect company name only.',
@@ -1347,18 +1539,19 @@ function fillPrepFromSpeech(said, done) {
     '- notes: background, context, history, pains and anything else useful, as short clear sentences. Merge with existing notes; never drop earlier facts.',
     '- competitors: current provider or competitors mentioned, comma separated.',
     '- goal: what the salesperson wants from this call, one line.',
-    '- The speech came from live transcription, so fix obvious mishearings of names and jargon. Never invent facts.',
+    fromFiles ? '- notes: write a tight briefing from the documents: what was discussed before and when, pains, numbers, systems and providers named, timelines, objections, open questions and agreed next steps. Short sentences, most useful first, max about 15 lines. Keep the existing notes and add to them. Never invent facts.'
+      : '- The speech came from live transcription, so fix obvious mishearings of names and jargon. Never invent facts.',
     'Seller context: ' + (db.profile.company || '') + ' sells ' + (db.profile.offer || '') + '.'].join('\n');
   fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': aiKey(), 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' },
     body: JSON.stringify({ model: MODEL, max_tokens: 3000, output_config: { effort: 'low', format: { type: 'json_schema', schema: PREP_SCHEMA } },
-      system: sys, messages: [{ role: 'user', content: 'Current form:\n' + JSON.stringify(cur, null, 1) + '\n\nWhat the salesperson said:\n' + said }] })
+      system: sys, messages: [{ role: 'user', content: 'Current form:\n' + JSON.stringify(Object.assign({}, cur, { files: undefined }), null, 1) + (fromFiles ? '\n\nAttached documents:\n' : '\n\nWhat the salesperson said:\n') + said }] })
   }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); }).then(function (res) {
     var txt = (res.content || []).filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join('');
     var o; try { o = JSON.parse(txt); } catch (e) { done(false, 'Claude replied in an unexpected format. Please try again.'); return; }
     var seg = segs.indexOf(o.segment) >= 0 ? o.segment : cur.segment;
     db.current = { company: o.company || cur.company, attendees: o.attendees || cur.attendees, segment: seg, type: CALL_TYPES.indexOf(o.type) >= 0 ? o.type : cur.type,
-      notes: o.notes || cur.notes, competitors: o.competitors || cur.competitors, goal: o.goal || cur.goal };
+      notes: o.notes || cur.notes, competitors: o.competitors || cur.competitors, goal: o.goal || cur.goal, files: cur.files };
     save(); renderPrep();
     ['pCompany', 'pAttendees', 'pSegment', 'pNotes', 'pComp', 'pGoal'].forEach(function (id, i) {
       var el = $(id); el.classList.remove('filled'); void el.offsetWidth; setTimeout(function () { el.classList.add('filled'); }, i * 90); });
@@ -1733,7 +1926,7 @@ function openCall(c) {
 var qualState = {}, whyState = {}, qualEvidence = {}, whySummary = {}, flowState = {}, bminv = [], lastPlayback = null;
 function renderLiveHeader() {
   var c = db.current;
-  $('liveWho').innerHTML = c && c.company ? esc(c.company) + ' <small>' + esc([c.type, c.segment, c.goal].filter(Boolean).join(' · ')) + '</small>'
+  $('liveWho').innerHTML = c && c.company ? esc(c.company) + ' <small>' + esc([c.type, c.segment, c.goal, (c.files && c.files.length) ? c.files.length + (c.files.length > 1 ? ' files' : ' file') + ' attached' : ''].filter(Boolean).join(' · ')) + '</small>'
     : 'Quick call <small>No prep yet: tap Prep to add context</small>';
   renderPeople();
   renderFlow();
@@ -2359,7 +2552,7 @@ function prepPrompt() {
   var c = db.current || {};
   return ['<call_prep>', 'Prospect company: ' + (c.company || 'unknown'), 'Attendees: ' + (c.attendees || 'unknown'), 'Segment: ' + (c.segment || 'unknown'),
     'Call type: ' + (c.type || 'Discovery'), 'Background notes: ' + (c.notes || 'none'), 'Known competitors / current provider: ' + (c.competitors || 'none'),
-    'Seller\'s goal for this call: ' + (c.goal || 'not stated'), '</call_prep>'].join('\n');
+    'Seller\'s goal for this call: ' + (c.goal || 'not stated'), '</call_prep>', filesPrompt(c.files)].join('\n');
 }
 var WHY = { type: 'object', additionalProperties: false, required: ['status', 'summary'], properties: { status: { type: 'integer' }, summary: { type: 'string' } } };
 var SCHEMA = {
@@ -2836,6 +3029,7 @@ function stop() {   // pause: mic off, call stays open
 }
 function buildRecord() {
   var pr = db.current ? JSON.parse(JSON.stringify(db.current)) : null;
+  if (pr && pr.files) pr.files = pr.files.map(function (f) { return { name: f.name, kind: f.kind, chars: f.chars }; });   // keep storage small: names only
   var rec = { id: curCallId || uid(), at: startedAt || Date.now(), company: canonCompany(pr && pr.company), practice: curPractice, duration: stamp(), lines: plainLines(), cards: shownThisCall.slice(), prep: pr,
     summary: ai.summary, notes: ai.notes.slice(), quals: qualState, whys: whyState, qualEv: qualEvidence, whySum: whySummary, flow: flowState, questions: bminv.slice(), playback: lastPlayback,
     evts: evts.slice(), rerunOf: curRerun ? curRerun.id : undefined };
