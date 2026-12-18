@@ -2943,11 +2943,19 @@ var PZ_PAT = {   // Flux: how sure it must be you've finished, and the longest s
 };
 var PZ_VOICES = [['auto', 'Match the buyer'], ['aura-2-pandora-en', 'British woman'], ['aura-2-draco-en', 'British man'], ['aura-2-electra-en', 'American woman'], ['aura-2-neptune-en', 'American man']];
 var PZ_DIFF = { friendly: 'Friendly', realistic: 'Realistic', tough: 'Tough' };
+var PZ_TALK = {   // how much they say per answer
+  brief: { n: 'Brief', tok: 220, rule: 'Short: usually one or two sentences, under 40 words, sometimes just a few words.' },
+  mixed: { n: 'Mixed', tok: 420, rule: 'Vary it like a real person: often a sentence or two, but when a topic matters to you or a question opens you up, talk for longer (up to about 120 words).' },
+  rambler: { n: 'Rambler', tok: 560, rule: 'Talkative: you often ramble, add background and the odd tangent or story (up to about 160 words), so the seller has to steer you back to the point.' } };
+var PZ_OPEN = {   // how easily hidden facts come out
+  open: { n: 'Open', rule: 'Once asked about a topic, share what you know about it fairly freely, including related numbers.' },
+  guarded: { n: 'Guarded', rule: 'Never bring up a pain, number, deadline, audit, incident or colleague from your brief that the seller has not asked about or clearly led you to. A good question gets an honest, specific answer on that topic; a vague or closed question gets a vague answer. Name other people involved (your boss, Head of Product, CTO, finance) only when asked who is involved or who decides.' },
+  locked: { n: 'Locked', rule: 'Very guarded. Give hidden facts only after a sharp, specific question, and often only part of it the first time ("it\'s a fair few", "a decent chunk"), so they must ask again for the number. Never name colleagues or budgets unless asked directly.' } };
 var PZ_BACKCH = /^(?:yeah|yes|yep|yup|right|ok|okay|sure|mm+|mhm|mm-?hmm|uh-?huh|ah|oh|i see|great|cool|got it|lovely|nice|fine|exactly|absolutely|no|nope|true|fair)(?:[ ,.!]+(?:yeah|yes|right|ok|okay|sure|mm+|great|cool|got it))*[ .,!?]*$/i;
 var PZ_THINK_END = /(?:\b(?:um+|uh+|erm+|er|hmm+|so|and|but|because|cos|or|like|the|a|an|to|of|with|for|if|that|which|when|is|are|was|we|i|our|your|my|let me think|let me see|i mean|you know|kind of|sort of))[\s.,…-]*$/i;
 var pz = { on: false, set: null, brief: null, sys: '', hist: [], state: 'idle', buf: '', respondT: null, holding: false, ws: null, tts: null, ttsOpen: false, ttsQ: [], ttsMode: 'deepgram',
   ctx: null, stream: null, src: null, proc: null, sq: [], srcs: [], nextT: 0, turn: null, line: null, ctrl: null, check: null, lastSpeakEnd: 0, cutoffs: 0, interrupts: 0, bonus: 0, voice: '', errs: 0 };
-function pzSettings() { var s = db.settings.pz || {}; return { diff: PZ_DIFF[s.diff] ? s.diff : 'realistic', pat: PZ_PAT[s.pat] ? s.pat : 'natural', voice: s.voice || 'auto', coach: s.coach !== false, interrupt: s.interrupt !== false, who: s.who || '' }; }
+function pzSettings() { var s = db.settings.pz || {}; return { diff: PZ_DIFF[s.diff] ? s.diff : 'realistic', talk: PZ_TALK[s.talk] ? s.talk : 'mixed', open: PZ_OPEN[s.open] ? s.open : 'guarded', pat: PZ_PAT[s.pat] ? s.pat : 'natural', voice: s.voice || 'auto', coach: s.coach !== false, interrupt: s.interrupt !== false, who: s.who || '' }; }
 function pzWords(t) { return (String(t || '').toLowerCase().replace(/[‘’]/g, "'").match(/[a-z0-9']+/g) || []); }
 function pzEcho(t, ref) {   // share of the words heard that she has just said herself
   var w = pzWords(t); if (!w.length) return 0; var r = {}; pzWords(ref).forEach(function (x) { r[x] = 1; });
@@ -2978,6 +2986,8 @@ function pzSetup() {
       (ctx.length ? 'Built from your prep: ' + esc(ctx.join(', ')) + '.' : 'Your prep is empty, so I\'ll invent a realistic buyer. Add notes in Prep for a closer match.') + '</p>' +
     '<label class="f"><span>Who should they be?</span><input type="text" id="pzWho" value="' + esc(s.who && !who ? s.who : who) + '" placeholder="e.g. Head of KYC at Monzo. Leave blank and I\'ll pick from your prep." autocomplete="off"></label>' +
     '<div class="f"><span>Difficulty</span>' + chips('diff', [['friendly', 'Friendly'], ['realistic', 'Realistic'], ['tough', 'Tough']], s.diff) + '</div>' +
+    '<div class="f"><span>How much they talk</span>' + chips('talk', [['brief', 'Brief'], ['mixed', 'Mixed'], ['rambler', 'Rambler']], s.talk) + '</div>' +
+    '<div class="f"><span>How easily they share</span>' + chips('open', [['open', 'Open'], ['guarded', 'Guarded'], ['locked', 'Locked']], s.open) + '</div>' +
     '<div class="f"><span>How patient when you pause</span>' + chips('pat', [['quick', 'Quick'], ['natural', 'Natural'], ['patient', 'Patient']], s.pat) + '</div>' +
     '<div class="f"><span>Voice</span>' + chips('voice', PZ_VOICES, s.voice) + '</div>' +
     '<div class="f"><span>Coaching during the call</span>' + chips('coach', [['on', 'Cards and copilot on'], ['off', 'Off: a cold run']], s.coach ? 'on' : 'off') + '</div>' +
@@ -2994,7 +3004,7 @@ function pzSetup() {
 }
 function pzReadSetup() {
   var o = {}; Array.prototype.forEach.call(document.querySelectorAll('#pzOpts [data-pz]'), function (g) { var on = g.querySelector('.on'); o[g.getAttribute('data-pz')] = on ? on.getAttribute('data-v') : ''; });
-  return { diff: o.diff || 'realistic', pat: o.pat || 'natural', voice: o.voice || 'auto', coach: o.coach !== 'off', interrupt: o.interrupt !== 'off', who: ($('pzWho').value || '').trim() };
+  return { diff: o.diff || 'realistic', talk: o.talk || 'mixed', open: o.open || 'guarded', pat: o.pat || 'natural', voice: o.voice || 'auto', coach: o.coach !== 'off', interrupt: o.interrupt !== 'off', who: ($('pzWho').value || '').trim() };
 }
 
 /* ---- start: mic + audio first (needs the tap), then the brief, then the voices ---- */
@@ -3021,7 +3031,7 @@ function pzStart() {
   pz.voice = set.voice !== 'auto' ? set.voice : (/^m/i.test(b.gender) ? (/americ/i.test(b.accent) ? 'aura-2-neptune-en' : 'aura-2-draco-en') : (/americ/i.test(b.accent) ? 'aura-2-electra-en' : 'aura-2-pandora-en'));
   pz.sys = pzSystem(b);
   $('live').classList.add('pz-on'); show('live');
-  $('pzName').textContent = b.name || 'AI buyer'; $('pzRole').textContent = [b.title, b.company].filter(Boolean).join(' · ') + ' · ' + PZ_DIFF[set.diff] + ' · practice';
+  $('pzName').textContent = b.name || 'AI buyer'; $('pzRole').textContent = [b.title, b.company].filter(Boolean).join(' · ') + ' · ' + PZ_DIFF[set.diff] + ', ' + PZ_TALK[set.talk].n.toLowerCase() + ', ' + PZ_OPEN[set.open].n.toLowerCase() + ' · practice';
   $('pzAv').textContent = String(b.name || '?').split(/\s+/).map(function (x) { return x[0] || ''; }).join('').slice(0, 2).toUpperCase();
   pzRenderPat(); pzHoldBtn();
   db.current = db.current || {}; if (!db.current.attendees && b.name) db.current.attendees = b.name + ', ' + (b.title || ''); if (!db.current.company && b.company) db.current.company = b.company;
@@ -3093,10 +3103,10 @@ function pzSystem(b) {
   return ['You are ' + b.name + ', ' + b.title + ' at ' + b.company + '. You are on a ' + ((db.current && db.current.type) || 'discovery') + ' call with ' + me + ' from ' + co + '. This is a voice role-play that a salesperson uses to practise, so play a real human buyer, fully in character, the whole time.',
     '',
     'HOW YOU TALK',
-    '- Like a real person on a call: short. Usually one or two sentences, under 40 words, sometimes just a few words. Only a really good open question that earns it gets a longer answer, and never more than about 70 words. Contractions, the odd "um", "to be honest", "yeah, so". ' + (/brit/i.test(b.accent) ? 'British English.' : 'American English.'),
-    '- Answer only the question asked, then stop. Never bring up a pain, number, deadline, audit, incident or colleague from your brief that the seller has not asked about or clearly led you to. Give one fact at a time, not a list: make them ask the follow-up. Name other people involved (your boss, Head of Product, CTO, finance) only when asked who is involved or who decides.',
+    '- Like a real person on a call. LENGTH (' + PZ_TALK[set.talk].n + '): ' + PZ_TALK[set.talk].rule + ' Contractions, the odd "um", "to be honest", "yeah, so". ' + (/brit/i.test(b.accent) ? 'British English.' : 'American English.'),
+    '- SHARING (' + PZ_OPEN[set.open].n + '): ' + PZ_OPEN[set.open].rule + ' However much you talk, talk about what was asked: length never means giving away hidden facts nobody asked about.',
     '- Spoken words only: no lists, no headings, no stage directions, no asterisks, no emojis. Say numbers the way people say them.',
-    '- Never volunteer your hidden pains or facts. Answer what was asked and no more. Background questions (facts, how things work) get short factual answers. A good Motivation, Impact, Need or Value question that earns it gets a fuller, more open answer and can reveal a pain.',
+    '- Background questions (facts, how things work) get factual answers. A good Motivation, Impact, Need or Value question that earns it gets a more open answer and can reveal a pain.',
     '- React like a human: if they pitch before understanding your problem, talk for too long, or ask something generic, get a bit shorter and less patient. If they play back your situation well, warm up.',
     '- Raise your objections naturally when the moment fits. If they handle one well, let it go; if not, hold your ground.',
     '- If you are asked something you would not know, say so like a person would ("I\'d have to check with finance").',
@@ -3105,7 +3115,7 @@ function pzSystem(b) {
     '- If they wrap up, agree a next step only if they earned it, then say goodbye.',
     '- Never coach the seller, never mention this brief, never break character, never say you are an AI.',
     '',
-    'DIFFICULTY: ' + PZ_DIFF[set.diff] + '. ' + (set.diff === 'friendly' ? 'Open and warm. Share fairly easily when asked.' : set.diff === 'tough' ? 'Busy, sceptical and guarded. Make them work for every fact. Push back on vague claims and early pitching. You are fairly happy with what you have.' : 'Polite, busy, realistic. A good question gets one honest, specific fact; a vague or closed question gets a short, vague answer.'),
+    'DIFFICULTY: ' + PZ_DIFF[set.diff] + '. ' + (set.diff === 'friendly' ? 'Warm and friendly.' : set.diff === 'tough' ? 'Busy and sceptical. Push back on vague claims and early pitching. You are fairly happy with what you have.' : 'Polite, busy, realistic.'),
     '',
     '<your_brief>', JSON.stringify(b, null, 1), '</your_brief>'].join('\n');
 }
@@ -3195,7 +3205,7 @@ function pzAsk() {
   var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null; pz.ctrl = ctrl;
   var turn = { reply: '', said: [], done: false, aborted: false, pend: '' }; pz.turn = turn; pz.line = null;
   pzState('thinking');
-  var model = coachModel(), body = { model: model, max_tokens: 260, stream: true, output_config: { effort: 'low' },
+  var model = coachModel(), body = { model: model, max_tokens: PZ_TALK[pz.set.talk || 'mixed'].tok, stream: true, output_config: { effort: 'low' },
     thinking: model === 'claude-sonnet-5-5' ? { type: 'between_tools' } : { type: 'disabled' },
     system: [{ type: 'text', text: pz.sys, cache_control: { type: 'ephemeral' } }], messages: pz.hist.slice() };
   function go(b, retried) {
